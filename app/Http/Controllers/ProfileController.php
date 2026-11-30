@@ -1,0 +1,99 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\UserBankAccount;
+use App\Services\PayoutService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
+use Illuminate\View\View;
+
+class ProfileController extends Controller
+{
+    public function edit(Request $request): View
+    {
+        $user = $request->user()->load('bankAccounts');
+
+        return view('profile.edit', compact('user'));
+    }
+
+    public function update(ProfileUpdateRequest $request): RedirectResponse
+    {
+        $request->user()->update($request->validated());
+
+        return back()->with('success', 'Profil berhasil diperbarui.');
+    }
+
+    public function updatePassword(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'current_password' => ['required', 'current_password'],
+            'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
+        ]);
+
+        $request->user()->update([
+            'password' => Hash::make($validated['password']),
+        ]);
+
+        return back()->with('success', 'Kata sandi berhasil diperbarui.');
+    }
+
+    public function storeBankAccount(Request $request, PayoutService $payoutService): RedirectResponse
+    {
+        $validated = $request->validate([
+            'bank_name' => ['required', 'string', 'max:100'],
+            'account_number' => ['required', 'string', 'max:50'],
+            'account_holder_name' => ['required', 'string', 'max:150'],
+        ]);
+
+        $user = $request->user();
+        $makePrimary = $request->boolean('is_primary') || ! $user->bankAccounts()->where('is_primary', true)->exists();
+
+        if ($makePrimary) {
+            $user->bankAccounts()->update(['is_primary' => false]);
+        }
+
+        $bankAccount = UserBankAccount::create([
+            'user_id' => $user->id,
+            'bank_name' => $validated['bank_name'],
+            'account_number' => $validated['account_number'],
+            'account_holder_name' => $validated['account_holder_name'],
+            'is_primary' => $makePrimary,
+        ]);
+
+        if ($makePrimary) {
+            $payoutService->attachBankAccountToWaitingPayouts($user, $bankAccount);
+        }
+
+        return back()->with('success', 'Rekening / E-Wallet tujuan refund berhasil ditambahkan.');
+    }
+
+    public function setPrimaryBankAccount(Request $request, UserBankAccount $bankAccount, PayoutService $payoutService): RedirectResponse
+    {
+        if ($bankAccount->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
+        $user = $request->user();
+        $user->bankAccounts()->update(['is_primary' => false]);
+        $bankAccount->update(['is_primary' => true]);
+
+        $payoutService->attachBankAccountToWaitingPayouts($user, $bankAccount);
+
+        return back()->with('success', 'Rekening / E-Wallet utama tujuan refund berhasil diperbarui.');
+    }
+
+    public function destroyBankAccount(Request $request, UserBankAccount $bankAccount): RedirectResponse
+    {
+        if ($bankAccount->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
+        $bankAccount->delete();
+
+        return back()->with('success', 'Rekening bank berhasil dihapus.');
+    }
+}

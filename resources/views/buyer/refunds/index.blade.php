@@ -1,0 +1,162 @@
+@extends('layouts.app')
+
+@section('title', 'Pengembalian Dana — REKBERLY')
+@section('header', 'Pengembalian Dana')
+
+@section('content')
+<div class="space-y-6">
+    <!-- Rekening & E-Wallet Tujuan Refund -->
+    <div class="bg-white rounded-2xl border border-blue-200/80 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Proteksi Pengembalian Dana</span>
+            <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">Rekening & E-Wallet Tujuan Refund</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Digunakan Admin sebagai tujuan transfer pengembalian dana jika transaksi dibatalkan atau sengketa dimenangkan Pembeli.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            @forelse($bankAccounts as $account)
+                <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-cyan-600 text-white p-5 shadow-md flex flex-col justify-between min-h-[160px]">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-6 rounded-md bg-amber-300/90 border border-amber-200/80 flex items-center justify-center">
+                                <div class="w-5 h-3.5 border border-amber-700/40 rounded-xs"></div>
+                            </div>
+                            <span class="text-sm font-extrabold tracking-wide">{{ $account->bank_name }}</span>
+                        </div>
+                        @if($account->is_primary)
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/20 text-white border border-white/30">
+                                Default Refund
+                            </span>
+                        @endif
+                    </div>
+
+                    <div class="my-4">
+                        <p class="font-mono text-lg font-bold tracking-widest tabular-nums">{{ $account->account_number }}</p>
+                        <p class="text-xs text-blue-100 uppercase tracking-wider mt-1">a.n. {{ $account->account_holder_name }}</p>
+                    </div>
+
+                    <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/15">
+                        @if(! $account->is_primary)
+                            <form method="POST" action="{{ route('profile.bank-accounts.primary', $account) }}">
+                                @csrf
+                                @method('PATCH')
+                                <button type="submit" class="px-3 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-semibold transition">
+                                    Jadikan Utama
+                                </button>
+                            </form>
+                        @endif
+                        <form method="POST" action="{{ route('profile.bank-accounts.destroy', $account) }}">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="px-3 py-1 rounded-lg bg-rose-500/80 hover:bg-rose-500 text-white text-xs font-semibold transition">
+                                Hapus
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            @empty
+                <div class="md:col-span-2 p-6 rounded-2xl bg-blue-50/50 border border-dashed border-blue-200 text-center text-sm text-slate-600">
+                    Belum ada Rekening Bank atau E-Wallet tujuan refund tersimpan. Tambahkan di bawah ini.
+                </div>
+            @endforelse
+        </div>
+
+        <form method="POST" action="{{ route('profile.bank-accounts.store') }}" class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-4">
+            @csrf
+            <h3 class="text-sm font-bold text-slate-900">Tambah Rekening Bank / E-Wallet Baru</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                    <label for="bank_name" class="block text-xs font-semibold text-slate-700 mb-1">Bank / E-Wallet</label>
+                    <select id="bank_name" name="bank_name" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
+                        <option value="">Pilih Bank / E-Wallet</option>
+                        @foreach(['BCA', 'BRI', 'Mandiri', 'BNI', 'Seabank', 'Jago', 'DANA', 'GoPay', 'OVO', 'ShopeePay'] as $provider)
+                            <option value="{{ $provider }}">{{ $provider }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label for="account_number" class="block text-xs font-semibold text-slate-700 mb-1">Nomor Rekening / HP E-Wallet</label>
+                    <input id="account_number" name="account_number" type="text" required placeholder="Contoh: 081234567890" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label for="account_holder_name" class="block text-xs font-semibold text-slate-700 mb-1">Nama Pemilik Rekening</label>
+                    <input id="account_holder_name" name="account_holder_name" type="text" required placeholder="Sesuai buku tabungan / akun" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700">
+                    <input type="checkbox" name="is_primary" value="1" class="rounded border-slate-300 text-blue-600">
+                    <span>Jadikan Rekening Utama (Default Refund)</span>
+                </label>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 active:scale-95 transition">
+                    + Simpan Tujuan Refund
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Riwayat Pengembalian Dana -->
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200/80">
+            <h2 class="font-bold text-slate-900">Riwayat Pengembalian Dana</h2>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 text-slate-500 text-xs uppercase">
+                    <tr>
+                        <th class="px-6 py-3">Kode Transaksi</th>
+                        <th class="px-6 py-3">Jenis</th>
+                        <th class="px-6 py-3">Rekening Tujuan</th>
+                        <th class="px-6 py-3">Nominal</th>
+                        <th class="px-6 py-3">Status</th>
+                        <th class="px-6 py-3">Referensi & Waktu</th>
+                        <th class="px-6 py-3 text-right">Bukti</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    @forelse($payouts as $payout)
+                        <tr class="hover:bg-blue-50/40 transition-colors">
+                            <td class="px-6 py-3.5 font-mono text-xs font-semibold">
+                                <a href="{{ route('buyer.transactions.show', $payout->transaction) }}" class="text-blue-600 hover:underline">
+                                    {{ $payout->transaction->code }}
+                                </a>
+                            </td>
+                            <td class="px-6 py-3.5"><x-status-badge :status="$payout->type" /></td>
+                            <td class="px-6 py-3.5 text-xs">
+                                @if($payout->bankAccount)
+                                    <p class="font-semibold text-slate-900">{{ $payout->bankAccount->bank_name }} — {{ $payout->bankAccount->account_number }}</p>
+                                    <p class="text-slate-500">a.n. {{ $payout->bankAccount->account_holder_name }}</p>
+                                @else
+                                    <span class="text-orange-700 font-semibold">Menunggu Rekening Tujuan</span>
+                                @endif
+                            </td>
+                            <td class="px-6 py-3.5 font-bold text-slate-900 tabular-nums">{{ $payout->formattedAmount() }}</td>
+                            <td class="px-6 py-3.5"><x-status-badge :status="$payout->status" /></td>
+                            <td class="px-6 py-3.5 text-xs text-slate-600">
+                                @if($payout->reference)
+                                    <p class="font-mono font-semibold">{{ $payout->reference }}</p>
+                                @endif
+                                <p>{{ $payout->processed_at ? $payout->processed_at->format('d M Y H:i') : '-' }}</p>
+                            </td>
+                            <td class="px-6 py-3.5 text-right">
+                                @if($payout->proof_path)
+                                    <a href="{{ route('buyer.payouts.proof', $payout) }}" target="_blank" class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 text-xs font-semibold hover:bg-blue-100">
+                                        Lihat Bukti
+                                    </a>
+                                @else
+                                    <span class="text-xs text-slate-400">Belum tersedia</span>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7" class="px-6 py-10 text-center text-slate-500">Belum ada riwayat pengembalian dana.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+        <div class="p-4 border-t border-slate-100">{{ $payouts->links() }}</div>
+    </div>
+</div>
+@endsection

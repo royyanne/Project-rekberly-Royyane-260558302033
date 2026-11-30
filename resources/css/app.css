@@ -1,0 +1,192 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatSlow {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+@keyframes pulseRing {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(37, 99, 235, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+    }
+}
+
+@keyframes scanLine {
+    0%, 100% {
+        top: 6%;
+        opacity: 0.4;
+    }
+    50% {
+        top: 90%;
+        opacity: 0.95;
+    }
+}
+
+@keyframes toastProgress {
+    from {
+        width: 100%;
+    }
+    to {
+        width: 0%;
+    }
+}
+
+@keyframes modalZoom {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.35s ease-out both;
+}
+
+.animate-float-slow {
+    animation: floatSlow 4s ease-in-out infinite;
+}
+
+.animate-shimmer {
+    background-size: 200% 100%;
+    animation: shimmer 2.5s linear infinite;
+}
+
+.animate-pulse-ring {
+    animation: pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-scan-line {
+    animation: scanLine 2.8s ease-in-out infinite;
+}
+
+.animate-toast-progress {
+    animation: toastProgress 4s linear forwards;
+}
+
+.animate-modal-zoom {
+    animation: modalZoom 0.2s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade-in-up,
+    .animate-float-slow,
+    .animate-shimmer,
+    .animate-pulse-ring,
+    .animate-scan-line,
+    .animate-toast-progress,
+    .animate-modal-zoom {
+        animation: none !important;
+    }
+}
+
+/* Permanent Full Dark Mode for Authenticated Dashboard */
+body.dark-app {
+    background-color: #020617;
+    color: #f1f5f9;
+}
+
+body.dark-app main .bg-white:not(.qris-qr-frame) {
+    background-color: rgba(15, 23, 42, 0.92);
+    border-color: #1e293b;
+    color: #f1f5f9;
+}
+
+body.dark-app main .bg-slate-50,
+body.dark-app main .bg-slate-100 {
+    background-color: rgba(30, 41, 59, 0.55);
+    border-color: #334155;
+}
+
+body.dark-app main thead {
+    background-color: rgba(30, 41, 59, 0.7);
+    color: #cbd5e1;
+}
+
+body.dark-app main tbody {
+    border-color: #1e293b;
+}
+
+body.dark-app main tr:hover {
+    background-color: rgba(30, 41, 59, 0.45);
+}
+
+body.dark-app main .divide-slate-100 > :not(:last-child),
+body.dark-app main .border-slate-100,
+body.dark-app main .border-slate-200,
+body.dark-app main .border-slate-200\/80 {
+    border-color: #1e293b;
+}
+
+body.dark-app main .text-slate-900,
+body.dark-app main .text-slate-800 {
+    color: #f1f5f9;
+}
+
+body.dark-app main .text-slate-700 {
+    color: #cbd5e1;
+}
+
+body.dark-app main .text-slate-600,
+body.dark-app main .text-slate-500 {
+    color: #94a3b8;
+}
+
+body.dark-app main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+body.dark-app main select,
+body.dark-app main textarea {
+    background-color: rgba(2, 6, 23, 0.75);
+    border-color: #334155;
+    color: #f1f5f9;
+}
+
+body.dark-app main input::placeholder,
+body.dark-app main textarea::placeholder {
+    color: #64748b;
+}
+
+body.dark-app input[type="datetime-local"],
+body.dark-app input[type="date"] {
+    color-scheme: dark;
+}
