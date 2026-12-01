@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\TransactionStatus;
 use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
+use App\Models\Dispute;
+use App\Models\Transaction;
 use App\Models\User;
 use App\Services\AuditLogService;
 use Illuminate\Http\RedirectResponse;
@@ -38,10 +41,48 @@ class UserController extends Controller
         return view('admin.users.index', compact('users', 'roles', 'roleFilter', 'search'));
     }
 
+    public function show(User $user): View
+    {
+        $user->load('bankAccounts');
+
+        $txQuery = Transaction::query()
+            ->where(function ($query) use ($user): void {
+                $query->where('seller_id', $user->id)
+                    ->orWhere('buyer_id', $user->id);
+            });
+
+        $transactions = (clone $txQuery)
+            ->with(['seller', 'buyer'])
+            ->latest()
+            ->limit(15)
+            ->get();
+
+        $stats = [
+            'total_transactions' => (clone $txQuery)->count(),
+            'completed_transactions' => (clone $txQuery)->where('status', TransactionStatus::Completed)->count(),
+            'dispute_count' => Dispute::query()
+                ->whereHas('transaction', function ($query) use ($user): void {
+                    $query->where('seller_id', $user->id)
+                        ->orWhere('buyer_id', $user->id);
+                })
+                ->count(),
+            'total_volume' => (float) (clone $txQuery)
+                ->where('status', TransactionStatus::Completed)
+                ->sum('total_amount'),
+        ];
+
+        $trustSummary = $user->isSeller() ? $user->sellerTrustSummary() : null;
+        $reviews = $user->isSeller()
+            ? $user->sellerReviews()->with(['buyer', 'transaction'])->latest()->limit(5)->get()
+            : collect();
+
+        return view('admin.users.show', compact('user', 'transactions', 'stats', 'trustSummary', 'reviews'));
+    }
+
     public function toggleStatus(Request $request, User $user): RedirectResponse
     {
         if ($user->id === $request->user()->id) {
-            return back()->withErrors(['user' => 'Anda tidak dapat menonaktifkan akun Anda sendiri.']);
+            return back()->withErrors(['user' => 'Anda tidak dapat memblokir akun Anda sendiri.']);
         }
 
         $validated = $request->validate([
@@ -55,7 +96,7 @@ class UserController extends Controller
 
         $this->auditLogService->log(
             admin: $request->user(),
-            action: $newStatus ? 'user.activated' : 'user.deactivated',
+            action: $newStatus ? 'user.activated' : 'user.blocked',
             target: $user,
             reason: $validated['reason'],
             oldValues: ['is_active' => $oldStatus],
@@ -63,6 +104,52 @@ class UserController extends Controller
             request: $request,
         );
 
-        return back()->with('success', $newStatus ? 'Akun pengguna diaktifkan.' : 'Akun pengguna dinonaktifkan.');
+        return back()->with('success', $newStatus ? 'Blokir akun pengguna berhasil dibuka (diaktifkan).' : 'Akun pengguna berhasil diblokir.');
+    }
+
+    public function destroy(Request $request, User $user): RedirectResponse
+    {
+        if ($user->id === $request->user()->id || $user->isAdmin()) {
+            return back()->withErrors(['user' => 'Akun administrator tidak dapat dihapus.']);
+        }
+
+        $hasActiveTransactions = Transaction::query()
+            ->where(function ($query) use ($user): void {
+                $query->where('seller_id', $user->id)
+                    ->orWhere('buyer_id', $user->id);
+            })
+            ->whereIn('status', [
+                TransactionStatus::WaitingBuyer,
+                TransactionStatus::WaitingPayment,
+                TransactionStatus::Paid,
+                TransactionStatus::Processing,
+                TransactionStatus::Shipped,
+                TransactionStatus::Disputed,
+                TransactionStatus::RefundPending,
+            ])
+            ->exists();
+
+        if ($hasActiveTransactions) {
+            return back()->withErrors(['user' => 'Pengguna masih memiliki transaksi aktif/berjalan. Selesaikan atau batalkan transaksi terlebih dahulu sebelum menghapus akun.']);
+        }
+
+        $validated = $request->validate([
+            'reason' => ['required', 'string', 'min:5', 'max:500'],
+        ]);
+
+        $this->auditLogService->log(
+            admin: $request->user(),
+            action: 'user.deleted',
+            target: $user,
+            reason: $validated['reason'],
+            oldValues: ['email' => $user->email, 'role' => $user->role->value],
+            newValues: ['deleted' => true],
+            request: $request,
+        );
+
+        $user->delete();
+
+        return redirect()->route('admin.users.index')
+            ->with('success', "Akun {$user->name} berhasil dihapus.");
     }
 }

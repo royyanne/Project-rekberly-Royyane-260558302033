@@ -451,3 +451,94 @@ test('buyer shipping address is saved on approval, synced to default_address, an
         ->assertSee($address)
         ->assertSee('Salin Alamat');
 });
+
+test('admin can view user detail page with transactions, bank accounts, and seller reputation', function () {
+    $admin = User::factory()->admin()->create();
+    $seller = User::factory()->seller()->create(['name' => 'Penjual Detail Test']);
+    $buyer = User::factory()->buyer()->create();
+
+    $seller->bankAccounts()->create([
+        'bank_name' => 'Mandiri',
+        'account_number' => '137000112233',
+        'account_holder_name' => 'Penjual Detail Test',
+        'is_primary' => true,
+    ]);
+
+    $tx = Transaction::factory()->create([
+        'seller_id' => $seller->id,
+        'buyer_id' => $buyer->id,
+        'buyer_email' => $buyer->email,
+        'code' => 'RKB-USR-DTL',
+        'title' => 'Produk Detail Test',
+        'status' => TransactionStatus::Completed,
+    ]);
+
+    $tx->review()->create([
+        'seller_id' => $seller->id,
+        'buyer_id' => $buyer->id,
+        'rating' => 5,
+        'comment' => 'Sangat memuaskan.',
+    ]);
+
+    $this->actingAs($buyer)
+        ->get(route('admin.users.show', $seller))
+        ->assertForbidden();
+
+    $this->actingAs($admin)
+        ->get(route('admin.users.show', $seller))
+        ->assertOk()
+        ->assertSee('Penjual Detail Test')
+        ->assertSee('137000112233')
+        ->assertSee('RKB-USR-DTL')
+        ->assertSee('5.0 (1 Ulasan)');
+});
+
+test('admin can block and soft delete seller or buyer with active transaction safeguard', function () {
+    $admin = User::factory()->admin()->create();
+    $otherAdmin = User::factory()->admin()->create();
+    $seller = User::factory()->seller()->create();
+    $buyer = User::factory()->buyer()->create();
+
+    $activeTx = Transaction::factory()->create([
+        'seller_id' => $seller->id,
+        'buyer_id' => $buyer->id,
+        'buyer_email' => $buyer->email,
+        'status' => TransactionStatus::Paid,
+    ]);
+
+    // Block seller
+    $this->actingAs($admin)
+        ->post(route('admin.users.toggle-status', $seller), [
+            'reason' => 'Terindikasi pelanggaran aturan',
+        ])
+        ->assertRedirect();
+
+    expect($seller->fresh()->is_active)->toBeFalse();
+
+    // Cannot delete seller with active transaction
+    $this->actingAs($admin)
+        ->delete(route('admin.users.destroy', $seller), [
+            'reason' => 'Hapus akun bermasalah',
+        ])
+        ->assertSessionHasErrors('user');
+
+    expect($seller->fresh()->deleted_at)->toBeNull();
+
+    // Cannot delete another admin
+    $this->actingAs($admin)
+        ->delete(route('admin.users.destroy', $otherAdmin), [
+            'reason' => 'Coba hapus admin',
+        ])
+        ->assertSessionHasErrors('user');
+
+    // Complete transaction, then seller can be soft-deleted
+    $activeTx->update(['status' => TransactionStatus::Completed]);
+
+    $this->actingAs($admin)
+        ->delete(route('admin.users.destroy', $seller), [
+            'reason' => 'Akun ditutup permanen atas permintaan',
+        ])
+        ->assertRedirect(route('admin.users.index'));
+
+    expect(User::withTrashed()->find($seller->id)?->deleted_at)->not->toBeNull();
+});
