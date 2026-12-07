@@ -2,15 +2,19 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\DisputeStatus;
+use App\Enums\PayoutType;
 use App\Enums\TransactionStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Transaction;
 use App\Services\AuditLogService;
 use App\Services\NotificationService;
+use App\Services\PayoutService;
 use App\Services\TransactionStatusService;
 use DomainException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -20,6 +24,7 @@ class TransactionController extends Controller
         public TransactionStatusService $statusService,
         public AuditLogService $auditLogService,
         public NotificationService $notificationService,
+        public PayoutService $payoutService,
     ) {}
 
     public function index(Request $request): View
@@ -92,7 +97,7 @@ class TransactionController extends Controller
                 fputcsv($handle, [
                     $tx->code,
                     $tx->title,
-                    $tx->seller->name,
+                    $tx->seller?->name ?? 'Pengguna Terhapus',
                     $tx->buyer?->name ?? $tx->buyer_name,
                     $tx->buyer?->email ?? $tx->buyer_email,
                     (string) $tx->amount,
@@ -132,15 +137,33 @@ class TransactionController extends Controller
         ]);
 
         $oldStatus = $transaction->status->value;
+        $admin = $request->user();
 
         try {
-            $this->statusService->transition(
-                $transaction,
-                TransactionStatus::Cancelled,
-                $request->user(),
-                $validated['reason'],
-                ['cancellation_reason' => $validated['reason']],
-            );
+            DB::transaction(function () use ($transaction, $admin, $validated, $oldStatus): void {
+                $cancelledTx = $this->statusService->transition(
+                    $transaction,
+                    TransactionStatus::Cancelled,
+                    $admin,
+                    $validated['reason'],
+                    ['cancellation_reason' => $validated['reason']],
+                );
+
+                if ($oldStatus === TransactionStatus::Disputed->value) {
+                    $cancelledTx->disputes()
+                        ->whereIn('status', [DisputeStatus::Open, DisputeStatus::UnderReview])
+                        ->update([
+                            'status' => DisputeStatus::Closed,
+                            'resolution_decision' => "Transaksi dibatalkan oleh admin: {$validated['reason']}",
+                            'resolved_by' => $admin->id,
+                            'resolved_at' => now(),
+                        ]);
+
+                    if ($cancelledTx->buyer) {
+                        $this->payoutService->createForTransaction($cancelledTx, PayoutType::Refund);
+                    }
+                }
+            });
         } catch (DomainException $exception) {
             return back()->withErrors(['status' => $exception->getMessage()]);
         }

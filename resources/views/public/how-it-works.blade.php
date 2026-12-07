@@ -9,7 +9,7 @@
         @foreach([
             ['1. Penjual Membuat Transaksi', 'Penjual mengisi nama barang/jasa, deskripsi, harga, identitas pembeli, serta batas waktu persetujuan dan pembayaran.'],
             ['2. Pembeli Membuka Link Undangan', 'Pembeli meninjau detail transaksi melalui link token acak dan memilih Setujui atau Tolak.'],
-            ['3. Pembayaran Sandbox Terverifikasi', 'Setelah disetujui, pembeli melakukan simulasi pembayaran. Status PAID hanya diberikan setelah verifikasi backend.'],
+            ['3. Pembayaran Terverifikasi', 'Setelah disetujui, pembeli melakukan pembayaran sesuai instruksi di halaman transaksi. Status PAID diberikan setelah pembayaran terverifikasi.'],
             ['4. Penjual Mengirim Pesanan', 'Penjual memproses pesanan dan memasukkan nama kurir serta nomor resi pengiriman.'],
             ['5. Pembeli Mengonfirmasi Penerimaan', 'Setelah barang diterima sesuai deskripsi, pembeli menekan tombol Konfirmasi Barang Diterima sehingga transaksi selesai.'],
             ['6. Resolusi Sengketa', 'Jika terjadi kendala, pembeli atau penjual dapat membuka sengketa dengan bukti pendukung untuk ditinjau Admin.'],

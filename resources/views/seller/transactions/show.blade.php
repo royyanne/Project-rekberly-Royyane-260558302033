@@ -161,6 +161,22 @@
     </div>
 
     <div class="space-y-6">
+        @php
+            $openDispute = $transaction->disputes->first(fn ($d) => ! $d->status->isResolved());
+        @endphp
+        @if($openDispute)
+            <div class="bg-slate-900/90 rounded-2xl border border-rose-500/30 p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-bold text-rose-300 text-sm">Pengajuan Refund Aktif</h3>
+                    <x-status-badge :status="$openDispute->status" />
+                </div>
+                <p class="text-xs text-slate-400">Kategori: <strong class="text-slate-200">{{ $openDispute->category }}</strong></p>
+                <a href="{{ route('disputes.show', $openDispute) }}" class="block w-full text-center px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold hover:bg-slate-700 transition">
+                    Buka Ruang Diskusi Refund
+                </a>
+            </div>
+        @endif
+
         <!-- Aksi Pembatalan Penjual (Sebelum Pembayaran) -->
         @can('cancelBySeller', $transaction)
             <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-5 space-y-3">
@@ -219,8 +235,8 @@
                         @if($payout->reference)
                             <p class="font-mono text-slate-500">Ref: {{ $payout->reference }}</p>
                         @endif
-                        @if($payout->proof_path)
-                            <a href="{{ route('seller.payouts.proof', $payout) }}" target="_blank" class="inline-block font-semibold text-blue-600 hover:underline">
+                        @if($payout->proof_path && $payout->recipient_id === auth()->id())
+                            <a href="{{ route('seller.payouts.proof', $payout) }}" target="_blank" class="inline-block font-semibold text-blue-400 hover:underline">
                                 Lihat Bukti Transfer
                             </a>
                         @endif

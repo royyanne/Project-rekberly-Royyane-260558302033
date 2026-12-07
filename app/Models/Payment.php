@@ -55,12 +55,12 @@ class Payment extends Model
 
     public function payer(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'payer_id');
+        return $this->belongsTo(User::class, 'payer_id')->withTrashed();
     }
 
     public function verifier(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'verified_by');
+        return $this->belongsTo(User::class, 'verified_by')->withTrashed();
     }
 
     public function formattedAmount(): string

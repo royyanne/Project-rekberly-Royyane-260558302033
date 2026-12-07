@@ -47,7 +47,7 @@
                                     <p class="font-mono text-slate-700">{{ $payout->bankAccount->account_number }}</p>
                                     <p class="text-slate-500">a.n. {{ $payout->bankAccount->account_holder_name }}</p>
                                 @else
-                                    <span class="text-orange-700 font-semibold">Belum ada rekening</span>
+                                    <span class="text-amber-400 font-semibold">Belum ada rekening</span>
                                 @endif
                             </td>
                             <td class="px-5 py-3.5 font-bold text-slate-900">{{ $payout->formattedAmount() }}</td>
@@ -84,8 +84,8 @@
                                                     <input name="reference" type="text" required placeholder="TRF-20261130-001" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
                                                 </div>
                                                 <div>
-                                                    <label class="block text-xs font-medium text-slate-700 mb-1">Bukti Transfer (JPG/PNG/PDF, maks 2MB)</label>
-                                                    <input name="proof" type="file" required accept=".jpg,.jpeg,.png,.pdf" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white">
+                                                    <label class="block text-xs font-medium text-slate-700 mb-1">Bukti Transfer (JPG/PNG/WEBP/PDF, maks 2MB)</label>
+                                                    <input name="proof" type="file" required accept=".jpg,.jpeg,.png,.webp,.pdf" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
                                                 </div>
                                                 <div>
                                                     <label class="block text-xs font-medium text-slate-700 mb-1">Catatan (Opsional)</label>

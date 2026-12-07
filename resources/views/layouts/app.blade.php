@@ -256,7 +256,7 @@
 
                         <div id="notification-dropdown" class="hidden origin-top-right scale-95 opacity-0 transition-all ease-out duration-200 absolute right-0 mt-2 w-80 sm:w-96 bg-slate-900 border border-slate-800 text-slate-200 rounded-2xl shadow-2xl shadow-black/50 z-50 overflow-hidden">
                             <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-                                <span class="text-sm font-bold text-slate-100">Notifikasi ({{ $unreadCount }})</span>
+                                <span class="text-sm font-bold text-slate-100">Notifikasi (<span x-text="unreadCount">{{ $unreadCount }}</span>)</span>
                                 @if($unreadCount > 0)
                                     <form method="POST" action="{{ route('notifications.read-all') }}">
                                         @csrf

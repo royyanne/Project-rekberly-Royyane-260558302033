@@ -23,13 +23,22 @@ class AutoCompleteShippedTransactionsCommand extends Command
         PayoutService $payoutService,
         NotificationService $notificationService,
     ): int {
+        $now = now();
         $hours = max(1, (int) PlatformSetting::getValue('auto_complete_hours', 48));
-        $cutoff = now()->subHours($hours);
+        $cutoff = $now->copy()->subHours($hours);
 
         $transactions = Transaction::query()
             ->where('status', TransactionStatus::Shipped)
-            ->whereNotNull('shipped_at')
-            ->where('shipped_at', '<=', $cutoff)
+            ->where(function ($query) use ($now, $cutoff): void {
+                $query->where(function ($subQuery) use ($now): void {
+                    $subQuery->whereNotNull('auto_complete_at')
+                        ->where('auto_complete_at', '<=', $now);
+                })->orWhere(function ($subQuery) use ($cutoff): void {
+                    $subQuery->whereNull('auto_complete_at')
+                        ->whereNotNull('shipped_at')
+                        ->where('shipped_at', '<=', $cutoff);
+                });
+            })
             ->whereDoesntHave('disputes', function ($query): void {
                 $query->whereIn('status', [DisputeStatus::Open, DisputeStatus::UnderReview]);
             })

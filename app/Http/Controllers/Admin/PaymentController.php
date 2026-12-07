@@ -32,11 +32,13 @@ class PaymentController extends Controller
         $payments = Payment::query()
             ->with(['transaction', 'payer', 'verifier'])
             ->latest()
-            ->paginate(15, ['*'], 'payments_page');
+            ->paginate(15, ['*'], 'payments_page')
+            ->withQueryString();
 
         $webhooks = PaymentWebhook::query()
             ->latest('received_at')
-            ->paginate(15, ['*'], 'webhooks_page');
+            ->paginate(15, ['*'], 'webhooks_page')
+            ->withQueryString();
 
         return view('admin.payments.index', compact('verifyingPayments', 'payments', 'webhooks'));
     }

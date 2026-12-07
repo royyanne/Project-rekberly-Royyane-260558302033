@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\PayoutStatus;
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\Payout;
 use App\Models\UserBankAccount;
 use App\Services\PayoutService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
@@ -68,7 +71,7 @@ class ProfileController extends Controller
             $payoutService->attachBankAccountToWaitingPayouts($user, $bankAccount);
         }
 
-        return back()->with('success', 'Rekening / E-Wallet tujuan refund berhasil ditambahkan.');
+        return back()->with('success', 'Rekening / E-Wallet tujuan pencairan/refund berhasil ditambahkan.');
     }
 
     public function setPrimaryBankAccount(Request $request, UserBankAccount $bankAccount, PayoutService $payoutService): RedirectResponse
@@ -83,16 +86,60 @@ class ProfileController extends Controller
 
         $payoutService->attachBankAccountToWaitingPayouts($user, $bankAccount);
 
-        return back()->with('success', 'Rekening / E-Wallet utama tujuan refund berhasil diperbarui.');
+        return back()->with('success', 'Rekening / E-Wallet utama tujuan pencairan/refund berhasil diperbarui.');
     }
 
-    public function destroyBankAccount(Request $request, UserBankAccount $bankAccount): RedirectResponse
+    public function destroyBankAccount(Request $request, UserBankAccount $bankAccount, PayoutService $payoutService): RedirectResponse
     {
         if ($bankAccount->user_id !== $request->user()->id) {
             abort(403);
         }
 
-        $bankAccount->delete();
+        $user = $request->user();
+
+        DB::transaction(function () use ($user, $bankAccount, $payoutService): void {
+            $wasPrimary = $bankAccount->is_primary;
+            $deletedAccountId = $bankAccount->id;
+
+            $bankAccount->delete();
+
+            $fallbackAccount = $user->bankAccounts()
+                ->orderByDesc('is_primary')
+                ->latest('id')
+                ->first();
+
+            if ($fallbackAccount) {
+                if ($wasPrimary && ! $fallbackAccount->is_primary) {
+                    $fallbackAccount->update(['is_primary' => true]);
+                }
+
+                Payout::query()
+                    ->where('recipient_id', $user->id)
+                    ->whereIn('status', [PayoutStatus::Pending, PayoutStatus::WaitingBankAccount])
+                    ->where(function ($query) use ($deletedAccountId): void {
+                        $query->whereNull('bank_account_id')
+                            ->orWhere('bank_account_id', $deletedAccountId);
+                    })
+                    ->update([
+                        'bank_account_id' => $fallbackAccount->id,
+                        'status' => PayoutStatus::Pending->value,
+                    ]);
+
+                $payoutService->attachBankAccountToWaitingPayouts($user, $fallbackAccount);
+            } else {
+                Payout::query()
+                    ->where('recipient_id', $user->id)
+                    ->where('status', PayoutStatus::Pending)
+                    ->where(function ($query) use ($deletedAccountId): void {
+                        $query->whereNull('bank_account_id')
+                            ->orWhere('bank_account_id', $deletedAccountId);
+                    })
+                    ->update([
+                        'bank_account_id' => null,
+                        'status' => PayoutStatus::WaitingBankAccount->value,
+                    ]);
+            }
+        });
 
         return back()->with('success', 'Rekening bank berhasil dihapus.');
     }

@@ -127,7 +127,7 @@
                                     <p class="font-semibold text-slate-900">{{ $payout->bankAccount->bank_name }} — {{ $payout->bankAccount->account_number }}</p>
                                     <p class="text-slate-500">a.n. {{ $payout->bankAccount->account_holder_name }}</p>
                                 @else
-                                    <span class="text-orange-700 font-semibold">Menunggu Rekening Tujuan</span>
+                                    <span class="text-amber-400 font-semibold">Menunggu Rekening Tujuan</span>
                                 @endif
                             </td>
                             <td class="px-6 py-3.5 font-bold text-slate-900 tabular-nums">{{ $payout->formattedAmount() }}</td>

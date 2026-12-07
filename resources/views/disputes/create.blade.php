@@ -42,8 +42,8 @@
             </div>
 
             <div>
-                <label for="evidences" class="block text-sm font-medium text-slate-700 mb-1">Bukti Pendukung (JPG, PNG, PDF — maks. 2MB/file, maks. 5 file)</label>
-                <input id="evidences" name="evidences[]" type="file" multiple accept=".jpg,.jpeg,.png,.pdf" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                <label for="evidences" class="block text-sm font-medium text-slate-700 mb-1">Bukti Pendukung (JPG, PNG, WEBP, PDF — maks. 2MB/file, maks. 5 file)</label>
+                <input id="evidences" name="evidences[]" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
             </div>
 
             <button type="submit" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700">

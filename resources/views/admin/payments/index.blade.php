@@ -48,7 +48,7 @@
                             <td class="px-5 py-4 text-xs text-slate-600">{{ $vp->uploaded_at?->format('d M Y H:i') ?? $vp->created_at->format('d M Y H:i') }}</td>
                             <td class="px-5 py-4">
                                 @if($vp->proof_path)
-                                    <a href="{{ route('admin.payments.proof', $vp) }}" target="_blank" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-blue-700">
+                                    <a href="{{ route('admin.payments.proof', $vp) }}" target="_blank" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-500/15 border border-blue-500/30 hover:bg-blue-500/25 text-xs font-semibold text-blue-300 transition">
                                         Lihat Bukti Bayar
                                     </a>
                                 @else

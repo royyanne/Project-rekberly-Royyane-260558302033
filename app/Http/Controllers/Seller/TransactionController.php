@@ -91,19 +91,21 @@ class TransactionController extends Controller
             default => $amount + $feeAmount,
         };
 
+        $normalizedBuyerEmail = strtolower(trim($validated['buyer_email']));
+
         $matchedBuyer = User::query()
-            ->where('email', $validated['buyer_email'])
+            ->whereRaw('LOWER(email) = ?', [$normalizedBuyerEmail])
             ->where('role', 'buyer')
             ->first();
 
-        $transaction = DB::transaction(function () use ($seller, $validated, $amount, $feeAmount, $totalAmount, $matchedBuyer): Transaction {
+        $transaction = DB::transaction(function () use ($seller, $validated, $amount, $feeAmount, $totalAmount, $matchedBuyer, $normalizedBuyerEmail): Transaction {
             $transaction = Transaction::create([
                 'code' => 'RKB-'.now()->format('Ymd').'-'.strtoupper(Str::random(6)),
                 'invitation_token' => Str::random(64),
                 'seller_id' => $seller->id,
                 'buyer_id' => $matchedBuyer?->id,
                 'buyer_name' => $validated['buyer_name'],
-                'buyer_email' => strtolower($validated['buyer_email']),
+                'buyer_email' => $normalizedBuyerEmail,
                 'buyer_phone' => $validated['buyer_phone'] ?? null,
                 'title' => $validated['title'],
                 'description' => $validated['description'],

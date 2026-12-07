@@ -40,12 +40,13 @@ class WhatsAppNotificationService
 
         if ($driver === 'fonnte' && $token !== '') {
             try {
-                $response = Http::withHeaders([
-                    'Authorization' => $token,
-                ])->asForm()->post('https://api.fonnte.com/send', [
-                    'target' => $normalizedPhone,
-                    'message' => $message,
-                ]);
+                $response = Http::timeout(5)
+                    ->withHeaders([
+                        'Authorization' => $token,
+                    ])->asForm()->post('https://api.fonnte.com/send', [
+                        'target' => $normalizedPhone,
+                        'message' => $message,
+                    ]);
 
                 if ($response->failed()) {
                     Log::warning('[REKBERLY WhatsApp Fonnte Failed]', [

@@ -97,11 +97,11 @@
                     <form method="POST" action="{{ route('buyer.transactions.pay.upload-proof', $transaction) }}" enctype="multipart/form-data" class="space-y-4 pt-2 border-t border-blue-500/20">
                         @csrf
                         <div>
-                            <label for="proof" class="block text-xs font-bold text-slate-300 mb-1.5">Unggah Bukti Pembayaran QRIS (JPG, PNG, PDF — maks 2MB)</label>
+                            <label for="proof" class="block text-xs font-bold text-slate-300 mb-1.5">Unggah Bukti Pembayaran QRIS (JPG, PNG, WEBP, PDF — maks 2MB)</label>
                             <label for="proof" class="flex flex-col items-center justify-center w-full border-2 border-dashed border-slate-700 rounded-2xl p-5 bg-slate-900/70 hover:border-blue-500 hover:bg-blue-500/10 cursor-pointer transition">
                                 <svg class="w-8 h-8 text-blue-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
                                 <span id="proof-file-label" class="text-xs font-semibold text-slate-300">Klik atau seret file bukti transfer ke sini</span>
-                                <input id="proof" name="proof" type="file" required accept=".jpg,.jpeg,.png,.pdf" onchange="previewProofFile(this)" class="sr-only">
+                                <input id="proof" name="proof" type="file" required accept=".jpg,.jpeg,.png,.webp,.pdf" onchange="previewProofFile(this)" class="sr-only">
                             </label>
                             <img id="proof-preview" src="" alt="Pratinjau Bukti Transfer" class="hidden mt-3 max-h-48 mx-auto rounded-xl border border-slate-700 shadow-xs">
                         </div>

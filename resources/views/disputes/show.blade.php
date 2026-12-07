@@ -23,7 +23,7 @@
                     <p class="text-xs font-semibold text-slate-600 uppercase mb-2">Bukti Lampiran (Privat)</p>
                     <div class="flex flex-wrap gap-2">
                         @foreach($dispute->evidence_paths as $idx => $path)
-                            <a href="{{ route('disputes.evidence', [$dispute, basename($path)]) }}" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-blue-700">
+                            <a href="{{ route('disputes.evidence', [$dispute, basename($path)]) }}" target="_blank" class="px-3 py-1.5 rounded-lg bg-blue-500/15 border border-blue-500/30 hover:bg-blue-500/25 text-xs font-semibold text-blue-300 transition">
                                 Lihat Bukti #{{ $idx + 1 }}
                             </a>
                         @endforeach
@@ -68,7 +68,7 @@
                     @csrf
                     <textarea name="message" rows="2" required placeholder="Tulis tanggapan Anda..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"></textarea>
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <input name="attachment" type="file" accept=".jpg,.jpeg,.png,.pdf" class="text-xs">
+                        <input name="attachment" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" class="text-xs rounded-lg border px-2 py-1.5">
                         <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700">Kirim Balasan</button>
                     </div>
                 </form>

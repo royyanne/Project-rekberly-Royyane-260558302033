@@ -16,8 +16,8 @@
     $initialMessages = $transaction->messages->map(fn ($msg) => [
         'id' => $msg->id,
         'user_id' => $msg->user_id,
-        'user_name' => $msg->user->name,
-        'role_label' => $msg->user->role->label(),
+        'user_name' => $msg->user?->name ?? 'Pengguna Terhapus',
+        'role_label' => $msg->user?->role->label() ?? '-',
         'message' => $msg->message,
         'created_at' => $msg->created_at->format('d M Y H:i'),
     ])->values();

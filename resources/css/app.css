@@ -8,6 +8,10 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+[x-cloak] {
+    display: none !important;
+}
+
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -179,6 +183,12 @@ body.dark-app main textarea {
     background-color: rgba(2, 6, 23, 0.75);
     border-color: #334155;
     color: #f1f5f9;
+}
+
+body.dark-app main input[type="file"] {
+    background-color: rgba(2, 6, 23, 0.75);
+    border-color: #334155;
+    color: #cbd5e1;
 }
 
 body.dark-app main input::placeholder,

@@ -95,9 +95,16 @@
             </form>
         </div>
     @else
-        <div class="p-4 rounded-xl bg-slate-100 text-sm text-slate-700">
+        @php
+            $detailUrl = match (true) {
+                auth()->user()->isAdmin() => route('admin.transactions.show', $transaction),
+                auth()->user()->isSeller() => route('seller.transactions.show', $transaction),
+                default => route('buyer.transactions.show', $transaction),
+            };
+        @endphp
+        <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700 text-sm text-slate-200">
             Undangan ini sudah diproses atau tidak dapat disetujui lagi.
-            <a href="{{ route('buyer.transactions.show', $transaction) }}" class="font-semibold text-blue-600 hover:underline ml-1">Lihat Detail Transaksi</a>
+            <a href="{{ $detailUrl }}" class="font-semibold text-blue-400 hover:underline ml-1">Lihat Detail Transaksi</a>
         </div>
     @endcan
 </div>

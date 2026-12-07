@@ -18,7 +18,7 @@ class DashboardController extends Controller
             $query->where('buyer_id', $buyer->id)
                 ->orWhere(function ($subQuery) use ($buyer): void {
                     $subQuery->whereNull('buyer_id')
-                        ->where('buyer_email', $buyer->email);
+                        ->whereRaw('LOWER(buyer_email) = ?', [strtolower($buyer->email)]);
                 });
         });
 

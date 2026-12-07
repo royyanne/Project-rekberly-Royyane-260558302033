@@ -9,8 +9,8 @@
         <p class="text-slate-600 leading-relaxed">
             <strong>REKBERLY</strong> ("Transaksi Nyaman, Semua Jadi Aman.") adalah platform rekening bersama yang dirancang untuk membantu pembeli dan penjual melakukan transaksi daring secara terstruktur, transparan, dan terdokumentasi.
         </p>
-        <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-900">
-            <strong>Catatan Versi 1.0:</strong> Saat ini REKBERLY berjalan dalam <em>mode development dan simulasi pembayaran</em>. Belum ada penerimaan uang sungguhan, QRIS nyata, ataupun pencairan dana otomatis yang diaktifkan sebelum persetujuan resmi penyedia pembayaran berlisensi.
+        <div class="rounded-xl bg-blue-50 border border-blue-200 p-4 text-sm text-blue-900">
+            <strong>Transparansi & Keamanan Dana:</strong> Setiap transaksi di REKBERLY dilengkapi pelacakan status terstruktur, verifikasi pembayaran oleh sistem/admin, bukti pengiriman, serta mekanisme penyelesaian sengketa dan refund yang terdokumentasi.
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">

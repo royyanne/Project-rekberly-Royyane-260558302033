@@ -7,7 +7,7 @@
     <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-6">Pertanyaan yang Sering Diajukan (FAQ)</h1>
     <div class="space-y-4">
         @foreach([
-            ['Apakah REKBERLY sudah menerima uang sungguhan?', 'Belum. Versi pertama ini beroperasi dalam mode development dan simulasi pembayaran (sandbox). Tidak ada uang nyata atau QRIS nyata yang diproses.'],
+            ['Bagaimana cara pembayaran di REKBERLY?', 'Pembeli melakukan pembayaran melalui QRIS Merchant resmi atau metode pembayaran aktif yang tersedia pada halaman pembayaran transaksi, lalu menunggu verifikasi sistem/Admin.'],
             ['Siapa saja yang bisa melihat transaksi saya?', 'Hanya penjual pembuat transaksi, pembeli yang ditunjuk melalui email/undangan, dan admin REKBERLY yang berwenang.'],
             ['Bagaimana jika barang yang diterima rusak atau tidak sesuai?', 'Anda dapat mengajukan sengketa selama status transaksi memenuhi syarat (PAID, PROCESSING, atau SHIPPED) dengan melampirkan bukti foto/PDF.'],
             ['Apakah penjual bisa mengubah status pembayaran sendiri?', 'Tidak. Status pembayaran hanya dapat berubah melalui verifikasi layanan pembayaran di backend.'],

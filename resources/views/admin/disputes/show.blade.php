@@ -22,7 +22,7 @@
                     <p class="text-xs font-semibold text-slate-600 uppercase mb-2">Bukti Pendukung</p>
                     <div class="flex flex-wrap gap-2">
                         @foreach($dispute->evidence_paths as $idx => $path)
-                            <a href="{{ route('disputes.evidence', [$dispute, basename($path)]) }}" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-semibold text-blue-700">
+                            <a href="{{ route('disputes.evidence', [$dispute, basename($path)]) }}" target="_blank" class="px-3 py-1.5 rounded-lg bg-blue-500/15 border border-blue-500/30 hover:bg-blue-500/25 text-xs font-semibold text-blue-300 transition">
                                 Bukti #{{ $idx + 1 }}
                             </a>
                         @endforeach

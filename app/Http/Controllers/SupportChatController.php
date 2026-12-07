@@ -83,7 +83,7 @@ class SupportChatController extends Controller
                 'id' => $msg->id,
                 'sender_id' => $msg->sender_id,
                 'is_admin' => $msg->sender_id !== $userId,
-                'sender_name' => $msg->sender->name,
+                'sender_name' => $msg->sender?->name ?? 'Pengguna Terhapus',
                 'message' => $msg->message,
                 'created_at' => $msg->created_at->format('d M Y H:i'),
             ])

@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\PayoutStatus;
 use App\Enums\TransactionStatus;
 use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Models\Dispute;
+use App\Models\Payout;
 use App\Models\Transaction;
 use App\Models\User;
 use App\Services\AuditLogService;
@@ -131,6 +133,15 @@ class UserController extends Controller
 
         if ($hasActiveTransactions) {
             return back()->withErrors(['user' => 'Pengguna masih memiliki transaksi aktif/berjalan. Selesaikan atau batalkan transaksi terlebih dahulu sebelum menghapus akun.']);
+        }
+
+        $hasPendingPayouts = Payout::query()
+            ->where('recipient_id', $user->id)
+            ->whereIn('status', [PayoutStatus::WaitingBankAccount, PayoutStatus::Pending])
+            ->exists();
+
+        if ($hasPendingPayouts) {
+            return back()->withErrors(['user' => 'Pengguna masih memiliki antrean pencairan atau refund yang belum diproses.']);
         }
 
         $validated = $request->validate([

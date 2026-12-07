@@ -14,6 +14,7 @@ use App\Services\TransactionStatusService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -53,6 +54,12 @@ class DisputeController extends Controller
 
     public function resolve(Request $request, Dispute $dispute): RedirectResponse
     {
+        Gate::authorize('resolve', $dispute);
+
+        if ($dispute->status->isResolved()) {
+            return back()->withErrors(['status' => 'Pengajuan refund ini sudah berstatus final dan tidak dapat diubah lagi.']);
+        }
+
         $validated = $request->validate([
             'status' => ['required', 'string', Rule::in([
                 DisputeStatus::UnderReview->value,

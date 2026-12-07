@@ -7,6 +7,7 @@ use App\Enums\PaymentStatus;
 use App\Models\Payment;
 use App\Models\PaymentWebhook;
 use App\Models\Transaction;
+use DomainException;
 use Illuminate\Support\Facades\DB;
 
 class WebhookService
@@ -121,18 +122,26 @@ class WebhookService
                 return;
             }
 
-            if ($parsed['status'] === PaymentStatus::Paid->value) {
-                $this->paymentService->markPaymentVerified($payment, null, 'Terverifikasi melalui webhook.');
-            } elseif ($parsed['status'] === PaymentStatus::Failed->value) {
-                $this->paymentService->markPaymentFailed($payment, null, 'Gagal melalui webhook.');
-            } elseif ($parsed['status'] === PaymentStatus::Expired->value) {
-                $this->paymentService->markPaymentExpired($payment, null, 'Kedaluwarsa melalui webhook.');
-            }
+            try {
+                if ($parsed['status'] === PaymentStatus::Paid->value) {
+                    $this->paymentService->markPaymentVerified($payment, null, 'Terverifikasi melalui webhook.');
+                } elseif ($parsed['status'] === PaymentStatus::Failed->value) {
+                    $this->paymentService->markPaymentFailed($payment, null, 'Gagal melalui webhook.');
+                } elseif ($parsed['status'] === PaymentStatus::Expired->value) {
+                    $this->paymentService->markPaymentExpired($payment, null, 'Kedaluwarsa melalui webhook.');
+                }
 
-            $webhook->update([
-                'status' => 'PROCESSED',
-                'processed_at' => now(),
-            ]);
+                $webhook->update([
+                    'status' => 'PROCESSED',
+                    'processed_at' => now(),
+                ]);
+            } catch (DomainException $exception) {
+                $webhook->update([
+                    'status' => 'FAILED',
+                    'error_message' => $exception->getMessage(),
+                    'processed_at' => now(),
+                ]);
+            }
         });
 
         return $webhook->fresh();
