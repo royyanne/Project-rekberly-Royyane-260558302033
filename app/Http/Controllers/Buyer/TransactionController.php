@@ -318,9 +318,9 @@ class TransactionController extends Controller
         $gatewayName = $this->paymentService->gateway->gatewayName();
         $simulationAllowed = $this->paymentService->isSimulationAllowed();
 
-        $latestManualPayment = $transaction->payments()
+        $latestManualPayment = $transaction->payments
             ->where('gateway', 'manual_qris')
-            ->latest()
+            ->sortByDesc('id')
             ->first();
 
         $snapToken = null;

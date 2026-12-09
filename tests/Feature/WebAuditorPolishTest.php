@@ -1,7 +1,12 @@
 <?php
 
+use App\Enums\UserRole;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
 
 uses(RefreshDatabase::class);
 
@@ -57,12 +62,60 @@ test('SEC-01: ForceHttps middleware redirects HTTP to HTTPS when enabled and pas
         ->assertOk();
 });
 
-test('Performance & SEO: public pages include meta description, canonical URL, and non-blocking font preload', function () {
+test('Performance & SEO: public pages include meta description, canonical URL, skip-link, JSON-LD, sitemap, and non-blocking font preload', function () {
     foreach (['home', 'about', 'faq', 'transaction-room.preview'] as $routeName) {
         $this->get(route($routeName))
             ->assertOk()
+            ->assertHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups')
+            ->assertHeader('Cross-Origin-Resource-Policy', 'same-origin')
             ->assertSee('<meta name="description"', false)
             ->assertSee('<link rel="canonical"', false)
+            ->assertSee('href="#main-content"', false)
             ->assertSee('rel="preload" as="style" href="https://fonts.googleapis.com/', false);
     }
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('application/ld+json', false);
+
+    expect(file_exists(public_path('sitemap.xml')))->toBeTrue();
+});
+
+test('Security RBAC & QRIS Schema: User role/is_active are not mass-assignable, admin registration is blocked, and QRIS columns exist', function () {
+    $model = new User;
+    expect($model->isFillable('role'))->toBeFalse()
+        ->and($model->isFillable('is_active'))->toBeFalse();
+
+    $this->post(route('register.store'), [
+        'name' => 'Attacker Admin',
+        'email' => 'attacker-admin@example.com',
+        'phone' => '081234567890',
+        'role' => UserRole::Admin->value,
+        'password' => 'Password123!',
+        'password_confirmation' => 'Password123!',
+    ])->assertSessionHasErrors('role');
+
+    expect(User::query()->where('email', 'attacker-admin@example.com')->exists())->toBeFalse();
+
+    foreach (['proof_path', 'sender_notes', 'uploaded_at', 'verified_by'] as $column) {
+        expect(Schema::hasColumn('payments', $column))->toBeTrue("payments table should have {$column} column");
+    }
+
+    // Registration stores strictly hashed password (never plaintext)
+    $this->post(route('register.store'), [
+        'name' => 'Pembeli Hash Test',
+        'email' => 'hash-check@example.com',
+        'phone' => '081234567899',
+        'role' => UserRole::Buyer->value,
+        'password' => 'StrongPass123!',
+        'password_confirmation' => 'StrongPass123!',
+    ])->assertRedirect(route('buyer.dashboard'));
+
+    $rawPassword = DB::table('users')
+        ->where('email', 'hash-check@example.com')
+        ->value('password');
+
+    expect($rawPassword)->not->toBe('StrongPass123!')
+        ->and(Hash::isHashed($rawPassword))->toBeTrue()
+        ->and(Hash::check('StrongPass123!', $rawPassword))->toBeTrue();
 });

@@ -78,7 +78,8 @@ class MidtransPaymentGateway implements PaymentGatewayInterface
             ],
         ];
 
-        $response = Http::withBasicAuth($serverKey, '')
+        $response = Http::timeout(10)
+            ->withBasicAuth($serverKey, '')
             ->acceptJson()
             ->post($this->snapEndpointUrl(), $payload);
 
@@ -109,7 +110,7 @@ class MidtransPaymentGateway implements PaymentGatewayInterface
      */
     public function verifyWebhookSignature(string $rawPayload, array $headers): bool
     {
-        $serverKey = (string) config('services.midtrans.server_key', '');
+        $serverKey = trim((string) config('services.midtrans.server_key', ''));
 
         if ($serverKey === '') {
             return false;
@@ -121,12 +122,28 @@ class MidtransPaymentGateway implements PaymentGatewayInterface
             return false;
         }
 
-        $orderId = (string) ($payload['order_id'] ?? '');
-        $statusCode = (string) ($payload['status_code'] ?? '');
-        $grossAmount = (string) ($payload['gross_amount'] ?? '');
-        $providedSignature = (string) ($payload['signature_key'] ?? '');
+        $rawOrderId = $payload['order_id'] ?? null;
+        $rawStatusCode = $payload['status_code'] ?? null;
+        $rawGrossAmount = $payload['gross_amount'] ?? null;
+        $rawSignature = $payload['signature_key'] ?? null;
 
-        if ($orderId === '' || $statusCode === '' || $grossAmount === '' || $providedSignature === '') {
+        if (! is_scalar($rawOrderId) || ! is_scalar($rawStatusCode) || ! is_scalar($rawGrossAmount) || ! is_string($rawSignature)) {
+            return false;
+        }
+
+        $orderId = trim((string) $rawOrderId);
+        $statusCode = trim((string) $rawStatusCode);
+        $grossAmount = trim((string) $rawGrossAmount);
+        $providedSignature = strtolower(trim($rawSignature));
+
+        if (
+            $orderId === ''
+            || $statusCode === ''
+            || $grossAmount === ''
+            || ! is_numeric($grossAmount)
+            || strlen($providedSignature) !== 128
+            || ! ctype_xdigit($providedSignature)
+        ) {
             return false;
         }
 
@@ -149,19 +166,30 @@ class MidtransPaymentGateway implements PaymentGatewayInterface
      */
     public function parseWebhookPayload(array $payload): array
     {
-        $transactionStatus = strtolower((string) ($payload['transaction_status'] ?? ''));
-        $fraudStatus = strtolower((string) ($payload['fraud_status'] ?? 'accept'));
+        $rawTxStatus = $payload['transaction_status'] ?? '';
+        $rawFraudStatus = $payload['fraud_status'] ?? 'accept';
+        $rawOrderId = $payload['order_id'] ?? '';
+        $rawTxId = $payload['transaction_id'] ?? $rawOrderId;
+        $rawGrossAmount = $payload['gross_amount'] ?? 0;
+        $rawCurrency = $payload['currency'] ?? 'IDR';
+
+        $transactionStatus = is_scalar($rawTxStatus) ? strtolower((string) $rawTxStatus) : '';
+        $fraudStatus = is_scalar($rawFraudStatus) ? strtolower((string) $rawFraudStatus) : 'accept';
 
         $mappedStatus = match ($transactionStatus) {
             'settlement' => PaymentStatus::Paid->value,
-            'capture' => $fraudStatus === 'challenge' ? PaymentStatus::Pending->value : PaymentStatus::Paid->value,
+            'capture' => match ($fraudStatus) {
+                'accept' => PaymentStatus::Paid->value,
+                'deny' => PaymentStatus::Failed->value,
+                default => PaymentStatus::Pending->value,
+            },
             'expire' => PaymentStatus::Expired->value,
             'cancel', 'deny' => PaymentStatus::Failed->value,
             default => PaymentStatus::Pending->value,
         };
 
-        $orderId = (string) ($payload['order_id'] ?? '');
-        $transactionId = (string) ($payload['transaction_id'] ?? $orderId);
+        $orderId = is_scalar($rawOrderId) ? (string) $rawOrderId : '';
+        $transactionId = is_scalar($rawTxId) ? (string) $rawTxId : $orderId;
         $eventId = $transactionStatus === 'capture'
             ? "{$transactionId}-{$transactionStatus}-{$fraudStatus}"
             : "{$transactionId}-{$transactionStatus}";
@@ -171,8 +199,8 @@ class MidtransPaymentGateway implements PaymentGatewayInterface
             'event_type' => 'midtrans.'.$transactionStatus,
             'payment_reference' => $orderId,
             'transaction_code' => '',
-            'amount' => (float) ($payload['gross_amount'] ?? 0),
-            'currency' => strtoupper((string) ($payload['currency'] ?? 'IDR')),
+            'amount' => is_numeric($rawGrossAmount) ? (float) $rawGrossAmount : 0.0,
+            'currency' => is_scalar($rawCurrency) ? strtoupper((string) $rawCurrency) : 'IDR',
             'status' => $mappedStatus,
         ];
     }

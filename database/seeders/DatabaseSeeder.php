@@ -26,41 +26,47 @@ class DatabaseSeeder extends Seeder
             return;
         }
 
-        $admin = User::query()->firstOrCreate(
-            ['email' => 'admin@rekberly.local'],
-            [
+        $admin = User::query()->where('email', 'admin@rekberly.local')->first();
+        if (! $admin) {
+            $admin = (new User)->forceFill([
                 'name' => 'Admin REKBERLY',
-                'phone' => '081100000001',
+                'email' => 'admin@rekberly.local',
+                'phone' => '6281100000001',
                 'role' => UserRole::Admin,
                 'is_active' => true,
                 'email_verified_at' => now(),
                 'password' => Hash::make('Password123!'),
-            ],
-        );
+            ]);
+            $admin->save();
+        }
 
-        $seller = User::query()->firstOrCreate(
-            ['email' => 'penjual@rekberly.local'],
-            [
+        $seller = User::query()->where('email', 'penjual@rekberly.local')->first();
+        if (! $seller) {
+            $seller = (new User)->forceFill([
                 'name' => 'Budi Santoso (Penjual)',
-                'phone' => '081200000002',
+                'email' => 'penjual@rekberly.local',
+                'phone' => '6281200000002',
                 'role' => UserRole::Seller,
                 'is_active' => true,
                 'email_verified_at' => now(),
                 'password' => Hash::make('Password123!'),
-            ],
-        );
+            ]);
+            $seller->save();
+        }
 
-        $buyer = User::query()->firstOrCreate(
-            ['email' => 'pembeli@rekberly.local'],
-            [
+        $buyer = User::query()->where('email', 'pembeli@rekberly.local')->first();
+        if (! $buyer) {
+            $buyer = (new User)->forceFill([
                 'name' => 'Siti Aminah (Pembeli)',
-                'phone' => '081300000003',
+                'email' => 'pembeli@rekberly.local',
+                'phone' => '6281300000003',
                 'role' => UserRole::Buyer,
                 'is_active' => true,
                 'email_verified_at' => now(),
                 'password' => Hash::make('Password123!'),
-            ],
-        );
+            ]);
+            $buyer->save();
+        }
 
         $settings = [
             ['key' => 'platform_name', 'value' => 'REKBERLY', 'type' => 'string', 'description' => 'Nama resmi platform'],

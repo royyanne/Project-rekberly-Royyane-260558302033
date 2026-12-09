@@ -69,14 +69,18 @@ class SandboxPaymentGateway implements PaymentGatewayInterface
      */
     public function parseWebhookPayload(array $payload): array
     {
+        $str = static fn (string $key, string $default = ''): string => isset($payload[$key]) && is_scalar($payload[$key])
+            ? (string) $payload[$key]
+            : $default;
+
         return [
-            'event_id' => (string) ($payload['event_id'] ?? ''),
-            'event_type' => (string) ($payload['event_type'] ?? 'payment.status'),
-            'payment_reference' => (string) ($payload['payment_reference'] ?? ''),
-            'transaction_code' => (string) ($payload['transaction_code'] ?? ''),
-            'amount' => (float) ($payload['amount'] ?? 0),
-            'currency' => strtoupper((string) ($payload['currency'] ?? 'IDR')),
-            'status' => strtoupper((string) ($payload['status'] ?? '')),
+            'event_id' => $str('event_id'),
+            'event_type' => $str('event_type', 'payment.status'),
+            'payment_reference' => $str('payment_reference'),
+            'transaction_code' => $str('transaction_code'),
+            'amount' => isset($payload['amount']) && is_numeric($payload['amount']) ? (float) $payload['amount'] : 0.0,
+            'currency' => strtoupper($str('currency', 'IDR')),
+            'status' => strtoupper($str('status')),
         ];
     }
 }

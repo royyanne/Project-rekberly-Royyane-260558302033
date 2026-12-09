@@ -94,7 +94,7 @@ class UserController extends Controller
         $oldStatus = $user->is_active;
         $newStatus = ! $oldStatus;
 
-        $user->update(['is_active' => $newStatus]);
+        $user->forceFill(['is_active' => $newStatus])->save();
 
         $this->auditLogService->log(
             admin: $request->user(),

@@ -77,10 +77,36 @@ class PaymentController extends Controller
     {
         Gate::authorize('view', $payment);
 
-        if (! $payment->proof_path || ! Storage::disk('local')->exists($payment->proof_path)) {
+        $normalizedPath = $this->normalizeProofPath($payment->proof_path);
+
+        if ($normalizedPath === null || ! Storage::disk('local')->exists($normalizedPath)) {
             abort(404);
         }
 
-        return Storage::disk('local')->response($payment->proof_path);
+        return Storage::disk('local')->response($normalizedPath, basename($normalizedPath), [
+            'Cache-Control' => 'private, no-store, max-age=0',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    private function normalizeProofPath(?string $proofPath): ?string
+    {
+        if ($proofPath === null) {
+            return null;
+        }
+
+        $trimmed = trim($proofPath);
+
+        if ($trimmed === '' || str_contains($trimmed, "\0") || str_contains($trimmed, '..')) {
+            return null;
+        }
+
+        $normalized = ltrim(str_replace('\\', '/', $trimmed), '/');
+
+        if (! preg_match('#^payment-proofs/\d+/[A-Za-z0-9._-]+$#', $normalized)) {
+            return null;
+        }
+
+        return $normalized;
     }
 }

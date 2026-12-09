@@ -20,7 +20,11 @@ return new class extends Migration
             $table->string('status', 30)->default('PENDING')->index();
             $table->string('simulation_scenario', 30)->nullable();
             $table->json('gateway_payload')->nullable();
+            $table->string('proof_path')->nullable();
+            $table->text('sender_notes')->nullable();
+            $table->timestamp('uploaded_at')->nullable();
             $table->timestamp('verified_at')->nullable();
+            $table->foreignId('verified_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('expired_at')->nullable();
             $table->timestamp('failed_at')->nullable();
             $table->text('failure_reason')->nullable();

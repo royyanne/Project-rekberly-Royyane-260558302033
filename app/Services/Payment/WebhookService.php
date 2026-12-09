@@ -110,15 +110,18 @@ class WebhookService
         }
 
         DB::transaction(function () use ($webhook, $parsed, $safeProvider): void {
-            $payment = Payment::query()
-                ->with('transaction')
+            $paymentLookup = Payment::query()
+                ->select(['id', 'transaction_id'])
                 ->where('payment_reference', $parsed['payment_reference'])
-                ->lockForUpdate()
                 ->first();
 
             $transaction = $parsed['transaction_code'] !== ''
-                ? Transaction::query()->where('code', $parsed['transaction_code'])->first()
-                : $payment?->transaction;
+                ? Transaction::query()->where('code', $parsed['transaction_code'])->lockForUpdate()->first()
+                : ($paymentLookup ? Transaction::query()->whereKey($paymentLookup->transaction_id)->lockForUpdate()->first() : null);
+
+            $payment = $paymentLookup
+                ? Payment::query()->whereKey($paymentLookup->id)->lockForUpdate()->first()
+                : null;
 
             if (! $payment || ! $transaction || $payment->transaction_id !== $transaction->id) {
                 $webhook->update([
@@ -134,11 +137,25 @@ class WebhookService
                 $webhook->update(['transaction_code' => mb_substr($transaction->code, 0, 32, 'UTF-8')]);
             }
 
-            $expectedAmount = $safeProvider === 'midtrans'
-                ? (string) ($payment->gateway_payload['gross_amount'] ?? (int) round((float) $transaction->total_amount))
-                : (string) $transaction->total_amount;
+            $rawExpected = $safeProvider === 'midtrans'
+                ? ($payment->gateway_payload['gross_amount'] ?? round((float) $transaction->total_amount))
+                : $transaction->total_amount;
 
-            if (bccomp((string) $parsed['amount'], $expectedAmount, 2) !== 0) {
+            $actualAmount = $this->normalizeDecimalAmount($parsed['amount']);
+            $expectedAmount = $this->normalizeDecimalAmount($rawExpected);
+            $expectedTransactionAmount = $this->normalizeDecimalAmount(
+                $safeProvider === 'midtrans'
+                    ? round((float) $transaction->total_amount)
+                    : $transaction->total_amount,
+            );
+
+            if (
+                $actualAmount === null
+                || $expectedAmount === null
+                || $expectedTransactionAmount === null
+                || bccomp($actualAmount, $expectedAmount, 2) !== 0
+                || bccomp($actualAmount, $expectedTransactionAmount, 2) !== 0
+            ) {
                 $webhook->update([
                     'status' => 'FAILED',
                     'error_message' => 'Nominal webhook tidak sesuai dengan total transaksi.',
@@ -171,6 +188,24 @@ class WebhookService
         });
 
         return $webhook->fresh();
+    }
+
+    /**
+     * Normalize numeric monetary amounts into fixed 2-decimal strings for safe bccomp comparison.
+     */
+    private function normalizeDecimalAmount(mixed $value): ?string
+    {
+        if (! is_numeric($value)) {
+            return null;
+        }
+
+        $floatValue = (float) $value;
+
+        if (! is_finite($floatValue) || $floatValue <= 0.0) {
+            return null;
+        }
+
+        return number_format($floatValue, 2, '.', '');
     }
 
     /**

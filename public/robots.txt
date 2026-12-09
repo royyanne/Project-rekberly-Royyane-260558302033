@@ -1,2 +1,11 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin/
+Disallow: /seller/
+Disallow: /buyer/
+Disallow: /webhooks/
+Disallow: /t/
+Disallow: /dashboard
+Disallow: /profile
+
+Sitemap: https://cristallstore.my.id/sitemap.xml

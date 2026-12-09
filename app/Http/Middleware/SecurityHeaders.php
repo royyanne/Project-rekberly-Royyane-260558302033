@@ -27,6 +27,8 @@ class SecurityHeaders
             'X-Frame-Options' => 'SAMEORIGIN',
             'X-Content-Type-Options' => 'nosniff',
             'Referrer-Policy' => 'strict-origin-when-cross-origin',
+            'Cross-Origin-Opener-Policy' => 'same-origin-allow-popups',
+            'Cross-Origin-Resource-Policy' => 'same-origin',
         ];
 
         foreach ($baselineHeaders as $header => $value) {
@@ -43,7 +45,6 @@ class SecurityHeaders
 
         if (
             config('rekberly.security.hsts_enabled', true)
-            && app()->isProduction()
             && $request->isSecure()
             && ! $response->headers->has('Strict-Transport-Security')
         ) {

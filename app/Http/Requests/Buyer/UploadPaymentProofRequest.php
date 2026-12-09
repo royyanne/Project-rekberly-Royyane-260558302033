@@ -17,7 +17,7 @@ class UploadPaymentProofRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'proof' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:2048'],
+            'proof' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'mimetypes:image/jpeg,image/png,image/webp,application/pdf', 'max:2048'],
             'sender_notes' => ['nullable', 'string', 'max:1000'],
         ];
     }

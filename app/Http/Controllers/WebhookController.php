@@ -11,21 +11,35 @@ class WebhookController extends Controller
     public function handle(Request $request, string $provider, WebhookService $webhookService): JsonResponse
     {
         $rawPayload = $request->getContent();
-        $payload = $request->json()->all();
+        $decoded = json_decode($rawPayload, true);
+
+        if ($rawPayload === '' || ! is_array($decoded)) {
+            return response()->json([
+                'status' => 'FAILED',
+                'message' => 'Payload webhook tidak valid.',
+                'signature_valid' => false,
+            ], 400);
+        }
 
         $webhook = $webhookService->handle(
             provider: $provider,
             rawPayload: $rawPayload,
-            payload: $payload,
+            payload: $decoded,
             headers: $request->headers->all(),
         );
 
-        $statusCode = $webhook->signature_valid ? 200 : 401;
+        if (! $webhook->signature_valid) {
+            return response()->json([
+                'status' => 'FAILED',
+                'message' => 'Tanda tangan webhook tidak valid.',
+                'signature_valid' => false,
+            ], 401);
+        }
 
         return response()->json([
             'status' => $webhook->status,
             'event_id' => $webhook->event_id,
-            'signature_valid' => $webhook->signature_valid,
-        ], $statusCode);
+            'signature_valid' => true,
+        ], 200);
     }
 }

@@ -155,9 +155,23 @@ class PaymentService
                     return null;
                 }
 
-                $extension = strtolower($proofFile->extension() ?: 'bin');
-                $filename = Str::uuid().'.'.$extension;
-                $proofPath = $proofFile->storeAs("payment-proofs/{$lockedTransaction->id}", $filename, 'local');
+                $allowedExtensions = ['jpg', 'jpeg', 'png', 'webp', 'pdf'];
+                $allowedMimes = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+                $detectedMime = strtolower((string) ($proofFile->getMimeType() ?? ''));
+                $extension = strtolower((string) $proofFile->extension());
+
+                if (! in_array($extension, $allowedExtensions, true) || ! in_array($detectedMime, $allowedMimes, true)) {
+                    throw new DomainException('Format file bukti pembayaran tidak diizinkan. Gunakan JPG, PNG, WEBP, atau PDF.');
+                }
+
+                $filename = basename(Str::uuid().'.'.$extension);
+                $directory = 'payment-proofs/'.(int) $lockedTransaction->id;
+                $proofPath = $proofFile->storeAs($directory, $filename, 'local');
+
+                if (! is_string($proofPath) || str_contains($proofPath, '..') || ! str_starts_with($proofPath, $directory.'/')) {
+                    throw new DomainException('Gagal menyimpan bukti pembayaran secara aman.');
+                }
+
                 $storedProofPath = $proofPath;
 
                 $existingManual = $lockedTransaction->payments()
@@ -246,9 +260,13 @@ class PaymentService
     public function approveManualPayment(Payment $payment, User $admin, ?Request $request = null): Payment
     {
         $result = DB::transaction(function () use ($payment, $admin, $request): array {
+            Transaction::query()
+                ->whereKey($payment->transaction_id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
             /** @var Payment $lockedPayment */
             $lockedPayment = Payment::query()
-                ->with(['transaction.seller', 'transaction.buyer'])
                 ->whereKey($payment->id)
                 ->lockForUpdate()
                 ->firstOrFail();
@@ -479,9 +497,15 @@ class PaymentService
      */
     private function verifyPaymentWithinTransaction(Payment $payment, ?User $actor, string $reason): array
     {
+        /** @var Transaction $lockedTransaction */
+        $lockedTransaction = Transaction::query()
+            ->with(['seller', 'buyer'])
+            ->whereKey($payment->transaction_id)
+            ->lockForUpdate()
+            ->firstOrFail();
+
         /** @var Payment $lockedPayment */
         $lockedPayment = Payment::query()
-            ->with(['transaction.seller', 'transaction.buyer'])
             ->whereKey($payment->id)
             ->lockForUpdate()
             ->firstOrFail();
@@ -490,17 +514,26 @@ class PaymentService
             return [
                 'payment' => $lockedPayment,
                 'shouldNotify' => false,
-                'transaction' => $lockedPayment->transaction,
+                'transaction' => $lockedTransaction,
             ];
         }
 
-        $transaction = $lockedPayment->transaction;
+        $alreadyPaid = $lockedTransaction->payments()
+            ->where('status', PaymentStatus::Paid)
+            ->exists();
 
-        if ($transaction->status !== TransactionStatus::WaitingPayment) {
+        if ($alreadyPaid) {
+            throw new DomainException('Pembayaran untuk transaksi ini sudah terverifikasi sebelumnya.');
+        }
+
+        if ($lockedTransaction->status !== TransactionStatus::WaitingPayment) {
             throw new DomainException('Status transaksi tidak valid untuk verifikasi pembayaran.');
         }
 
-        if (bccomp((string) $lockedPayment->amount, (string) $transaction->total_amount, 2) !== 0) {
+        $paymentAmount = number_format((float) $lockedPayment->amount, 2, '.', '');
+        $transactionTotal = number_format((float) $lockedTransaction->total_amount, 2, '.', '');
+
+        if (bccomp($paymentAmount, $transactionTotal, 2) !== 0) {
             throw new DomainException('Nominal pembayaran tidak sesuai dengan total transaksi.');
         }
 
@@ -510,7 +543,7 @@ class PaymentService
         ]);
 
         $this->statusService->transition(
-            $transaction,
+            $lockedTransaction,
             TransactionStatus::Paid,
             $actor,
             $reason,
@@ -521,7 +554,7 @@ class PaymentService
         return [
             'payment' => $lockedPayment->fresh(),
             'shouldNotify' => true,
-            'transaction' => $transaction,
+            'transaction' => $lockedTransaction,
         ];
     }
 
@@ -530,18 +563,24 @@ class PaymentService
      */
     private function failPaymentWithinTransaction(Payment $payment, string $reason): array
     {
+        /** @var Transaction $lockedTransaction */
+        $lockedTransaction = Transaction::query()
+            ->with('buyer')
+            ->whereKey($payment->transaction_id)
+            ->lockForUpdate()
+            ->firstOrFail();
+
         /** @var Payment $lockedPayment */
         $lockedPayment = Payment::query()
-            ->with(['transaction.buyer'])
             ->whereKey($payment->id)
             ->lockForUpdate()
             ->firstOrFail();
 
-        if ($lockedPayment->status === PaymentStatus::Paid) {
+        if (in_array($lockedPayment->status, [PaymentStatus::Paid, PaymentStatus::Failed], true)) {
             return [
                 'payment' => $lockedPayment,
                 'shouldNotify' => false,
-                'transaction' => $lockedPayment->transaction,
+                'transaction' => $lockedTransaction,
             ];
         }
 
@@ -553,8 +592,8 @@ class PaymentService
 
         return [
             'payment' => $lockedPayment->fresh(),
-            'shouldNotify' => true,
-            'transaction' => $lockedPayment->transaction,
+            'shouldNotify' => $lockedTransaction->status === TransactionStatus::WaitingPayment,
+            'transaction' => $lockedTransaction,
         ];
     }
 
