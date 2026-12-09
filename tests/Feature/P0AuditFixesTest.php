@@ -156,6 +156,7 @@ test('admin cancelling disputed transaction transitions to refund pending and co
     // Buyer submits bank account -> payout promoted to PENDING -> Admin processes transfer -> REFUNDED
     $this->actingAs($buyer)
         ->post(route('profile.bank-accounts.store'), [
+            'current_password' => 'password',
             'bank_name' => 'BCA',
             'account_number' => '1234567890',
             'account_holder_name' => $buyer->name,

@@ -119,3 +119,17 @@ test('Security RBAC & QRIS Schema: User role/is_active are not mass-assignable, 
         ->and(Hash::isHashed($rawPassword))->toBeTrue()
         ->and(Hash::check('StrongPass123!', $rawPassword))->toBeTrue();
 });
+
+test('Production hardening: root and public .htaccess deny composer/package/env files and app config disables debug in production', function () {
+    $rootHtaccess = file_get_contents(base_path('.htaccess'));
+    $publicHtaccess = file_get_contents(public_path('.htaccess'));
+    $appConfig = file_get_contents(config_path('app.php'));
+
+    expect($rootHtaccess)->not->toBeFalse()
+        ->and($rootHtaccess)->toContain('composer')
+        ->and($rootHtaccess)->toContain('Require all denied')
+        ->and($rootHtaccess)->toContain('RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor|\\.git|\\.github|\\.agents)(/|$) - [F,L,NC]')
+        ->and($publicHtaccess)->toContain('composer')
+        ->and($publicHtaccess)->toContain('Require all denied')
+        ->and($appConfig)->toContain("env('APP_ENV', 'production') === 'production'");
+});

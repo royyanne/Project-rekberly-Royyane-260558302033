@@ -7,6 +7,7 @@ use App\Http\Requests\Admin\UpdateQrisSettingRequest;
 use App\Models\PlatformSetting;
 use App\Services\AuditLogService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -30,8 +31,10 @@ class QrisSettingController extends Controller
         return route('qris.merchant-image', ['v' => substr(sha1($normalized), 0, 12)]);
     }
 
-    public function image(): StreamedResponse
+    public function image(Request $request): StreamedResponse
     {
+        abort_unless($request->user() !== null, 401);
+
         $normalizedPath = self::normalizeImagePath(PlatformSetting::getValue('qris_image_path'));
 
         if ($normalizedPath === null || ! Storage::disk('public')->exists($normalizedPath)) {

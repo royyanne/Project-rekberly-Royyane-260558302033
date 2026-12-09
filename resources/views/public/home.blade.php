@@ -12,6 +12,9 @@
     <meta property="og:title" content="REKBERLY — Transaksi Game & Jasa Digital, Dijamin 100% Aman">
     <meta property="og:description" content="Platform rekening bersama (escrow) terpercaya untuk jual-beli akun game, item digital, dan jasa freelance.">
     <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('apple-touch-icon.png') }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="robots" content="index, follow">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=2">

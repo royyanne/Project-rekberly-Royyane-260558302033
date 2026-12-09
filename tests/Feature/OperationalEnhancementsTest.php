@@ -42,6 +42,7 @@ test('seller can manage payout account and it appears on admin payouts queue', f
 
     $this->actingAs($seller)
         ->post(route('profile.bank-accounts.store'), [
+            'current_password' => 'password',
             'bank_name' => 'BCA',
             'account_number' => '8899001122',
             'account_holder_name' => 'Toko Jaya Seller',

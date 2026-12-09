@@ -23,8 +23,26 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerate();
 
         $user = $request->user();
+        $intended = $request->session()->get('url.intended');
+
+        if (is_string($intended) && $this->isIncompatibleRolePath($intended, $user->role->value)) {
+            $request->session()->forget('url.intended');
+        }
 
         return redirect()->intended(route($user->role->dashboardRoute()));
+    }
+
+    private function isIncompatibleRolePath(string $url, string $role): bool
+    {
+        $path = ltrim((string) parse_url($url, PHP_URL_PATH), '/');
+
+        foreach (['admin', 'seller', 'buyer'] as $prefix) {
+            if (($path === $prefix || str_starts_with($path, $prefix.'/')) && $prefix !== $role) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public function destroy(Request $request): RedirectResponse

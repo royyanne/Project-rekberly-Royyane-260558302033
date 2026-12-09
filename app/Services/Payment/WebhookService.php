@@ -34,7 +34,10 @@ class WebhookService
         $parsedEventType = is_scalar($parsed['event_type'] ?? null) ? trim((string) $parsed['event_type']) : 'payment.status';
         $parsedPaymentRef = is_scalar($parsed['payment_reference'] ?? null) ? trim((string) $parsed['payment_reference']) : '';
         $parsedTxCode = is_scalar($parsed['transaction_code'] ?? null) ? trim((string) $parsed['transaction_code']) : '';
-        $parsedCurrency = is_scalar($parsed['currency'] ?? null) ? strtoupper(trim((string) $parsed['currency'])) : 'IDR';
+        $expectedSystemCurrency = strtoupper(trim((string) config('rekberly.currency', 'IDR')));
+        $parsedCurrency = is_scalar($parsed['currency'] ?? null)
+            ? strtoupper(trim((string) $parsed['currency']))
+            : '';
         $resolvedStatus = PaymentStatus::tryFromNormalized(
             is_scalar($parsed['status'] ?? null) ? (string) $parsed['status'] : null,
         );
@@ -108,7 +111,7 @@ class WebhookService
             return $webhook;
         }
 
-        if ($parsedCurrency !== strtoupper((string) config('rekberly.currency', 'IDR'))) {
+        if (! preg_match('/^[A-Z]{3}$/', $parsedCurrency) || $parsedCurrency !== $expectedSystemCurrency) {
             $webhook->update([
                 'status' => 'FAILED',
                 'error_message' => 'Mata uang tidak sesuai.',
@@ -128,7 +131,7 @@ class WebhookService
             return $webhook;
         }
 
-        DB::transaction(function () use ($webhook, $parsed, $safeProvider, $parsedPaymentRef, $parsedTxCode, $resolvedStatus): void {
+        DB::transaction(function () use ($webhook, $parsed, $safeProvider, $parsedPaymentRef, $parsedTxCode, $parsedCurrency, $expectedSystemCurrency, $resolvedStatus): void {
             $paymentLookup = $parsedPaymentRef !== ''
                 ? Payment::query()
                     ->select(['id', 'transaction_id'])
@@ -156,6 +159,23 @@ class WebhookService
 
             if ($webhook->transaction_code === null) {
                 $webhook->update(['transaction_code' => mb_substr($transaction->code, 0, 32, 'UTF-8')]);
+            }
+
+            $paymentCurrency = strtoupper(trim((string) ($payment->currency ?? '')));
+
+            if (
+                $paymentCurrency === ''
+                || ! preg_match('/^[A-Z]{3}$/', $paymentCurrency)
+                || $parsedCurrency !== $paymentCurrency
+                || $paymentCurrency !== $expectedSystemCurrency
+            ) {
+                $webhook->update([
+                    'status' => 'FAILED',
+                    'error_message' => 'Mata uang webhook tidak sesuai dengan transaksi.',
+                    'processed_at' => now(),
+                ]);
+
+                return;
             }
 
             $rawExpected = $safeProvider === 'midtrans'

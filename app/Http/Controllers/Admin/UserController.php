@@ -100,6 +100,10 @@ class UserController extends Controller
 
         $user->forceFill(['is_active' => $newStatus])->save();
 
+        if (! $newStatus) {
+            $user->invalidateSessions();
+        }
+
         $this->auditLogService->log(
             admin: $request->user(),
             action: $newStatus ? 'user.activated' : 'user.blocked',
@@ -166,6 +170,7 @@ class UserController extends Controller
         $tombstonedEmail = mb_substr($tombstonePrefix.$user->email, 0, 255, 'UTF-8');
 
         $user->forceFill(['email' => $tombstonedEmail])->save();
+        $user->invalidateSessions();
         $user->delete();
 
         return redirect()->route('admin.users.index')

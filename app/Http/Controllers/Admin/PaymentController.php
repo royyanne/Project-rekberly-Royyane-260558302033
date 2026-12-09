@@ -73,8 +73,9 @@ class PaymentController extends Controller
         return back()->with('success', 'Bukti pembayaran ditolak dan dikembalikan ke Pembeli untuk unggah ulang.');
     }
 
-    public function proof(Payment $payment): StreamedResponse
+    public function proof(Request $request, Payment $payment): StreamedResponse
     {
+        abort_unless($request->user() !== null, 401);
         Gate::authorize('view', $payment);
 
         $normalizedPath = $this->normalizeProofPath($payment->proof_path);

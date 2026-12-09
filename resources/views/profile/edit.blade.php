@@ -42,12 +42,16 @@
             </div>
             <div>
                 <label for="profile_email" class="block text-sm font-medium text-slate-300 mb-1">Email</label>
-                <input id="profile_email" name="email" type="email" value="{{ old('email', $user->email) }}" required class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2.5 text-sm">
+                <input id="profile_email" name="email" type="email" value="{{ old('email', $user->email) }}" autocomplete="email" required class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2.5 text-sm">
                 <p class="text-xs text-slate-400 mt-1">Mengubah alamat email akan mereset status verifikasi dan mengirimkan tautan verifikasi baru.</p>
             </div>
             <div>
+                <label for="profile_current_password" class="block text-sm font-medium text-slate-300 mb-1">Kata Sandi Saat Ini (Wajib jika mengubah email)</label>
+                <input id="profile_current_password" name="current_password" type="password" autocomplete="current-password" placeholder="Kosongkan jika email tidak diubah" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2.5 text-sm">
+            </div>
+            <div>
                 <label for="profile_phone" class="block text-sm font-medium text-slate-300 mb-1">Nomor WhatsApp Aktif</label>
-                <input id="profile_phone" name="phone" type="text" value="{{ old('phone', $user->phone) }}" required placeholder="081234567890" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2.5 text-sm">
+                <input id="profile_phone" name="phone" type="text" value="{{ old('phone', $user->phone) }}" autocomplete="tel" required placeholder="081234567890" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2.5 text-sm">
                 <p class="text-xs text-slate-400 mt-1">Digunakan untuk notifikasi transaksi (format 08... otomatis dinormalisasi ke 628...).</p>
             </div>
             <div>
@@ -66,15 +70,15 @@
             @method('PUT')
             <div>
                 <label for="current_password" class="block text-sm font-medium text-slate-300 mb-1">Kata Sandi Saat Ini</label>
-                <input id="current_password" name="current_password" type="password" required class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2.5 text-sm">
+                <input id="current_password" name="current_password" type="password" autocomplete="current-password" required class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2.5 text-sm">
             </div>
             <div>
                 <label for="new_password" class="block text-sm font-medium text-slate-300 mb-1">Kata Sandi Baru</label>
-                <input id="new_password" name="password" type="password" required class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2.5 text-sm">
+                <input id="new_password" name="password" type="password" autocomplete="new-password" required class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2.5 text-sm">
             </div>
             <div>
                 <label for="password_confirmation" class="block text-sm font-medium text-slate-300 mb-1">Konfirmasi Kata Sandi Baru</label>
-                <input id="password_confirmation" name="password_confirmation" type="password" required class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2.5 text-sm">
+                <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2.5 text-sm">
             </div>
             <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-cyan-500/30 text-slate-100 text-sm font-semibold hover:bg-slate-700 active:scale-95 transition">Perbarui Kata Sandi</button>
         </form>

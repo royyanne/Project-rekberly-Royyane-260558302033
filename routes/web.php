@@ -89,11 +89,21 @@ Route::middleware(['auth', 'active'])->group(function (): void {
 
     // Profile & Bank Accounts
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
-    Route::post('/profile/bank-accounts', [ProfileController::class, 'storeBankAccount'])->name('profile.bank-accounts.store');
-    Route::patch('/profile/bank-accounts/{bankAccount}/primary', [ProfileController::class, 'setPrimaryBankAccount'])->name('profile.bank-accounts.primary');
-    Route::delete('/profile/bank-accounts/{bankAccount}', [ProfileController::class, 'destroyBankAccount'])->name('profile.bank-accounts.destroy');
+    Route::put('/profile', [ProfileController::class, 'update'])
+        ->middleware('throttle:10,1')
+        ->name('profile.update');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])
+        ->middleware('throttle:6,1')
+        ->name('profile.password');
+    Route::post('/profile/bank-accounts', [ProfileController::class, 'storeBankAccount'])
+        ->middleware(['verified', 'throttle:10,1'])
+        ->name('profile.bank-accounts.store');
+    Route::patch('/profile/bank-accounts/{bankAccount}/primary', [ProfileController::class, 'setPrimaryBankAccount'])
+        ->middleware(['verified', 'throttle:10,1'])
+        ->name('profile.bank-accounts.primary');
+    Route::delete('/profile/bank-accounts/{bankAccount}', [ProfileController::class, 'destroyBankAccount'])
+        ->middleware(['verified', 'throttle:10,1'])
+        ->name('profile.bank-accounts.destroy');
 
     // Customer Support Chat (Buyer & Seller)
     Route::get('/support/chat', [SupportChatController::class, 'index'])->name('support.chat');
@@ -129,18 +139,24 @@ Route::middleware(['auth', 'active'])->group(function (): void {
         ->name('disputes.messages.store');
     Route::get('/disputes/{dispute}/evidence/{filename}', [DisputeController::class, 'evidence'])->name('disputes.evidence');
 
-    // Payment Proof (Protected by PaymentPolicy::view for Admin or owning Buyer)
-    Route::get('/payments/{payment}/proof', [AdminPaymentController::class, 'proof'])->name('admin.payments.proof');
+    // Payment Proof (Protected by auth + PaymentPolicy::view for Admin or owning Buyer)
+    Route::get('/payments/{payment}/proof', [AdminPaymentController::class, 'proof'])
+        ->name('admin.payments.proof');
 
     // Official QRIS Merchant Image (Authenticated Users)
-    Route::get('/qris/merchant-image', [AdminQrisSettingController::class, 'image'])->name('qris.merchant-image');
+    Route::get('/qris/merchant-image', [AdminQrisSettingController::class, 'image'])
+        ->name('qris.merchant-image');
 
     // Seller Routes
     Route::prefix('seller')->name('seller.')->middleware('role:seller')->group(function (): void {
         Route::get('/dashboard', SellerDashboardController::class)->name('dashboard');
         Route::get('/transactions', [SellerTransactionController::class, 'index'])->name('transactions.index');
-        Route::get('/transactions/create', [SellerTransactionController::class, 'create'])->name('transactions.create');
-        Route::post('/transactions', [SellerTransactionController::class, 'store'])->name('transactions.store');
+        Route::get('/transactions/create', [SellerTransactionController::class, 'create'])
+            ->middleware('verified')
+            ->name('transactions.create');
+        Route::post('/transactions', [SellerTransactionController::class, 'store'])
+            ->middleware('verified')
+            ->name('transactions.store');
         Route::get('/transactions/history', [SellerTransactionController::class, 'history'])->name('transactions.history');
         Route::get('/transactions/{transaction}', [SellerTransactionController::class, 'show'])->name('transactions.show');
         Route::post('/transactions/{transaction}/process', [SellerTransactionController::class, 'startProcessing'])->name('transactions.process');
@@ -160,13 +176,19 @@ Route::middleware(['auth', 'active'])->group(function (): void {
         Route::get('/transactions', [BuyerTransactionController::class, 'index'])->name('transactions.index');
         Route::get('/transactions/history', [BuyerTransactionController::class, 'history'])->name('transactions.history');
         Route::get('/transactions/{transaction}', [BuyerTransactionController::class, 'show'])->name('transactions.show');
-        Route::post('/transactions/{transaction}/approve', [BuyerTransactionController::class, 'approve'])->name('transactions.approve');
+        Route::post('/transactions/{transaction}/approve', [BuyerTransactionController::class, 'approve'])
+            ->middleware('verified')
+            ->name('transactions.approve');
         Route::post('/transactions/{transaction}/reject', [BuyerTransactionController::class, 'reject'])->name('transactions.reject');
-        Route::get('/transactions/{transaction}/pay', [BuyerTransactionController::class, 'paymentPage'])->name('transactions.pay');
+        Route::get('/transactions/{transaction}/pay', [BuyerTransactionController::class, 'paymentPage'])
+            ->middleware('verified')
+            ->name('transactions.pay');
         Route::post('/transactions/{transaction}/pay/upload-proof', [BuyerTransactionController::class, 'uploadProof'])
-            ->middleware('throttle:15,1')
+            ->middleware(['verified', 'throttle:15,1'])
             ->name('transactions.pay.upload-proof');
-        Route::post('/transactions/{transaction}/pay/simulate', [BuyerTransactionController::class, 'simulatePayment'])->name('transactions.pay.simulate');
+        Route::post('/transactions/{transaction}/pay/simulate', [BuyerTransactionController::class, 'simulatePayment'])
+            ->middleware('verified')
+            ->name('transactions.pay.simulate');
         Route::post('/transactions/{transaction}/confirm', [BuyerTransactionController::class, 'confirmReceipt'])->name('transactions.confirm');
         Route::post('/transactions/{transaction}/review', [BuyerTransactionController::class, 'storeReview'])->name('transactions.reviews.store');
         Route::post('/disputes/{dispute}/cancel', [DisputeController::class, 'cancelByBuyer'])->name('disputes.cancel');

@@ -28,9 +28,19 @@
     Header always unset X-Powered-By
 
     <FilesMatch "\.(css|js|woff2?|svg|png|jpe?g|webp|ico)$">
-        Header set Cache-Control "public, max-age=2592000"
+        Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
 </IfModule>
+
+<FilesMatch "(^\.|^(composer|package|package-lock)\.(json|lock)$|\.(env|bak|sql|sqlite|log|sh|md|yml|yaml|ini)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
 
 <IfModule mod_expires.c>
     ExpiresActive On

@@ -9,6 +9,10 @@ class PayoutPolicy
 {
     public function view(User $user, Payout $payout): bool
     {
+        if (! $user->is_active) {
+            return false;
+        }
+
         if ($user->isAdmin()) {
             return true;
         }
@@ -18,6 +22,6 @@ class PayoutPolicy
 
     public function process(User $user, Payout $payout): bool
     {
-        return $user->isAdmin();
+        return $user->is_active && $user->isAdmin();
     }
 }

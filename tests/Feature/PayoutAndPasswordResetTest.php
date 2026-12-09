@@ -75,6 +75,7 @@ test('payout is automatically queued when transaction is completed with and with
     // Adding bank account in profile automatically promotes WAITING_BANK_ACCOUNT to PENDING
     $this->actingAs($sellerNoBank)
         ->post(route('profile.bank-accounts.store'), [
+            'current_password' => 'password',
             'bank_name' => 'Mandiri',
             'account_number' => '9876543210',
             'account_holder_name' => $sellerNoBank->name,

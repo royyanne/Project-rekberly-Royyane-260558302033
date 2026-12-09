@@ -21,6 +21,7 @@ use DomainException;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
@@ -156,6 +157,15 @@ class TransactionController extends Controller
 
         if (! $user) {
             return view('buyer.transactions.invitation-guest', compact('transaction'));
+        }
+
+        if (! $user->is_active) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')
+                ->withErrors(['email' => 'Akun Anda telah dinonaktifkan oleh administrator.']);
         }
 
         if ($user->isBuyer() && $transaction->buyer_id === null) {

@@ -7,7 +7,6 @@ use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password as PasswordRule;
@@ -22,19 +21,33 @@ class NewPasswordController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $request->validate([
-            'token' => ['required'],
-            'email' => ['required', 'email'],
-            'password' => ['required', 'confirmed', PasswordRule::min(8)->letters()->numbers()],
+        $request->merge([
+            'email' => Str::lower(trim((string) $request->input('email'))),
         ]);
+
+        $validated = $request->validate([
+            'token' => ['required', 'string'],
+            'email' => ['required', 'email', 'max:255'],
+            'password' => ['required', 'confirmed', 'max:72', PasswordRule::min(8)->letters()->numbers()],
+        ]);
+
+        $targetUser = User::query()->where('email', $validated['email'])->first();
+
+        if ($targetUser && ! $targetUser->is_active) {
+            return back()
+                ->withInput($request->only('email'))
+                ->withErrors(['email' => __(Password::INVALID_TOKEN)]);
+        }
 
         $status = Password::reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),
             function (User $user, string $password): void {
                 $user->forceFill([
-                    'password' => Hash::make($password),
+                    'password' => $password,
                     'remember_token' => Str::random(60),
                 ])->save();
+
+                $user->invalidateSessions(rotateRememberToken: false);
 
                 event(new PasswordReset($user));
             },

@@ -15,7 +15,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="name" class="block text-sm font-medium text-[#CBD5E1] mb-1">Nama Lengkap</label>
-                        <input id="name" name="name" type="text" value="{{ old('name') }}" required class="w-full rounded-xl px-3.5 py-2.5 text-sm">
+                        <input id="name" name="name" type="text" value="{{ old('name') }}" autocomplete="name" required class="w-full rounded-xl px-3.5 py-2.5 text-sm">
                     </div>
 
                     <div>
@@ -29,19 +29,19 @@
 
                 <div>
                     <label for="email" class="block text-sm font-medium text-[#CBD5E1] mb-1">Email</label>
-                    <input id="email" name="email" type="email" value="{{ old('email') }}" required class="w-full rounded-xl px-3.5 py-2.5 text-sm">
+                    <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" required class="w-full rounded-xl px-3.5 py-2.5 text-sm">
                 </div>
 
                 <div>
                     <label for="phone" class="block text-sm font-medium text-[#CBD5E1] mb-1">Nomor WhatsApp Aktif</label>
-                    <input id="phone" name="phone" type="text" value="{{ old('phone') }}" required placeholder="081234567890 (otomatis dinormalisasi ke 628...)" class="w-full rounded-xl px-3.5 py-2.5 text-sm">
+                    <input id="phone" name="phone" type="text" value="{{ old('phone') }}" autocomplete="tel" required placeholder="081234567890 (otomatis dinormalisasi ke 628...)" class="w-full rounded-xl px-3.5 py-2.5 text-sm">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="password" class="block text-sm font-medium text-[#CBD5E1] mb-1">Kata Sandi</label>
                         <div class="relative">
-                            <input id="password" name="password" type="password" required placeholder="Min. 8 karakter" class="w-full rounded-xl pl-3.5 pr-14 py-2.5 text-sm">
+                            <input id="password" name="password" type="password" autocomplete="new-password" required placeholder="Min. 8 karakter" class="w-full rounded-xl pl-3.5 pr-14 py-2.5 text-sm">
                             <button type="button" onclick="toggleRegPassword('password', this)" class="absolute inset-y-0 right-0 pr-3 text-xs font-semibold text-[#94A3B8] hover:text-[#00F0FF]">Lihat</button>
                         </div>
                     </div>
@@ -49,7 +49,7 @@
                     <div>
                         <label for="password_confirmation" class="block text-sm font-medium text-[#CBD5E1] mb-1">Konfirmasi Kata Sandi</label>
                         <div class="relative">
-                            <input id="password_confirmation" name="password_confirmation" type="password" required class="w-full rounded-xl pl-3.5 pr-14 py-2.5 text-sm">
+                            <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required class="w-full rounded-xl pl-3.5 pr-14 py-2.5 text-sm">
                             <button type="button" onclick="toggleRegPassword('password_confirmation', this)" class="absolute inset-y-0 right-0 pr-3 text-xs font-semibold text-[#94A3B8] hover:text-[#00F0FF]">Lihat</button>
                         </div>
                     </div>

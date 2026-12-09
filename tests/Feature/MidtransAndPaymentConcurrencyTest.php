@@ -327,3 +327,133 @@ test('BUG-01: PaymentStatus::tryFromNormalized handles lowercase/mixed-case webh
         ->assertOk()
         ->assertJson(['status' => 'FAILED']);
 });
+
+test('SEC-01 & SEC-02: guests and unauthorized users are blocked from protected routes and payment proof stream endpoint', function () {
+    $seller = User::factory()->create(['role' => UserRole::Seller]);
+    $buyer = User::factory()->create(['role' => UserRole::Buyer]);
+    $otherBuyer = User::factory()->create(['role' => UserRole::Buyer]);
+
+    $tx = Transaction::factory()->create([
+        'seller_id' => $seller->id,
+        'buyer_id' => $buyer->id,
+        'buyer_email' => $buyer->email,
+        'status' => TransactionStatus::WaitingPayment,
+    ]);
+
+    $payment = Payment::create([
+        'transaction_id' => $tx->id,
+        'payer_id' => $buyer->id,
+        'payment_reference' => 'PAY-SEC-STREAM-01',
+        'gateway' => 'manual_qris',
+        'method' => 'qris_manual',
+        'amount' => $tx->total_amount,
+        'currency' => 'IDR',
+        'status' => PaymentStatus::Verifying,
+        'proof_path' => "payment-proofs/{$tx->id}/proof.png",
+    ]);
+
+    $protectedUrls = [
+        route('dashboard'),
+        route('profile.edit'),
+        route('admin.dashboard'),
+        route('buyer.dashboard'),
+        route('seller.dashboard'),
+        route('admin.payments.proof', $payment),
+        route('qris.merchant-image'),
+    ];
+
+    foreach ($protectedUrls as $url) {
+        $this->get($url)->assertRedirect(route('login'));
+        $this->getJson($url)->assertUnauthorized();
+    }
+
+    // Authenticated non-owning buyer gets 403 on payment proof stream
+    $this->actingAs($otherBuyer)
+        ->get(route('admin.payments.proof', $payment))
+        ->assertForbidden();
+});
+
+test('BUG-01: webhook processing strictly validates currency against system and payment currency before amount verification', function () {
+    config()->set('rekberly.payment_gateway', 'sandbox');
+    config()->set('rekberly.webhook_secret', 'currency-check-secret');
+    config()->set('rekberly.currency', 'IDR');
+
+    $seller = User::factory()->create(['role' => UserRole::Seller]);
+    $buyer = User::factory()->create(['role' => UserRole::Buyer]);
+
+    $tx = Transaction::factory()->create([
+        'seller_id' => $seller->id,
+        'buyer_id' => $buyer->id,
+        'buyer_email' => $buyer->email,
+        'amount' => 200000,
+        'fee_amount' => 0,
+        'total_amount' => 200000,
+        'status' => TransactionStatus::WaitingPayment,
+    ]);
+
+    $payment = Payment::create([
+        'transaction_id' => $tx->id,
+        'payer_id' => $buyer->id,
+        'payment_reference' => 'PAY-CURR-001',
+        'gateway' => 'sandbox',
+        'method' => 'sandbox_simulation',
+        'amount' => 200000,
+        'currency' => 'IDR',
+        'status' => PaymentStatus::Pending,
+    ]);
+
+    // 1. Mismatched currency (USD) is rejected
+    $usdPayload = [
+        'event_id' => 'evt-curr-usd-1',
+        'payment_reference' => $payment->payment_reference,
+        'transaction_code' => $tx->code,
+        'status' => 'PAID',
+        'amount' => '200000.00',
+        'currency' => 'USD',
+    ];
+    $usdRaw = json_encode($usdPayload, JSON_THROW_ON_ERROR);
+    $usdSig = hash_hmac('sha256', $usdRaw, 'currency-check-secret');
+
+    $this->withHeaders(['X-Rekberly-Signature' => $usdSig])
+        ->postJson('/webhooks/payment/sandbox', $usdPayload)
+        ->assertOk()
+        ->assertJson(['status' => 'FAILED']);
+
+    // 2. Empty currency ('') is rejected rather than defaulted to IDR
+    $emptyCurrPayload = [
+        'event_id' => 'evt-curr-empty-1',
+        'payment_reference' => $payment->payment_reference,
+        'transaction_code' => $tx->code,
+        'status' => 'PAID',
+        'amount' => '200000.00',
+        'currency' => '',
+    ];
+    $emptyRaw = json_encode($emptyCurrPayload, JSON_THROW_ON_ERROR);
+    $emptySig = hash_hmac('sha256', $emptyRaw, 'currency-check-secret');
+
+    $this->withHeaders(['X-Rekberly-Signature' => $emptySig])
+        ->postJson('/webhooks/payment/sandbox', $emptyCurrPayload)
+        ->assertOk()
+        ->assertJson(['status' => 'FAILED']);
+
+    // 3. Payment record with non-matching currency fails inside DB transaction check
+    $payment->update(['currency' => 'SGD']);
+
+    $idrPayload = [
+        'event_id' => 'evt-curr-mismatch-db-1',
+        'payment_reference' => $payment->payment_reference,
+        'transaction_code' => $tx->code,
+        'status' => 'PAID',
+        'amount' => '200000.00',
+        'currency' => 'IDR',
+    ];
+    $idrRaw = json_encode($idrPayload, JSON_THROW_ON_ERROR);
+    $idrSig = hash_hmac('sha256', $idrRaw, 'currency-check-secret');
+
+    $this->withHeaders(['X-Rekberly-Signature' => $idrSig])
+        ->postJson('/webhooks/payment/sandbox', $idrPayload)
+        ->assertOk()
+        ->assertJson(['status' => 'FAILED']);
+
+    expect($tx->fresh()->status)->toBe(TransactionStatus::WaitingPayment);
+});

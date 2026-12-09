@@ -37,17 +37,19 @@
 
                     <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/15">
                         @if(! $account->is_primary)
-                            <form method="POST" action="{{ route('profile.bank-accounts.primary', $account) }}">
+                            <form method="POST" action="{{ route('profile.bank-accounts.primary', $account) }}" onsubmit="const pwd = window.prompt('Masukkan kata sandi akun Anda untuk menjadikan rekening ini sebagai rekening utama:'); if (!pwd) return false; this.querySelector('input[name=current_password]').value = pwd; return true;">
                                 @csrf
                                 @method('PATCH')
+                                <input type="hidden" name="current_password" value="">
                                 <button type="submit" class="px-3 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-semibold transition">
                                     Jadikan Utama
                                 </button>
                             </form>
                         @endif
-                        <form method="POST" action="{{ route('profile.bank-accounts.destroy', $account) }}" onsubmit="return confirm('Yakin ingin menghapus rekening {{ $account->bank_name }} ({{ $account->account_number }})?')">
+                        <form method="POST" action="{{ route('profile.bank-accounts.destroy', $account) }}" onsubmit="const pwd = window.prompt('Masukkan kata sandi akun Anda untuk menghapus rekening {{ $account->bank_name }} ({{ $account->account_number }}):'); if (!pwd) return false; this.querySelector('input[name=current_password]').value = pwd; return true;">
                             @csrf
                             @method('DELETE')
+                            <input type="hidden" name="current_password" value="">
                             <button type="submit" class="px-3 py-1 rounded-lg bg-rose-500/80 hover:bg-rose-500 text-white text-xs font-semibold transition">
                                 Hapus
                             </button>
@@ -64,7 +66,7 @@
         <form method="POST" action="{{ route('profile.bank-accounts.store') }}" class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-4">
             @csrf
             <h3 class="text-sm font-bold text-slate-100">Tambah Rekening Bank / E-Wallet Pencairan</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <div>
                     <label for="bank_name" class="block text-xs font-semibold text-slate-300 mb-1">Bank / E-Wallet</label>
                     <select id="bank_name" name="bank_name" required class="w-full rounded-xl border border-slate-700 bg-slate-900 text-slate-100 px-3 py-2.5 text-sm">
@@ -81,6 +83,10 @@
                 <div>
                     <label for="account_holder_name" class="block text-xs font-semibold text-slate-300 mb-1">Nama Pemilik Rekening</label>
                     <input id="account_holder_name" name="account_holder_name" type="text" required placeholder="Sesuai buku tabungan / akun" class="w-full rounded-xl border border-slate-700 bg-slate-900 text-slate-100 px-3 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label for="bank_current_password" class="block text-xs font-semibold text-slate-300 mb-1">Konfirmasi Kata Sandi</label>
+                    <input id="bank_current_password" name="current_password" type="password" autocomplete="current-password" required placeholder="Kata sandi akun Anda" class="w-full rounded-xl border border-slate-700 bg-slate-900 text-slate-100 px-3 py-2.5 text-sm">
                 </div>
             </div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

@@ -18,7 +18,7 @@
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-[#00F0FF]/70">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                         </span>
-                        <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus class="w-full rounded-xl pl-10 pr-3.5 py-2.5 text-sm">
+                        <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="username" placeholder="nama@email.com" required autofocus class="w-full rounded-xl pl-10 pr-3.5 py-2.5 text-sm">
                     </div>
                 </div>
 
@@ -28,19 +28,19 @@
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-[#00F0FF]/70">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                         </span>
-                        <input id="password" name="password" type="password" required class="w-full rounded-xl pl-10 pr-16 py-2.5 text-sm">
-                        <button type="button" onclick="togglePasswordVisibility('password', this)" class="absolute inset-y-0 right-0 pr-3.5 text-xs font-semibold text-[#94A3B8] hover:text-[#00F0FF]">
+                        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required class="w-full rounded-xl pl-10 pr-16 py-2.5 text-sm">
+                        <button type="button" onclick="togglePasswordVisibility('password', this)" aria-label="Tampilkan atau sembunyikan kata sandi" class="absolute inset-y-0 right-0 px-3.5 min-w-[44px] inline-flex items-center justify-center text-xs font-semibold text-[#94A3B8] hover:text-[#00F0FF]">
                             Lihat
                         </button>
                     </div>
                 </div>
 
                 <div class="flex items-center justify-between text-sm">
-                    <label class="inline-flex items-center gap-2 text-[#94A3B8]">
-                        <input type="checkbox" name="remember" class="rounded border-cyan-500/40 bg-[#080E1A] text-[#00F0FF] focus:ring-cyan-400">
+                    <label for="remember" class="inline-flex items-center gap-2 text-[#94A3B8] min-h-[36px] cursor-pointer">
+                        <input id="remember" type="checkbox" name="remember" value="1" @checked(old('remember')) class="rounded border-cyan-500/40 bg-[#080E1A] text-[#00F0FF] focus:ring-cyan-400">
                         <span>Ingat saya</span>
                     </label>
-                    <a href="{{ route('password.request') }}" class="font-semibold text-[#00F0FF] hover:underline">Lupa Password?</a>
+                    <a href="{{ route('password.request') }}" class="inline-flex items-center min-h-[36px] font-semibold text-[#00F0FF] hover:underline">Lupa Password?</a>
                 </div>
 
                 <button type="submit" class="hud-btn w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 font-extrabold text-sm shadow-[0_0_24px_-4px_rgba(0,240,255,0.65)] transition">

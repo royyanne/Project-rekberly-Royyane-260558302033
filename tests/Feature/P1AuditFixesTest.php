@@ -242,6 +242,7 @@ test('email verification resets on email change and blocks unverified buyer from
             'name' => 'Attacker Renamed',
             'email' => $victimEmail,
             'phone' => '081200001111',
+            'current_password' => 'password',
         ])
         ->assertSessionHas('warning');
 
@@ -262,7 +263,7 @@ test('email verification resets on email change and blocks unverified buyer from
         ->post(route('buyer.transactions.approve', $tx), [
             'shipping_address' => 'Jl. Jendral Sudirman No. 123, Jakarta',
         ])
-        ->assertForbidden();
+        ->assertRedirect(route('verification.notice'));
 
     $this->actingAs($attacker)
         ->get(route('buyer.invitations.index'))

@@ -230,7 +230,9 @@ test('buyer email lookup is case insensitive and deleting bank account keeps pen
     ]);
 
     $this->actingAs($seller)
-        ->delete(route('profile.bank-accounts.destroy', $bank1))
+        ->delete(route('profile.bank-accounts.destroy', $bank1), [
+            'current_password' => 'password',
+        ])
         ->assertRedirect();
 
     $payout->refresh();

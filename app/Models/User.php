@@ -13,6 +13,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 #[Fillable(['name', 'email', 'phone', 'default_address', 'password'])]
 #[Hidden(['password', 'remember_token'])]
@@ -47,6 +49,29 @@ class User extends Authenticatable implements MustVerifyEmail
     public function isBuyer(): bool
     {
         return $this->role === UserRole::Buyer;
+    }
+
+    /**
+     * Invalidate active database sessions for this user and optionally rotate remember_token.
+     */
+    public function invalidateSessions(?string $exceptSessionId = null, bool $rotateRememberToken = true): void
+    {
+        if ($rotateRememberToken) {
+            $this->forceFill([
+                'remember_token' => Str::random(60),
+            ])->saveQuietly();
+        }
+
+        if (config('session.driver') === 'database') {
+            $query = DB::table((string) config('session.table', 'sessions'))
+                ->where('user_id', $this->id);
+
+            if ($exceptSessionId !== null && $exceptSessionId !== '') {
+                $query->where('id', '!=', $exceptSessionId);
+            }
+
+            $query->delete();
+        }
     }
 
     public function sellerTransactions(): HasMany

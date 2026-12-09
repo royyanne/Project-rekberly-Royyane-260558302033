@@ -171,7 +171,10 @@ class MidtransPaymentGateway implements PaymentGatewayInterface
         $rawOrderId = $payload['order_id'] ?? '';
         $rawTxId = $payload['transaction_id'] ?? $rawOrderId;
         $rawGrossAmount = $payload['gross_amount'] ?? 0;
-        $rawCurrency = $payload['currency'] ?? 'IDR';
+        $rawCurrency = array_key_exists('currency', $payload)
+            ? $payload['currency']
+            : (string) config('rekberly.currency', 'IDR');
+        $currency = is_scalar($rawCurrency) ? strtoupper(trim((string) $rawCurrency)) : '';
 
         $transactionStatus = is_scalar($rawTxStatus) ? strtolower((string) $rawTxStatus) : '';
         $fraudStatus = is_scalar($rawFraudStatus) ? strtolower((string) $rawFraudStatus) : 'accept';
@@ -200,7 +203,7 @@ class MidtransPaymentGateway implements PaymentGatewayInterface
             'payment_reference' => $orderId,
             'transaction_code' => '',
             'amount' => is_numeric($rawGrossAmount) ? (float) $rawGrossAmount : 0.0,
-            'currency' => is_scalar($rawCurrency) ? strtoupper((string) $rawCurrency) : 'IDR',
+            'currency' => $currency,
             'status' => $mappedStatus,
         ];
     }

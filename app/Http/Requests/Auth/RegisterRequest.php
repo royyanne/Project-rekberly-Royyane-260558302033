@@ -3,7 +3,10 @@
 namespace App\Http\Requests\Auth;
 
 use App\Enums\UserRole;
+use App\Support\PhoneNumber;
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
@@ -12,6 +15,15 @@ class RegisterRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('email')) {
+            $this->merge([
+                'email' => Str::lower(trim((string) $this->input('email'))),
+            ]);
+        }
     }
 
     /**
@@ -29,9 +41,21 @@ class RegisterRequest extends FormRequest
                 'max:255',
                 Rule::unique('users', 'email')->whereNull('deleted_at'),
             ],
-            'phone' => ['required', 'string', 'max:30'],
+            'phone' => [
+                'required',
+                'string',
+                'max:30',
+                function (string $attribute, mixed $value, Closure $fail): void {
+                    $normalized = PhoneNumber::normalize((string) $value);
+                    $length = strlen($normalized);
+
+                    if ($length < 9 || $length > 16) {
+                        $fail('Nomor WhatsApp tidak valid. Masukkan minimal 9 digit angka.');
+                    }
+                },
+            ],
             'role' => ['required', 'string', Rule::in([UserRole::Seller->value, UserRole::Buyer->value])],
-            'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
+            'password' => ['required', 'confirmed', 'max:72', Password::min(8)->letters()->numbers()],
         ];
     }
 

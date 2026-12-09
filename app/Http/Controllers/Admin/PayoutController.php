@@ -57,14 +57,41 @@ class PayoutController extends Controller
         return back()->with('success', 'Pencairan dana berhasil ditandai sudah ditransfer dan dicatat ke audit log.');
     }
 
-    public function proof(Payout $payout): StreamedResponse
+    public function proof(Request $request, Payout $payout): StreamedResponse
     {
+        abort_unless($request->user() !== null, 401);
         Gate::authorize('view', $payout);
 
-        if (! $payout->proof_path || ! Storage::disk('local')->exists($payout->proof_path)) {
+        $normalizedPath = $this->normalizeProofPath($payout->proof_path);
+
+        if ($normalizedPath === null || ! Storage::disk('local')->exists($normalizedPath)) {
             abort(404);
         }
 
-        return Storage::disk('local')->response($payout->proof_path);
+        return Storage::disk('local')->response($normalizedPath, basename($normalizedPath), [
+            'Cache-Control' => 'private, no-store, max-age=0',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    private function normalizeProofPath(?string $proofPath): ?string
+    {
+        if ($proofPath === null) {
+            return null;
+        }
+
+        $trimmed = trim($proofPath);
+
+        if ($trimmed === '' || str_contains($trimmed, "\0") || str_contains($trimmed, '..')) {
+            return null;
+        }
+
+        $normalized = ltrim(str_replace('\\', '/', $trimmed), '/');
+
+        if (! preg_match('#^[A-Za-z0-9/_.-]+$#', $normalized)) {
+            return null;
+        }
+
+        return $normalized;
     }
 }

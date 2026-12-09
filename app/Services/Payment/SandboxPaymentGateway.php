@@ -73,13 +73,17 @@ class SandboxPaymentGateway implements PaymentGatewayInterface
             ? (string) $payload[$key]
             : $default;
 
+        $currency = array_key_exists('currency', $payload)
+            ? (is_scalar($payload['currency']) ? strtoupper(trim((string) $payload['currency'])) : '')
+            : strtoupper((string) config('rekberly.currency', 'IDR'));
+
         return [
             'event_id' => $str('event_id'),
             'event_type' => $str('event_type', 'payment.status'),
             'payment_reference' => $str('payment_reference'),
             'transaction_code' => $str('transaction_code'),
             'amount' => isset($payload['amount']) && is_numeric($payload['amount']) ? (float) $payload['amount'] : 0.0,
-            'currency' => strtoupper($str('currency', 'IDR')),
+            'currency' => $currency,
             'status' => strtoupper($str('status')),
         ];
     }

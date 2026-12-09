@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
@@ -20,11 +21,16 @@ class PasswordResetLinkController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $request->validate([
-            'email' => ['required', 'email'],
+        $request->merge([
+            'email' => Str::lower(trim((string) $request->input('email'))),
         ]);
 
-        $throttleKey = 'password-reset:'.Str::transliterate(Str::lower($request->string('email')).'|'.$request->ip());
+        $validated = $request->validate([
+            'email' => ['required', 'email', 'max:255'],
+        ]);
+
+        $email = $validated['email'];
+        $throttleKey = 'password-reset:'.Str::transliterate($email.'|'.$request->ip());
 
         if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
             $seconds = RateLimiter::availableIn($throttleKey);
@@ -36,14 +42,15 @@ class PasswordResetLinkController extends Controller
 
         RateLimiter::hit($throttleKey, 60);
 
-        $status = Password::sendResetLink($request->only('email'));
+        $user = User::query()->where('email', $email)->first();
 
-        if ($status === Password::RESET_LINK_SENT) {
-            return back()->with('success', 'Tautan reset kata sandi telah dikirim ke email Anda (cek log mail pada mode lokal).');
+        if ($user && $user->is_active) {
+            Password::sendResetLink(['email' => $email]);
         }
 
-        return back()
-            ->withInput($request->only('email'))
-            ->withErrors(['email' => __($status)]);
+        return back()->with(
+            'success',
+            'Jika alamat email terdaftar dan aktif, tautan reset kata sandi telah dikirim ke email Anda.',
+        );
     }
 }

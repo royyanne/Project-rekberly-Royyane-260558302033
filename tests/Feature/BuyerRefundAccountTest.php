@@ -46,6 +46,7 @@ test('buyer can add e-wallet refund account, set default primary, and see it in 
     // Add first account (BCA)
     $this->actingAs($buyer)
         ->post(route('profile.bank-accounts.store'), [
+            'current_password' => 'password',
             'bank_name' => 'BCA',
             'account_number' => '1122334455',
             'account_holder_name' => $buyer->name,
@@ -55,6 +56,7 @@ test('buyer can add e-wallet refund account, set default primary, and see it in 
     // Add second account (DANA E-Wallet)
     $this->actingAs($buyer)
         ->post(route('profile.bank-accounts.store'), [
+            'current_password' => 'password',
             'bank_name' => 'DANA',
             'account_number' => '081234567890',
             'account_holder_name' => $buyer->name,
@@ -65,12 +67,16 @@ test('buyer can add e-wallet refund account, set default primary, and see it in 
 
     // Outsider cannot set primary
     $this->actingAs($otherBuyer)
-        ->patch(route('profile.bank-accounts.primary', $danaAccount))
+        ->patch(route('profile.bank-accounts.primary', $danaAccount), [
+            'current_password' => 'password',
+        ])
         ->assertForbidden();
 
     // Buyer sets DANA as primary Default Refund
     $this->actingAs($buyer)
-        ->patch(route('profile.bank-accounts.primary', $danaAccount))
+        ->patch(route('profile.bank-accounts.primary', $danaAccount), [
+            'current_password' => 'password',
+        ])
         ->assertRedirect();
 
     expect($danaAccount->fresh()->is_primary)->toBeTrue();

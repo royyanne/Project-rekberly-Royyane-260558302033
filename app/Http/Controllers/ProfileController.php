@@ -11,7 +11,6 @@ use App\Support\PhoneNumber;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
@@ -27,7 +26,7 @@ class ProfileController extends Controller
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
         $user = $request->user();
-        $validated = $request->validated();
+        $validated = $request->safe()->except(['current_password']);
         $validated['phone'] = PhoneNumber::normalize($validated['phone']);
         $emailChanged = strcasecmp($user->email, $validated['email']) !== 0;
 
@@ -54,23 +53,32 @@ class ProfileController extends Controller
     public function updatePassword(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'current_password' => ['required', 'current_password'],
-            'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
+            'current_password' => ['required', 'string', 'current_password'],
+            'password' => ['required', 'confirmed', 'different:current_password', 'max:72', Password::min(8)->letters()->numbers()],
+        ], [
+            'password.different' => 'Kata sandi baru harus berbeda dari kata sandi saat ini.',
         ]);
 
-        $request->user()->update([
-            'password' => Hash::make($validated['password']),
+        $user = $request->user();
+        $user->update([
+            'password' => $validated['password'],
         ]);
 
-        return back()->with('success', 'Kata sandi berhasil diperbarui.');
+        $request->session()->regenerate();
+        $user->invalidateSessions(exceptSessionId: $request->session()->getId());
+
+        return back()->with('success', 'Kata sandi berhasil diperbarui dan sesi di perangkat lain telah dikeluarkan.');
     }
 
     public function storeBankAccount(Request $request, PayoutService $payoutService): RedirectResponse
     {
         $validated = $request->validate([
+            'current_password' => ['required', 'string', 'current_password'],
             'bank_name' => ['required', 'string', 'max:100'],
             'account_number' => ['required', 'string', 'max:50'],
             'account_holder_name' => ['required', 'string', 'max:150'],
+        ], [
+            'current_password.required' => 'Masukkan kata sandi saat ini untuk menambahkan rekening pencairan/refund.',
         ]);
 
         $user = $request->user();
@@ -101,6 +109,12 @@ class ProfileController extends Controller
             abort(403);
         }
 
+        $request->validate([
+            'current_password' => ['required', 'string', 'current_password'],
+        ], [
+            'current_password.required' => 'Masukkan kata sandi saat ini untuk mengubah rekening utama.',
+        ]);
+
         $user = $request->user();
         $user->bankAccounts()->update(['is_primary' => false]);
         $bankAccount->update(['is_primary' => true]);
@@ -115,6 +129,12 @@ class ProfileController extends Controller
         if ($bankAccount->user_id !== $request->user()->id) {
             abort(403);
         }
+
+        $request->validate([
+            'current_password' => ['required', 'string', 'current_password'],
+        ], [
+            'current_password.required' => 'Masukkan kata sandi saat ini untuk menghapus rekening.',
+        ]);
 
         $user = $request->user();
 

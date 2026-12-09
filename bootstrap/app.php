@@ -16,7 +16,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->trustProxies(at: '*');
+        $trustedProxiesEnv = trim((string) env('REKBERLY_TRUSTED_PROXIES', ''));
+
+        if ($trustedProxiesEnv !== '') {
+            $trustedProxies = $trustedProxiesEnv === '*'
+                ? '*'
+                : array_values(array_filter(array_map('trim', explode(',', $trustedProxiesEnv))));
+
+            $middleware->trustProxies(at: $trustedProxies);
+        }
+
         $middleware->append(ForceHttps::class);
         $middleware->append(SecurityHeaders::class);
 
