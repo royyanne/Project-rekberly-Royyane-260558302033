@@ -6,9 +6,9 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Dashboard — REKBERLY')</title>
     <meta name="theme-color" content="#060B14">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2">
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Rajdhani:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -94,11 +94,7 @@
         <aside class="hidden lg:flex lg:flex-col lg:w-72 bg-[#070D19]/92 backdrop-blur-xl text-[#F8FAFC] border-r border-cyan-500/20 shrink-0 shadow-[4px_0_30px_-10px_rgba(0,240,255,0.18)]">
             <div class="h-16 flex items-center justify-between px-6 border-b border-cyan-500/20">
                 <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#00F0FF] text-slate-950 flex items-center justify-center shadow-[0_0_20px_-2px_rgba(0,240,255,0.75)] group-hover:scale-105 transition-transform duration-200">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                        </svg>
-                    </div>
+                    <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo REKBERLY" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-2px_rgba(0,240,255,0.65)] group-hover:scale-105 transition-transform duration-200">
                     <div>
                         <span class="text-lg font-extrabold tracking-wider text-[#F8FAFC]">REKBERLY</span>
                         <span class="block text-[10px] font-mono uppercase tracking-[0.16em] text-[#00F0FF] leading-none">{{ $roleSubLabel }}</span>

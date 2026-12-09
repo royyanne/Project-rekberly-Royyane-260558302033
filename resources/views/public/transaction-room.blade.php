@@ -7,9 +7,9 @@
     <meta name="description" content="Pratinjau interaktif Ruang Transaksi Escrow REKBERLY dengan pelacakan status, verifikasi pembayaran QRIS, dan obrolan bukti transaksi.">
     <meta name="theme-color" content="#060B14">
     <link rel="canonical" href="{{ url()->current() }}">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2">
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Rajdhani:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -28,12 +28,7 @@
     <header class="sticky top-0 z-40 bg-[#060B14]/88 backdrop-blur-xl border-b border-cyan-500/20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <a href="{{ route('home') }}" class="flex items-center gap-3 shrink-0">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#3B82F6] to-[#06B6D4] text-white flex items-center justify-center shadow-[0_0_20px_-4px_rgba(6,182,212,0.65)]">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/>
-                    </svg>
-                </div>
+                <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo REKBERLY" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-4px_rgba(6,182,212,0.65)]">
                 <span class="font-jakarta text-lg font-extrabold tracking-tight text-white">REKBERLY</span>
             </a>
             <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold">

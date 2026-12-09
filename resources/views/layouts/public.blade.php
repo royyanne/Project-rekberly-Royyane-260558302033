@@ -12,12 +12,12 @@
     <meta property="og:title" content="@yield('title', 'REKBERLY — Transaksi Nyaman, Semua Jadi Aman.')">
     <meta property="og:description" content="@yield('meta_description', 'REKBERLY — Platform rekening bersama (escrow) terpercaya untuk transaksi game, produk, dan jasa digital.')">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset('apple-touch-icon.png') }}">
+    <meta property="og:image" content="{{ asset('images/rekberly-logo.png') }}?v=3">
     <meta name="twitter:card" content="summary">
     <meta name="robots" content="index, follow">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2">
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Rajdhani:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -35,11 +35,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 group">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#00F0FF] text-slate-950 flex items-center justify-center shadow-[0_0_20px_-2px_rgba(0,240,255,0.65)] group-hover:scale-105 transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                        </svg>
-                    </div>
+                    <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo REKBERLY" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-2px_rgba(0,240,255,0.65)] group-hover:scale-105 transition">
                     <div>
                         <span class="text-lg font-extrabold tracking-wider text-[#F8FAFC]">REKBERLY</span>
                         <span class="hidden sm:block text-[11px] text-[#00F0FF]/80 leading-none font-mono">Transaksi Nyaman, Semua Jadi Aman.</span>
@@ -110,11 +106,7 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div class="md:col-span-2">
                     <div class="flex items-center gap-2.5 mb-3">
-                        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#00F0FF] text-slate-950 flex items-center justify-center shadow-[0_0_16px_-2px_rgba(0,240,255,0.65)]">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                            </svg>
-                        </div>
+                        <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo REKBERLY" class="w-8 h-8 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_16px_-2px_rgba(0,240,255,0.55)]">
                         <span class="text-lg font-extrabold text-[#F8FAFC] tracking-wider">REKBERLY</span>
                     </div>
                     <p class="text-sm text-[#94A3B8] max-w-md leading-relaxed">

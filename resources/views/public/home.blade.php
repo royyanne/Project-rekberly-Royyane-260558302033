@@ -12,12 +12,12 @@
     <meta property="og:title" content="REKBERLY — Transaksi Game & Jasa Digital, Dijamin 100% Aman">
     <meta property="og:description" content="Platform rekening bersama (escrow) terpercaya untuk jual-beli akun game, item digital, dan jasa freelance.">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset('apple-touch-icon.png') }}">
+    <meta property="og:image" content="{{ asset('images/rekberly-logo.png') }}?v=3">
     <meta name="twitter:card" content="summary">
     <meta name="robots" content="index, follow">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2">
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Rajdhani:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -50,12 +50,7 @@
             <div class="flex items-center justify-between h-18 py-3">
                 <!-- Left: Logo -->
                 <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#3B82F6] to-[#06B6D4] text-white flex items-center justify-center shadow-[0_0_20px_-4px_rgba(6,182,212,0.65)] group-hover:scale-105 transition-transform duration-300">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/>
-                        </svg>
-                    </div>
+                    <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo REKBERLY" class="w-10 h-10 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-4px_rgba(6,182,212,0.65)] group-hover:scale-105 transition-transform duration-300">
                     <div>
                         <span class="font-jakarta text-lg font-extrabold tracking-tight text-white block leading-none">REKBERLY</span>
                         <span class="hidden sm:block text-[11px] text-slate-400 mt-1 leading-none">Transaksi Nyaman, Semua Jadi Aman.</span>
@@ -409,12 +404,7 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
                 <div class="md:col-span-5 space-y-3">
                     <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#3B82F6] to-[#06B6D4] text-white flex items-center justify-center">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/>
-                            </svg>
-                        </div>
+                        <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo REKBERLY" class="w-8 h-8 rounded-xl object-cover border border-cyan-500/40">
                         <span class="font-jakarta text-base font-extrabold text-white tracking-tight">REKBERLY</span>
                     </a>
                     <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
