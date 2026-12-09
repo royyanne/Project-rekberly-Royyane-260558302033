@@ -5,12 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>REKBERLY — Transaksi Game & Jasa Digital, Dijamin 100% Aman</title>
+    <meta name="description" content="REKBERLY adalah platform rekening bersama (escrow) untuk transaksi game dan jasa digital. Transaksi nyaman, dana aman ditahan, verifikasi QRIS, dan mediasi sengketa transparan.">
+    <meta name="theme-color" content="#060B14">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="REKBERLY — Transaksi Game & Jasa Digital, Dijamin 100% Aman">
+    <meta property="og:description" content="Platform rekening bersama (escrow) terpercaya untuk jual-beli akun game, item digital, dan jasa freelance.">
+    <meta property="og:url" content="{{ url()->current() }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Rajdhani:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet"></noscript>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('css/mecha-hud.css') }}?v={{ filemtime(public_path('css/mecha-hud.css')) }}">
     <script defer src="{{ asset('js/mecha-hud.js') }}?v={{ filemtime(public_path('js/mecha-hud.js')) }}"></script>
@@ -258,7 +266,7 @@
                                     </div>
                                     <div class="flex-1 flex items-center justify-between gap-2">
                                         <span class="font-medium text-slate-400">4. Penyerahan Akun &amp; Konfirmasi</span>
-                                        <span class="text-[11px] font-medium text-slate-500">Menunggu</span>
+                                        <span class="text-[11px] font-medium text-slate-400">Menunggu</span>
                                     </div>
                                 </div>
                             </div>
@@ -275,7 +283,7 @@
 
                             <div class="flex items-center gap-3">
                                 <div class="w-16 h-16 rounded-xl bg-white p-1.5 shrink-0 shadow-inner">
-                                    <svg viewBox="0 0 36 36" class="w-full h-full text-slate-900" fill="currentColor" aria-label="QRIS Merchant Dummy">
+                                    <svg role="img" viewBox="0 0 36 36" class="w-full h-full text-slate-900" fill="currentColor" aria-label="QRIS Merchant Dummy">
                                         <path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zM24 2h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2z"/>
                                         <path d="M14 2h4v2h-4V2zm4 4h4v2h-4V6zm-4 4h2v4h-2v-4zm4 4h4v4h-4v-4zm-4 4h2v2h-2v-2zm6 2h4v2h-4v-2zm6-4h4v4h-4v-4zm-6 8h4v4h-4v-4zm6 4h4v4h-4v-4zm-10 2h2v4h-2v-4zm6-14h2v4h-2v-4zm4-2h4v2h-4v-2zm-14 6h4v2h-4v-2zm0 6h2v4h-2v-4z"/>
                                     </svg>
@@ -403,7 +411,7 @@
                                 <span>Opsi Penanggung Biaya</span>
                                 <span class="font-semibold text-slate-200">Pembeli / Penjual / Bagi Dua (50:50)</span>
                             </div>
-                            <p class="text-[11px] text-slate-500 pt-1 border-t border-slate-800/80">
+                            <p class="text-[11px] text-slate-400 pt-1 border-t border-slate-800/80">
                                 Tarif ini disinkronkan langsung dengan pengaturan platform REKBERLY yang berlaku saat pembuatan transaksi.
                             </p>
                         </div>
@@ -517,7 +525,7 @@
                     <div class="hud-card animate-hud-boot p-6 flex flex-col justify-between gap-4 hover:-translate-y-1">
                         <div class="space-y-3">
                             <div class="flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-1 text-amber-400" aria-label="Rating 5 dari 5 bintang">
+                                <div role="img" class="flex items-center gap-1 text-amber-400" aria-label="Rating 5 dari 5 bintang">
                                     @for($i = 0; $i < 5; $i++)
                                         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                                     @endfor
@@ -621,7 +629,7 @@
                 </div>
             </div>
 
-            <div class="border-t border-slate-800/80 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+            <div class="border-t border-slate-800/80 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
                 <p>&copy; {{ date('Y') }} REKBERLY. Seluruh hak cipta dilindungi.</p>
                 <p>Transaksi Nyaman, Semua Jadi Aman.</p>
             </div>

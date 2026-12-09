@@ -12,9 +12,9 @@
             ['Bagaimana jika barang yang diterima rusak atau tidak sesuai?', 'Anda dapat mengajukan sengketa selama status transaksi memenuhi syarat (PAID, PROCESSING, atau SHIPPED) dengan melampirkan bukti foto/PDF.'],
             ['Apakah penjual bisa mengubah status pembayaran sendiri?', 'Tidak. Status pembayaran hanya dapat berubah melalui verifikasi layanan pembayaran di backend.'],
         ] as [$q, $a])
-            <div class="bg-white rounded-2xl border border-slate-200 p-6">
-                <h2 class="font-bold text-slate-900">{{ $q }}</h2>
-                <p class="mt-2 text-sm text-slate-600">{{ $a }}</p>
+            <div class="hud-card p-6">
+                <h2 class="font-bold text-slate-100">{{ $q }}</h2>
+                <p class="mt-2 text-sm text-slate-300">{{ $a }}</p>
             </div>
         @endforeach
     </div>

@@ -58,7 +58,7 @@
                 @forelse($logs as $log)
                     <tr>
                         <td class="px-6 py-3.5 text-xs text-slate-400">{{ $log->created_at->format('d M Y H:i:s') }}</td>
-                        <td class="px-6 py-3.5 font-medium text-slate-100">{{ $log->admin->name }}</td>
+                        <td class="px-6 py-3.5 font-medium text-slate-100">{{ $log->admin?->name ?? 'Admin Terhapus' }}</td>
                         <td class="px-6 py-3.5 font-mono text-xs font-semibold text-cyan-400">{{ $log->action }}</td>
                         <td class="px-6 py-3.5 text-xs text-slate-300">{{ $log->target_type ? class_basename($log->target_type).' #'.$log->target_id : '-' }}</td>
                         <td class="px-6 py-3.5 text-xs text-slate-200">{{ $log->reason }}</td>

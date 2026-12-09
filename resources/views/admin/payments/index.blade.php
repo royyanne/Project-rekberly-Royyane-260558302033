@@ -103,7 +103,7 @@
                     @forelse($payments as $payment)
                         <tr>
                             <td class="px-6 py-3.5 font-mono text-xs font-semibold text-cyan-400">{{ $payment->payment_reference }}</td>
-                            <td class="px-6 py-3.5 font-mono text-xs text-slate-200">{{ $payment->transaction->code }}</td>
+                            <td class="px-6 py-3.5 font-mono text-xs text-slate-200">{{ $payment->transaction?->code ?? '-' }}</td>
                             <td class="px-6 py-3.5 text-slate-300">{{ $payment->gateway }}</td>
                             <td class="px-6 py-3.5 font-semibold text-slate-100 tabular-nums">{{ $payment->formattedAmount() }}</td>
                             <td class="px-6 py-3.5"><x-status-badge :status="$payment->status" /></td>

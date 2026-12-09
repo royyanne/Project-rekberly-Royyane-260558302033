@@ -9,7 +9,7 @@
     $viewer = auth()->user();
     $peerName = $counterpartyName ?? ($viewer && $viewer->id === $transaction->seller_id
         ? ($transaction->buyer?->name ?? $transaction->buyer_name)
-        : $transaction->seller->name);
+        : ($transaction->seller?->name ?? 'Penjual Terhapus'));
     $peerRole = $viewer && $viewer->id === $transaction->seller_id ? 'Pembeli' : 'Penjual';
 
     $bubbleMine = $accent === 'emerald'

@@ -123,7 +123,7 @@
                                 <span id="proof-file-label" class="text-xs font-semibold text-slate-300">Klik atau seret file bukti transfer ke sini</span>
                                 <input id="proof" name="proof" type="file" required accept=".jpg,.jpeg,.png,.webp,.pdf" onchange="previewProofFile(this)" class="sr-only">
                             </label>
-                            <img id="proof-preview" src="" alt="Pratinjau Bukti Transfer" class="hidden mt-3 max-h-48 mx-auto rounded-xl border border-slate-700 shadow-xs">
+                            <img id="proof-preview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Pratinjau Bukti Transfer" onerror="this.classList.add('hidden')" class="hidden mt-3 max-h-48 mx-auto rounded-xl border border-slate-700 shadow-xs">
                         </div>
                         <div>
                             <label for="sender_notes" class="block text-xs font-bold text-slate-300 mb-1">Catatan Pengirim (Opsional)</label>
@@ -217,14 +217,17 @@
             label.textContent = file.name;
         }
 
+        const emptyImg = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
         if (preview && file.type.startsWith('image/')) {
             const reader = new FileReader();
             reader.onload = function (e) {
-                preview.src = e.target?.result || '';
+                preview.src = e.target?.result || emptyImg;
                 preview.classList.remove('hidden');
             };
             reader.readAsDataURL(file);
         } else if (preview) {
+            preview.src = emptyImg;
             preview.classList.add('hidden');
         }
     }

@@ -11,6 +11,7 @@ return [
     'dispute_evidence_max_kb' => 2048,
     'email_notifications_enabled' => (bool) env('REKBERLY_EMAIL_NOTIFICATIONS', true),
     'security' => [
+        'force_https' => (bool) env('REKBERLY_FORCE_HTTPS', env('APP_ENV') === 'production'),
         'csp_enabled' => (bool) env('REKBERLY_CSP_ENABLED', true),
         'hsts_enabled' => (bool) env('REKBERLY_HSTS_ENABLED', true),
         'permissions_policy' => env(

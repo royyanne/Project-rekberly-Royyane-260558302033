@@ -14,9 +14,9 @@
             ['5. Pembeli Mengonfirmasi Penerimaan', 'Setelah barang diterima sesuai deskripsi, pembeli menekan tombol Konfirmasi Barang Diterima sehingga transaksi selesai.'],
             ['6. Resolusi Sengketa', 'Jika terjadi kendala, pembeli atau penjual dapat membuka sengketa dengan bukti pendukung untuk ditinjau Admin.'],
         ] as [$title, $desc])
-            <div class="bg-white rounded-2xl border border-slate-200 p-6">
-                <h2 class="text-lg font-bold text-blue-700">{{ $title }}</h2>
-                <p class="mt-1 text-sm text-slate-600">{{ $desc }}</p>
+            <div class="hud-card p-6">
+                <h2 class="text-lg font-bold text-cyan-300">{{ $title }}</h2>
+                <p class="mt-1 text-sm text-slate-300">{{ $desc }}</p>
             </div>
         @endforeach
     </div>

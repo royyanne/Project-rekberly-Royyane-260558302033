@@ -9,6 +9,7 @@ use App\Models\SupportMessage;
 use App\Services\Payment\MidtransPaymentGateway;
 use App\Services\Payment\SandboxPaymentGateway;
 use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\View\View as IlluminateView;
@@ -33,6 +34,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (app()->isProduction() || str_starts_with((string) config('app.url'), 'https://')) {
+            URL::forceScheme('https');
+        }
+
         View::composer('layouts.app', function (IlluminateView $view): void {
             $user = auth()->user();
 

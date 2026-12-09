@@ -43,21 +43,31 @@ Route::get('/kebijakan-privasi', [PublicPageController::class, 'privacy'])->name
 Route::get('/ruang-transaksi', [PublicPageController::class, 'transactionRoom'])->name('transaction-room.preview');
 
 // Payment Webhook (External / Sandbox)
-Route::post('/webhooks/payment/{provider}', [WebhookController::class, 'handle'])->name('webhooks.payment');
+Route::post('/webhooks/payment/{provider}', [WebhookController::class, 'handle'])
+    ->middleware('throttle:120,1')
+    ->name('webhooks.payment');
 
 // Invitation Token Link (accessible to view summary; actions require buyer auth)
-Route::get('/t/{token}', [BuyerTransactionController::class, 'showByToken'])->name('transactions.invitation');
+Route::get('/t/{token}', [BuyerTransactionController::class, 'showByToken'])
+    ->middleware('throttle:60,1')
+    ->name('transactions.invitation');
 
 // Guest Authentication Routes
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
     Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');
-    Route::post('/register', [RegisteredUserController::class, 'store'])->name('register.store');
+    Route::post('/register', [RegisteredUserController::class, 'store'])
+        ->middleware('throttle:10,1')
+        ->name('register.store');
     Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])->name('password.request');
-    Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])->name('password.email');
+    Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])
+        ->middleware('throttle:6,1')
+        ->name('password.email');
     Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])->name('password.reset');
-    Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('password.update');
+    Route::post('/reset-password', [NewPasswordController::class, 'store'])
+        ->middleware('throttle:6,1')
+        ->name('password.update');
 });
 
 // Authenticated Routes

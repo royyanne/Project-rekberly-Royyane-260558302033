@@ -97,8 +97,8 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 <div class="p-4 rounded-xl border border-slate-200">
                     <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Penjual</p>
-                    <p class="font-bold text-slate-900 mt-1">{{ $transaction->seller->name }}</p>
-                    <p class="text-xs text-slate-500">{{ $transaction->seller->email }}</p>
+                    <p class="font-bold text-slate-900 mt-1">{{ $transaction->seller?->name ?? 'Penjual Terhapus' }}</p>
+                    <p class="text-xs text-slate-500">{{ $transaction->seller?->email ?? '-' }}</p>
                 </div>
                 <div class="p-4 rounded-xl border border-slate-200">
                     <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Pembeli</p>

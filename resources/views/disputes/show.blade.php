@@ -91,10 +91,10 @@
         <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-5 h-fit space-y-4 text-sm">
             <h3 class="font-bold text-slate-100">Ringkasan Transaksi</h3>
             <div class="space-y-1.5 text-xs">
-                <p><span class="text-slate-400">Judul:</span> <strong class="text-slate-100">{{ $dispute->transaction->title }}</strong></p>
-                <p><span class="text-slate-400">Total:</span> <strong class="text-slate-100">{{ $dispute->transaction->formattedTotalAmount() }}</strong></p>
-                <p><span class="text-slate-400">Penjual:</span> <span class="text-slate-200">{{ $dispute->transaction->seller->name }}</span></p>
-                <p><span class="text-slate-400">Pembeli:</span> <span class="text-slate-200">{{ $dispute->transaction->buyer?->name ?? $dispute->transaction->buyer_name }}</span></p>
+                <p><span class="text-slate-400">Judul:</span> <strong class="text-slate-100">{{ $dispute->transaction?->title ?? '-' }}</strong></p>
+                <p><span class="text-slate-400">Total:</span> <strong class="text-slate-100">{{ $dispute->transaction?->formattedTotalAmount() ?? '-' }}</strong></p>
+                <p><span class="text-slate-400">Penjual:</span> <span class="text-slate-200">{{ $dispute->transaction?->seller?->name ?? 'Penjual Terhapus' }}</span></p>
+                <p><span class="text-slate-400">Pembeli:</span> <span class="text-slate-200">{{ $dispute->transaction?->buyer?->name ?? $dispute->transaction?->buyer_name ?? '-' }}</span></p>
             </div>
 
             @can('cancelByBuyer', $dispute)

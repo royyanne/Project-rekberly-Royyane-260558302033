@@ -32,14 +32,18 @@
                     @forelse($payouts as $payout)
                         <tr class="align-top transition-colors">
                             <td class="px-5 py-3.5 font-mono text-xs font-semibold">
-                                <a href="{{ route('admin.transactions.show', $payout->transaction) }}" class="text-cyan-400 hover:underline">
-                                    {{ $payout->transaction->code }}
-                                </a>
+                                @if($payout->transaction)
+                                    <a href="{{ route('admin.transactions.show', $payout->transaction) }}" class="text-cyan-400 hover:underline">
+                                        {{ $payout->transaction->code }}
+                                    </a>
+                                @else
+                                    <span class="text-slate-500">-</span>
+                                @endif
                             </td>
                             <td class="px-5 py-3.5"><x-status-badge :status="$payout->type" /></td>
                             <td class="px-5 py-3.5">
-                                <p class="font-medium text-slate-100">{{ $payout->recipient->name }}</p>
-                                <p class="text-xs text-slate-400">{{ $payout->recipient->email }}</p>
+                                <p class="font-medium text-slate-100">{{ $payout->recipient?->name ?? 'Pengguna Terhapus' }}</p>
+                                <p class="text-xs text-slate-400">{{ $payout->recipient?->email ?? '-' }}</p>
                             </td>
                             <td class="px-5 py-3.5 text-xs">
                                 @if($payout->bankAccount)

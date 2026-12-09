@@ -4,12 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ruang Transaksi #RB-20489 — REKBERLY</title>
+    <meta name="description" content="Pratinjau interaktif Ruang Transaksi Escrow REKBERLY dengan pelacakan status, verifikasi pembayaran QRIS, dan obrolan bukti transaksi.">
+    <meta name="theme-color" content="#060B14">
+    <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Rajdhani:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet"></noscript>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('css/mecha-hud.css') }}?v={{ filemtime(public_path('css/mecha-hud.css')) }}">
     <script defer src="{{ asset('js/mecha-hud.js') }}?v={{ filemtime(public_path('js/mecha-hud.js')) }}"></script>
@@ -103,7 +107,7 @@
                             <p class="text-[11px] font-semibold text-cyan-100">@budi_gaming (Pembeli)</p>
                             <p>Halo kak, akun Immortal 2-nya masih ready kan? Saya sudah setuju kesepakatan ya.</p>
                         </div>
-                        <span class="text-[10px] text-slate-500 mt-1 px-1">09:12</span>
+                        <span class="text-[10px] text-slate-400 mt-1 px-1">09:12</span>
                     </div>
 
                     <div class="flex flex-col items-start">
@@ -111,7 +115,7 @@
                             <p class="text-[11px] font-semibold text-cyan-400">@digital_store (Penjual)</p>
                             <p>Ready kak! Silakan bayar via QRIS dulu, setelah dana ditahan rekber saya langsung kirim data login + email bawaan.</p>
                         </div>
-                        <span class="text-[10px] text-slate-500 mt-1 px-1">09:14</span>
+                        <span class="text-[10px] text-slate-400 mt-1 px-1">09:14</span>
                     </div>
 
                     <div class="mx-auto max-w-xl rounded-xl bg-[#10B981]/10 border border-[#10B981]/30 px-4 py-3 text-center">
@@ -125,14 +129,14 @@
                             <p class="text-[11px] font-semibold text-cyan-400">@digital_store (Penjual)</p>
                             <p>Sip, dana sudah masuk rekber. Saya siapkan data akun sekarang ya kak, 5 menit lagi saya kirim di sini.</p>
                         </div>
-                        <span class="text-[10px] text-slate-500 mt-1 px-1">09:21</span>
+                        <span class="text-[10px] text-slate-400 mt-1 px-1">09:21</span>
                     </div>
                 </div>
 
                 <!-- Input Pesan -->
                 <div class="p-4 border-t border-slate-800/80 bg-[#090D16]/70 space-y-2.5">
                     <div id="attach-chip" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-xs text-cyan-200 w-fit">
-                        <img id="attach-thumb" src="" alt="Pratinjau lampiran" class="w-8 h-8 rounded-md object-cover hidden">
+                        <img id="attach-thumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Pratinjau lampiran" onerror="this.classList.add('hidden')" class="w-8 h-8 rounded-md object-cover hidden">
                         <span id="attach-name" class="font-medium truncate max-w-[220px]"></span>
                         <button type="button" onclick="clearAttachment()" class="text-slate-400 hover:text-white font-bold px-1" aria-label="Hapus lampiran">&times;</button>
                     </div>
@@ -181,7 +185,7 @@
                 <div class="hud-card animate-hud-boot p-5 space-y-4">
                     <div class="flex items-center justify-between gap-2">
                         <h3 class="font-jakarta font-bold text-white text-sm">Panel Aksi (Simulasi Peran)</h3>
-                        <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Demo</span>
+                        <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Demo</span>
                     </div>
                     <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#090D16]/80 border border-slate-800">
                         <button type="button" data-role="buyer" onclick="setRole('buyer')" class="role-tab px-2 py-2 rounded-lg text-xs font-semibold transition">Pembeli</button>
@@ -220,7 +224,7 @@
                     <div id="panel-unpaid" class="role-panel hidden space-y-4">
                         <div class="flex items-center gap-4 p-4 rounded-xl bg-[#090D16]/80 border border-[#06B6D4]/30">
                             <div class="w-28 h-28 rounded-xl bg-white p-2 shrink-0">
-                                <svg viewBox="0 0 36 36" class="w-full h-full text-slate-900" fill="currentColor" aria-label="QRIS Merchant Dummy">
+                                <svg role="img" viewBox="0 0 36 36" class="w-full h-full text-slate-900" fill="currentColor" aria-label="QRIS Merchant Dummy">
                                     <path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zM24 2h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2z"/>
                                     <path d="M14 2h4v2h-4V2zm4 4h4v2h-4V6zm-4 4h2v4h-2v-4zm4 4h4v4h-4v-4zm-4 4h2v2h-2v-2zm6 2h4v2h-4v-2zm6-4h4v4h-4v-4zm-6 8h4v4h-4v-4zm6 4h4v4h-4v-4zm-10 2h2v4h-2v-4zm6-14h2v4h-2v-4zm4-2h4v2h-4v-2zm-14 6h4v2h-4v-2zm0 6h2v4h-2v-4z"/>
                                 </svg>
@@ -332,7 +336,7 @@
                     <div class="flex flex-col items-center text-center min-w-[120px]">
                         ${icon}
                         <span class="mt-2 text-xs font-semibold leading-tight ${labelClass}">${label}</span>
-                        <span class="text-[10px] mt-0.5 text-slate-500">${subText}</span>
+                        <span class="text-[10px] mt-0.5 text-slate-400">${subText}</span>
                     </div>
                     ${connector}
                 </div>`;
@@ -395,7 +399,7 @@
             } else if (fileName) {
                 body += `<span class="inline-flex mt-1 px-3 py-1.5 rounded-lg bg-black/30 border border-white/15 text-xs font-semibold">📎 ${escapeHtml(fileName)}</span>`;
             }
-            wrap.innerHTML = `<div class="max-w-[85%] rounded-2xl px-4 py-2.5 text-sm space-y-1 ${bubbleClass}">${nameHtml}${body}</div><span class="text-[10px] text-slate-500 mt-1 px-1">${nowTime()}</span>`;
+            wrap.innerHTML = `<div class="max-w-[85%] rounded-2xl px-4 py-2.5 text-sm space-y-1 ${bubbleClass}">${nameHtml}${body}</div><span class="text-[10px] text-slate-400 mt-1 px-1">${nowTime()}</span>`;
             appendToLog(wrap);
         }
 
