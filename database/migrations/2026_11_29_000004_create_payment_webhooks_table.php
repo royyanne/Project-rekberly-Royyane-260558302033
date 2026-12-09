@@ -20,7 +20,7 @@ return new class extends Migration
             $table->json('payload');
             $table->json('headers')->nullable();
             $table->text('error_message')->nullable();
-            $table->timestamp('received_at');
+            $table->dateTime('received_at');
             $table->timestamp('processed_at')->nullable();
             $table->timestamps();
 

@@ -8,11 +8,13 @@ use App\Http\Requests\Dispute\StoreDisputeMessageRequest;
 use App\Http\Requests\Dispute\StoreDisputeRequest;
 use App\Models\Dispute;
 use App\Models\DisputeMessage;
+use App\Models\PlatformSetting;
 use App\Models\Transaction;
 use App\Models\TransactionMessage;
 use App\Models\User;
 use App\Services\NotificationService;
 use App\Services\TransactionStatusService;
+use DomainException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -21,6 +23,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use Throwable;
 
 class DisputeController extends Controller
 {
@@ -60,42 +63,55 @@ class DisputeController extends Controller
 
         $user = $request->user();
         $validated = $request->validated();
+        $evidencePaths = [];
 
-        $dispute = DB::transaction(function () use ($request, $transaction, $user, $validated): Dispute {
-            $dispute = Dispute::create([
-                'transaction_id' => $transaction->id,
-                'opened_by' => $user->id,
-                'category' => $validated['category'],
-                'description' => $validated['description'],
-                'status' => DisputeStatus::Open,
-            ]);
+        try {
+            $dispute = DB::transaction(function () use ($request, $transaction, $user, $validated, &$evidencePaths): Dispute {
+                $dispute = Dispute::create([
+                    'transaction_id' => $transaction->id,
+                    'opened_by' => $user->id,
+                    'category' => $validated['category'],
+                    'description' => $validated['description'],
+                    'status' => DisputeStatus::Open,
+                ]);
 
-            $evidencePaths = [];
-
-            if ($request->hasFile('evidences')) {
-                foreach ($request->file('evidences') as $file) {
-                    $extension = strtolower($file->getClientOriginalExtension() ?: 'bin');
-                    $filename = Str::uuid().'.'.$extension;
-                    $path = $file->storeAs("dispute-evidence/{$dispute->id}", $filename, 'local');
-                    $evidencePaths[] = $path;
+                if ($request->hasFile('evidences')) {
+                    foreach ($request->file('evidences') as $file) {
+                        $extension = strtolower($file->extension() ?: 'bin');
+                        $filename = Str::uuid().'.'.$extension;
+                        $path = $file->storeAs("dispute-evidence/{$dispute->id}", $filename, 'local');
+                        $evidencePaths[] = $path;
+                    }
                 }
-            }
 
+                if ($evidencePaths !== []) {
+                    $dispute->update(['evidence_paths' => $evidencePaths]);
+                }
+
+                $this->statusService->transition(
+                    $transaction,
+                    TransactionStatus::Disputed,
+                    $user,
+                    "Pengajuan refund dibuka: {$validated['category']}",
+                    [],
+                    ['dispute_id' => $dispute->id],
+                );
+
+                return $dispute;
+            });
+        } catch (DomainException $exception) {
             if ($evidencePaths !== []) {
-                $dispute->update(['evidence_paths' => $evidencePaths]);
+                Storage::disk('local')->delete($evidencePaths);
             }
 
-            $this->statusService->transition(
-                $transaction,
-                TransactionStatus::Disputed,
-                $user,
-                "Pengajuan refund dibuka: {$validated['category']}",
-                [],
-                ['dispute_id' => $dispute->id],
-            );
+            return back()->withErrors(['status' => $exception->getMessage()]);
+        } catch (Throwable $exception) {
+            if ($evidencePaths !== []) {
+                Storage::disk('local')->delete($evidencePaths);
+            }
 
-            return $dispute;
-        });
+            throw $exception;
+        }
 
         $recipients = collect([$transaction->seller, $transaction->buyer])
             ->merge(User::query()->where('role', 'admin')->get())
@@ -146,7 +162,7 @@ class DisputeController extends Controller
 
         if ($request->hasFile('attachment')) {
             $file = $request->file('attachment');
-            $extension = strtolower($file->getClientOriginalExtension() ?: 'bin');
+            $extension = strtolower($file->extension() ?: 'bin');
             $filename = Str::uuid().'.'.$extension;
             $attachmentPath = $file->storeAs("dispute-evidence/{$dispute->id}", $filename, 'local');
         }
@@ -197,52 +213,83 @@ class DisputeController extends Controller
         $buyer = $request->user();
         $closingNote = 'Pengajuan refund dibatalkan/ditarik oleh Pembeli karena masalah telah diselesaikan.';
 
-        $transaction = DB::transaction(function () use ($dispute, $buyer, $closingNote): Transaction {
-            /** @var Transaction $tx */
-            $tx = $dispute->transaction()->with(['shipment', 'seller'])->firstOrFail();
+        try {
+            $transaction = DB::transaction(function () use ($dispute, $buyer, $closingNote): Transaction {
+                /** @var Dispute $lockedDispute */
+                $lockedDispute = Dispute::query()
+                    ->whereKey($dispute->id)
+                    ->lockForUpdate()
+                    ->firstOrFail();
 
-            $dispute->update([
-                'status' => DisputeStatus::Cancelled,
-                'resolution_decision' => $closingNote,
-                'resolved_by' => $buyer->id,
-                'resolved_at' => now(),
-            ]);
+                if ($lockedDispute->status->isResolved()) {
+                    throw new DomainException('Pengajuan refund ini sudah berstatus final dan tidak dapat dibatalkan.');
+                }
 
-            $restoreStatus = $tx->shipment !== null
-                ? TransactionStatus::Shipped
-                : ($tx->processing_started_at !== null
-                    ? TransactionStatus::Processing
-                    : TransactionStatus::Paid);
+                /** @var Transaction $tx */
+                $tx = $lockedDispute->transaction()
+                    ->with(['shipment', 'seller'])
+                    ->lockForUpdate()
+                    ->firstOrFail();
 
-            $extraAttributes = [];
-            if ($restoreStatus === TransactionStatus::Shipped) {
-                $extraAttributes['auto_complete_at'] = now()->addHours(24);
-                $extraAttributes['auto_complete_reminder_sent_at'] = null;
-            }
+                $priorCancelledCount = $tx->disputes()
+                    ->whereKeyNot($lockedDispute->id)
+                    ->where('status', DisputeStatus::Cancelled)
+                    ->count();
 
-            $restoredTx = $this->statusService->transition(
-                $tx,
-                $restoreStatus,
-                $buyer,
-                $closingNote,
-                $extraAttributes,
-                ['dispute_id' => $dispute->id],
-            );
+                $lockedDispute->update([
+                    'status' => DisputeStatus::Cancelled,
+                    'resolution_decision' => $closingNote,
+                    'resolved_by' => $buyer->id,
+                    'resolved_at' => now(),
+                ]);
 
-            DisputeMessage::create([
-                'dispute_id' => $dispute->id,
-                'user_id' => $buyer->id,
-                'message' => $closingNote,
-            ]);
+                $restoreStatus = $tx->shipment !== null
+                    ? TransactionStatus::Shipped
+                    : ($tx->processing_started_at !== null
+                        ? TransactionStatus::Processing
+                        : TransactionStatus::Paid);
 
-            TransactionMessage::create([
-                'transaction_id' => $tx->id,
-                'user_id' => $buyer->id,
-                'message' => $closingNote,
-            ]);
+                $extraAttributes = [];
+                if ($restoreStatus === TransactionStatus::Shipped) {
+                    $autoCompleteHours = max(1, (int) PlatformSetting::getValue('auto_complete_hours', 48));
+                    $baseline = $tx->auto_complete_at ?? ($tx->shipped_at ? $tx->shipped_at->copy()->addHours($autoCompleteHours) : now()->addHours(24));
 
-            return $restoredTx;
-        });
+                    if ($priorCancelledCount === 0) {
+                        $grace = now()->addHours(24);
+                        $extraAttributes['auto_complete_at'] = $baseline->gt($grace) ? $baseline : $grace;
+                    } else {
+                        $extraAttributes['auto_complete_at'] = $baseline;
+                    }
+
+                    $extraAttributes['auto_complete_reminder_sent_at'] = null;
+                }
+
+                $restoredTx = $this->statusService->transition(
+                    $tx,
+                    $restoreStatus,
+                    $buyer,
+                    $closingNote,
+                    $extraAttributes,
+                    ['dispute_id' => $lockedDispute->id],
+                );
+
+                DisputeMessage::create([
+                    'dispute_id' => $lockedDispute->id,
+                    'user_id' => $buyer->id,
+                    'message' => $closingNote,
+                ]);
+
+                TransactionMessage::create([
+                    'transaction_id' => $tx->id,
+                    'user_id' => $buyer->id,
+                    'message' => $closingNote,
+                ]);
+
+                return $restoredTx;
+            });
+        } catch (DomainException $exception) {
+            return back()->withErrors(['status' => $exception->getMessage()]);
+        }
 
         $recipients = collect([$transaction->seller])
             ->merge(User::query()->where('role', 'admin')->get())

@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Buyer;
 
+use App\Enums\PaymentStatus;
 use App\Enums\PayoutType;
 use App\Enums\TransactionStatus;
+use App\Http\Controllers\Admin\QrisSettingController;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Buyer\SimulatePaymentRequest;
 use App\Http\Requests\Buyer\UploadPaymentProofRequest;
@@ -16,11 +18,11 @@ use App\Services\Payment\PaymentService;
 use App\Services\PayoutService;
 use App\Services\TransactionStatusService;
 use DomainException;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class TransactionController extends Controller
@@ -39,11 +41,14 @@ class TransactionController extends Controller
         $invitations = Transaction::query()
             ->where('status', TransactionStatus::WaitingBuyer)
             ->where(function ($query) use ($buyer): void {
-                $query->where('buyer_id', $buyer->id)
-                    ->orWhere(function ($subQuery) use ($buyer): void {
+                $query->where('buyer_id', $buyer->id);
+
+                if ($buyer->hasVerifiedEmail()) {
+                    $query->orWhere(function ($subQuery) use ($buyer): void {
                         $subQuery->whereNull('buyer_id')
                             ->whereRaw('LOWER(buyer_email) = ?', [strtolower($buyer->email)]);
                     });
+                }
             })
             ->with('seller')
             ->latest()
@@ -61,11 +66,14 @@ class TransactionController extends Controller
 
         $baseQuery = Transaction::query()
             ->where(function ($query) use ($buyer): void {
-                $query->where('buyer_id', $buyer->id)
-                    ->orWhere(function ($subQuery) use ($buyer): void {
+                $query->where('buyer_id', $buyer->id);
+
+                if ($buyer->hasVerifiedEmail()) {
+                    $query->orWhere(function ($subQuery) use ($buyer): void {
                         $subQuery->whereNull('buyer_id')
                             ->whereRaw('LOWER(buyer_email) = ?', [strtolower($buyer->email)]);
                     });
+                }
             });
 
         $tabCounts = [
@@ -82,14 +90,14 @@ class TransactionController extends Controller
 
         $transactions = (clone $baseQuery)
             ->when($statusFilter !== '', fn ($query) => $query->where('status', $statusFilter))
-            ->when($tab === 'waiting_buyer', fn ($query) => $query->where('status', TransactionStatus::WaitingBuyer))
-            ->when($tab === 'waiting_payment', fn ($query) => $query->where('status', TransactionStatus::WaitingPayment))
-            ->when($tab === 'in_progress', fn ($query) => $query->whereIn('status', [
+            ->when($statusFilter === '' && $tab === 'waiting_buyer', fn ($query) => $query->where('status', TransactionStatus::WaitingBuyer))
+            ->when($statusFilter === '' && $tab === 'waiting_payment', fn ($query) => $query->where('status', TransactionStatus::WaitingPayment))
+            ->when($statusFilter === '' && $tab === 'in_progress', fn ($query) => $query->whereIn('status', [
                 TransactionStatus::Paid,
                 TransactionStatus::Processing,
                 TransactionStatus::Shipped,
             ]))
-            ->when($tab === 'completed', fn ($query) => $query->where('status', TransactionStatus::Completed))
+            ->when($statusFilter === '' && $tab === 'completed', fn ($query) => $query->where('status', TransactionStatus::Completed))
             ->when($search !== '', function ($query) use ($search): void {
                 $query->where(function ($subQuery) use ($search): void {
                     $subQuery->where('code', 'like', "%{$search}%")
@@ -150,19 +158,29 @@ class TransactionController extends Controller
             return view('buyer.transactions.invitation-guest', compact('transaction'));
         }
 
-        if ($user->isBuyer() && $transaction->buyer_id === null && strcasecmp($user->email, $transaction->buyer_email) !== 0) {
-            abort(403, 'Undangan transaksi ini bukan ditujukan untuk akun email Anda.');
+        if ($user->isBuyer() && $transaction->buyer_id === null) {
+            if (strcasecmp($user->email, $transaction->buyer_email) !== 0) {
+                abort(403, 'Undangan transaksi ini bukan ditujukan untuk akun email Anda.');
+            }
+
+            if (! $user->hasVerifiedEmail()) {
+                abort(403, 'Verifikasi alamat email Anda terlebih dahulu untuk mengakses atau menyetujui undangan transaksi ini.');
+            }
         }
 
         Gate::authorize('view', $transaction);
 
         if ($transaction->isApprovalExpired()) {
-            $this->statusService->transition(
-                $transaction,
-                TransactionStatus::Expired,
-                null,
-                'Batas waktu persetujuan pembeli telah berakhir.',
-            );
+            try {
+                $this->statusService->transition(
+                    $transaction,
+                    TransactionStatus::Expired,
+                    null,
+                    'Batas waktu persetujuan pembeli telah berakhir.',
+                );
+            } catch (DomainException) {
+                // Transaction already transitioned concurrently
+            }
             $transaction->refresh();
         }
 
@@ -174,12 +192,16 @@ class TransactionController extends Controller
         Gate::authorize('respondInvitation', $transaction);
 
         if ($transaction->isApprovalExpired()) {
-            $this->statusService->transition(
-                $transaction,
-                TransactionStatus::Expired,
-                null,
-                'Batas waktu persetujuan pembeli telah berakhir.',
-            );
+            try {
+                $this->statusService->transition(
+                    $transaction,
+                    TransactionStatus::Expired,
+                    null,
+                    'Batas waktu persetujuan pembeli telah berakhir.',
+                );
+            } catch (DomainException) {
+                // Transaction already transitioned concurrently
+            }
 
             return back()->withErrors(['invitation' => 'Undangan transaksi ini telah kedaluwarsa.']);
         }
@@ -203,13 +225,17 @@ class TransactionController extends Controller
             'shipping_address' => $shippingAddress,
         ];
 
-        $this->statusService->transition(
-            $transaction,
-            TransactionStatus::WaitingPayment,
-            $buyer,
-            'Pembeli menyetujui ketentuan transaksi.',
-            $attributes,
-        );
+        try {
+            $this->statusService->transition(
+                $transaction,
+                TransactionStatus::WaitingPayment,
+                $buyer,
+                'Pembeli menyetujui ketentuan transaksi.',
+                $attributes,
+            );
+        } catch (DomainException $exception) {
+            return back()->withErrors(['invitation' => $exception->getMessage()]);
+        }
 
         $this->notificationService->send(
             $transaction->seller,
@@ -234,16 +260,20 @@ class TransactionController extends Controller
 
         $buyer = $request->user();
 
-        $this->statusService->transition(
-            $transaction,
-            TransactionStatus::Rejected,
-            $buyer,
-            $validated['rejection_reason'] ?? 'Pembeli menolak transaksi.',
-            [
-                'buyer_id' => $buyer->id,
-                'rejection_reason' => $validated['rejection_reason'] ?? null,
-            ],
-        );
+        try {
+            $this->statusService->transition(
+                $transaction,
+                TransactionStatus::Rejected,
+                $buyer,
+                $validated['rejection_reason'] ?? 'Pembeli menolak transaksi.',
+                [
+                    'buyer_id' => $buyer->id,
+                    'rejection_reason' => $validated['rejection_reason'] ?? null,
+                ],
+            );
+        } catch (DomainException $exception) {
+            return back()->withErrors(['invitation' => $exception->getMessage()]);
+        }
 
         $this->notificationService->send(
             $transaction->seller,
@@ -275,7 +305,9 @@ class TransactionController extends Controller
             'statusHistories.changer',
         ]);
 
-        return view('buyer.transactions.show', compact('transaction'));
+        $qrisImageUrl = QrisSettingController::resolveImageUrl();
+
+        return view('buyer.transactions.show', compact('transaction', 'qrisImageUrl'));
     }
 
     public function paymentPage(Request $request, Transaction $transaction): View
@@ -286,13 +318,18 @@ class TransactionController extends Controller
         $gatewayName = $this->paymentService->gateway->gatewayName();
         $simulationAllowed = $this->paymentService->isSimulationAllowed();
 
+        $latestManualPayment = $transaction->payments()
+            ->where('gateway', 'manual_qris')
+            ->latest()
+            ->first();
+
         $snapToken = null;
         $snapJsUrl = null;
         $clientKey = (string) config('services.midtrans.client_key', '');
         $gatewayError = null;
         $activePayment = null;
 
-        if ($gatewayName === 'midtrans') {
+        if ($gatewayName === 'midtrans' && ! ($latestManualPayment && $latestManualPayment->status === PaymentStatus::Verifying)) {
             $snapJsUrl = method_exists($this->paymentService->gateway, 'snapJsUrl')
                 ? $this->paymentService->gateway->snapJsUrl()
                 : 'https://app.sandbox.midtrans.com/snap/snap.js';
@@ -311,11 +348,7 @@ class TransactionController extends Controller
             'Scan kode QRIS di atas menggunakan aplikasi mobile banking atau e-wallet Anda. Pastikan nominal transfer sesuai persis dengan Total Pembayaran, lalu unggah bukti transfer.',
         );
         $qrisImagePath = PlatformSetting::getValue('qris_image_path');
-        $qrisImageUrl = $qrisImagePath ? Storage::disk('public')->url($qrisImagePath) : null;
-        $latestManualPayment = $transaction->payments()
-            ->where('gateway', 'manual_qris')
-            ->latest()
-            ->first();
+        $qrisImageUrl = QrisSettingController::resolveImageUrl(is_string($qrisImagePath) ? $qrisImagePath : null);
 
         return view('buyer.transactions.pay', compact(
             'transaction',
@@ -370,14 +403,22 @@ class TransactionController extends Controller
             return back()->withErrors(['payment' => $exception->getMessage()]);
         }
 
-        $message = match ($request->validated('scenario')) {
+        $scenario = $request->validated('scenario');
+
+        $message = match ($scenario) {
             'success' => "Simulasi pembayaran berhasil ({$payment->payment_reference}). Status transaksi kini Terverifikasi (PAID).",
             'failed' => "Simulasi pembayaran gagal ({$payment->payment_reference}). Anda dapat mencoba lagi.",
             'expired' => "Simulasi pembayaran kedaluwarsa ({$payment->payment_reference}). Status transaksi menjadi Kedaluwarsa.",
         };
 
+        $flashType = match ($scenario) {
+            'success' => 'success',
+            'failed' => 'error',
+            'expired' => 'warning',
+        };
+
         return redirect()->route('buyer.transactions.show', $transaction)
-            ->with('success', $message);
+            ->with($flashType, $message);
     }
 
     public function confirmReceipt(Request $request, Transaction $transaction): RedirectResponse
@@ -390,25 +431,31 @@ class TransactionController extends Controller
 
         $buyer = $request->user();
 
-        DB::transaction(function () use ($transaction, $buyer, $validated, $request): void {
-            Confirmation::create([
-                'transaction_id' => $transaction->id,
-                'buyer_id' => $buyer->id,
-                'notes' => $validated['notes'] ?? null,
-                'confirmed_at' => now(),
-                'ip_address' => $request->ip(),
-                'user_agent' => $request->userAgent(),
-            ]);
+        try {
+            DB::transaction(function () use ($transaction, $buyer, $validated, $request): void {
+                $completedTransaction = $this->statusService->transition(
+                    $transaction,
+                    TransactionStatus::Completed,
+                    $buyer,
+                    'Pembeli mengonfirmasi barang telah diterima dengan baik.',
+                );
 
-            $completedTransaction = $this->statusService->transition(
-                $transaction,
-                TransactionStatus::Completed,
-                $buyer,
-                'Pembeli mengonfirmasi barang telah diterima dengan baik.',
-            );
+                Confirmation::query()->firstOrCreate(
+                    ['transaction_id' => $completedTransaction->id],
+                    [
+                        'buyer_id' => $buyer->id,
+                        'notes' => $validated['notes'] ?? null,
+                        'confirmed_at' => now(),
+                        'ip_address' => $request->ip(),
+                        'user_agent' => $request->userAgent(),
+                    ],
+                );
 
-            $this->payoutService->createForTransaction($completedTransaction, PayoutType::Payout);
-        });
+                $this->payoutService->createForTransaction($completedTransaction, PayoutType::Payout);
+            });
+        } catch (DomainException $exception) {
+            return back()->withErrors(['status' => $exception->getMessage()]);
+        }
 
         $this->notificationService->send(
             $transaction->seller,
@@ -442,26 +489,40 @@ class TransactionController extends Controller
             abort(403);
         }
 
-        if ($transaction->status !== TransactionStatus::Completed) {
-            return back()->withErrors(['rating' => 'Ulasan hanya dapat diberikan setelah transaksi selesai.']);
-        }
-
-        if ($transaction->review()->exists()) {
-            return back()->withErrors(['rating' => 'Anda sudah memberikan ulasan untuk transaksi ini.']);
-        }
-
         $validated = $request->validate([
             'rating' => ['required', 'integer', 'min:1', 'max:5'],
             'comment' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        SellerReview::create([
-            'transaction_id' => $transaction->id,
-            'seller_id' => $transaction->seller_id,
-            'buyer_id' => $buyer->id,
-            'rating' => $validated['rating'],
-            'comment' => $validated['comment'] ?? null,
-        ]);
+        try {
+            DB::transaction(function () use ($transaction, $buyer, $validated): void {
+                /** @var Transaction $locked */
+                $locked = Transaction::query()
+                    ->whereKey($transaction->id)
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                if ($locked->status !== TransactionStatus::Completed) {
+                    throw new DomainException('Ulasan hanya dapat diberikan setelah transaksi selesai.');
+                }
+
+                if ($locked->review()->exists()) {
+                    throw new DomainException('Anda sudah memberikan ulasan untuk transaksi ini.');
+                }
+
+                SellerReview::create([
+                    'transaction_id' => $locked->id,
+                    'seller_id' => $locked->seller_id,
+                    'buyer_id' => $buyer->id,
+                    'rating' => $validated['rating'],
+                    'comment' => $validated['comment'] ?? null,
+                ]);
+            });
+        } catch (DomainException $exception) {
+            return back()->withErrors(['rating' => $exception->getMessage()]);
+        } catch (UniqueConstraintViolationException) {
+            return back()->withErrors(['rating' => 'Anda sudah memberikan ulasan untuk transaksi ini.']);
+        }
 
         return back()->with('success', 'Terima kasih! Ulasan dan rating penjual berhasil disimpan.');
     }
@@ -471,7 +532,16 @@ class TransactionController extends Controller
         $buyer = $request->user();
 
         $transactions = Transaction::query()
-            ->where('buyer_id', $buyer->id)
+            ->where(function ($query) use ($buyer): void {
+                $query->where('buyer_id', $buyer->id);
+
+                if ($buyer->hasVerifiedEmail()) {
+                    $query->orWhere(function ($subQuery) use ($buyer): void {
+                        $subQuery->whereNull('buyer_id')
+                            ->whereRaw('LOWER(buyer_email) = ?', [strtolower($buyer->email)]);
+                    });
+                }
+            })
             ->whereIn('status', [
                 TransactionStatus::Completed,
                 TransactionStatus::Rejected,

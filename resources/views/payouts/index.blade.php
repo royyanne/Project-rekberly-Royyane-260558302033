@@ -45,7 +45,7 @@
                                 </button>
                             </form>
                         @endif
-                        <form method="POST" action="{{ route('profile.bank-accounts.destroy', $account) }}">
+                        <form method="POST" action="{{ route('profile.bank-accounts.destroy', $account) }}" onsubmit="return confirm('Yakin ingin menghapus rekening {{ $account->bank_name }} ({{ $account->account_number }})?')">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="px-3 py-1 rounded-lg bg-rose-500/80 hover:bg-rose-500 text-white text-xs font-semibold transition">
@@ -84,8 +84,8 @@
                 </div>
             </div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-300">
-                    <input type="checkbox" name="is_primary" value="1" class="rounded border-slate-600 bg-slate-900 text-emerald-500">
+                <label for="seller_bank_is_primary" class="inline-flex items-center gap-2 text-xs font-medium text-slate-300">
+                    <input id="seller_bank_is_primary" type="checkbox" name="is_primary" value="1" class="rounded border-slate-600 bg-slate-900 text-emerald-500">
                     <span>Jadikan Rekening Pencairan Utama</span>
                 </label>
                 <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 active:scale-95 transition">
@@ -95,42 +95,42 @@
         </form>
     </div>
 
-    <div class="bg-slate-900/90 rounded-2xl border border-slate-800 shadow-lg shadow-black/20 overflow-hidden">
+    <div class="hud-card overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
-                <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
+                <thead class="text-xs uppercase">
                     <tr>
                         <th class="px-6 py-3">Kode Transaksi</th>
                         <th class="px-6 py-3">Jenis</th>
                         <th class="px-6 py-3">Rekening Tujuan</th>
                         <th class="px-6 py-3">Nominal</th>
                         <th class="px-6 py-3">Status</th>
-                        <th class="px-6 py-3">Referensi & Waktu</th>
+                        <th class="px-6 py-3">Referensi &amp; Waktu</th>
                         <th class="px-6 py-3 text-right">Bukti</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100">
+                <tbody class="divide-y divide-cyan-500/15">
                     @forelse($payouts as $payout)
                         <tr class="hover:bg-emerald-500/10 transition-colors">
                             <td class="px-6 py-3.5 font-mono text-xs font-semibold">
-                                <a href="{{ route('seller.transactions.show', $payout->transaction) }}" class="text-emerald-600 hover:underline">
+                                <a href="{{ route('seller.transactions.show', $payout->transaction) }}" class="text-emerald-400 hover:underline">
                                     {{ $payout->transaction->code }}
                                 </a>
                             </td>
                             <td class="px-6 py-3.5"><x-status-badge :status="$payout->type" /></td>
                             <td class="px-6 py-3.5 text-xs">
                                 @if($payout->bankAccount)
-                                    <p class="font-semibold text-slate-900">{{ $payout->bankAccount->bank_name }} — {{ $payout->bankAccount->account_number }}</p>
-                                    <p class="text-slate-500">a.n. {{ $payout->bankAccount->account_holder_name }}</p>
+                                    <p class="font-semibold text-slate-100">{{ $payout->bankAccount->bank_name }} — {{ $payout->bankAccount->account_number }}</p>
+                                    <p class="text-slate-400">a.n. {{ $payout->bankAccount->account_holder_name }}</p>
                                 @else
                                     <span class="text-amber-400 font-semibold">Belum ada rekening</span>
                                 @endif
                             </td>
-                            <td class="px-6 py-3.5 font-bold text-slate-900 tabular-nums">{{ $payout->formattedAmount() }}</td>
+                            <td class="px-6 py-3.5 font-bold text-slate-100 tabular-nums">{{ $payout->formattedAmount() }}</td>
                             <td class="px-6 py-3.5"><x-status-badge :status="$payout->status" /></td>
-                            <td class="px-6 py-3.5 text-xs text-slate-600">
+                            <td class="px-6 py-3.5 text-xs text-slate-300">
                                 @if($payout->reference)
-                                    <p class="font-mono font-semibold">{{ $payout->reference }}</p>
+                                    <p class="font-mono font-semibold text-slate-100">{{ $payout->reference }}</p>
                                 @endif
                                 <p>{{ $payout->processed_at ? $payout->processed_at->format('d M Y H:i') : '-' }}</p>
                             </td>
@@ -146,13 +146,13 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="px-6 py-8 text-center text-slate-500">Belum ada riwayat pencairan dana.</td>
+                            <td colspan="7" class="px-6 py-8 text-center text-slate-400">Belum ada riwayat pencairan dana.</td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
-        <div class="p-4 border-t border-slate-100">{{ $payouts->links() }}</div>
+        <div class="p-4 border-t border-cyan-500/15">{{ $payouts->links() }}</div>
     </div>
 </div>
 @endsection

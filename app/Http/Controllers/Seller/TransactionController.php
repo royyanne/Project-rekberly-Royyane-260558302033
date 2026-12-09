@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Seller;
 
+use App\Enums\PaymentStatus;
 use App\Enums\TransactionStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Seller\StoreShipmentRequest;
@@ -13,6 +14,7 @@ use App\Models\Transaction;
 use App\Models\User;
 use App\Services\NotificationService;
 use App\Services\TransactionStatusService;
+use DomainException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -21,6 +23,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use Throwable;
 
 class TransactionController extends Controller
 {
@@ -96,9 +99,10 @@ class TransactionController extends Controller
         $matchedBuyer = User::query()
             ->whereRaw('LOWER(email) = ?', [$normalizedBuyerEmail])
             ->where('role', 'buyer')
+            ->whereNotNull('email_verified_at')
             ->first();
 
-        $transaction = DB::transaction(function () use ($seller, $validated, $amount, $feeAmount, $totalAmount, $matchedBuyer, $normalizedBuyerEmail): Transaction {
+        $transaction = DB::transaction(function () use ($seller, $validated, $amount, $feeAmount, $feeBearer, $totalAmount, $matchedBuyer, $normalizedBuyerEmail): Transaction {
             $transaction = Transaction::create([
                 'code' => 'RKB-'.now()->format('Ymd').'-'.strtoupper(Str::random(6)),
                 'invitation_token' => Str::random(64),
@@ -112,6 +116,7 @@ class TransactionController extends Controller
                 'terms' => $validated['terms'] ?? null,
                 'amount' => $amount,
                 'fee_amount' => $feeAmount,
+                'fee_bearer' => $feeBearer,
                 'total_amount' => $totalAmount,
                 'status' => TransactionStatus::WaitingBuyer,
                 'approval_deadline' => $validated['approval_deadline'],
@@ -181,12 +186,16 @@ class TransactionController extends Controller
             return back()->withErrors(['status' => 'Transaksi hanya dapat diproses setelah pembayaran terverifikasi.']);
         }
 
-        $this->statusService->transition(
-            $transaction,
-            TransactionStatus::Processing,
-            $request->user(),
-            'Penjual mulai memproses pesanan.',
-        );
+        try {
+            $this->statusService->transition(
+                $transaction,
+                TransactionStatus::Processing,
+                $request->user(),
+                'Penjual mulai memproses pesanan.',
+            );
+        } catch (DomainException $exception) {
+            return back()->withErrors(['status' => $exception->getMessage()]);
+        }
 
         if ($transaction->buyer) {
             $this->notificationService->send(
@@ -208,49 +217,77 @@ class TransactionController extends Controller
 
         $validated = $request->validated();
         $seller = $request->user();
+        $newProofPath = null;
+        $oldProofPath = null;
 
-        DB::transaction(function () use ($request, $transaction, $validated, $seller): void {
-            if ($transaction->status === TransactionStatus::Paid) {
-                $this->statusService->transition(
-                    $transaction,
-                    TransactionStatus::Processing,
-                    $seller,
-                    'Penjual memulai pemrosesan pesanan.',
+        try {
+            DB::transaction(function () use ($request, $transaction, $validated, $seller, &$newProofPath, &$oldProofPath): void {
+                /** @var Transaction $locked */
+                $locked = Transaction::query()
+                    ->with('shipment')
+                    ->whereKey($transaction->id)
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                if ($locked->status === TransactionStatus::Paid) {
+                    $locked = $this->statusService->transition(
+                        $locked,
+                        TransactionStatus::Processing,
+                        $seller,
+                        'Penjual memulai pemrosesan pesanan.',
+                    );
+                }
+
+                $oldProofPath = $locked->shipment?->proof_path;
+                $proofPath = $oldProofPath;
+
+                if ($request->hasFile('proof')) {
+                    $file = $request->file('proof');
+                    $extension = strtolower($file->extension() ?: 'bin');
+                    $filename = Str::uuid().'.'.$extension;
+                    $newProofPath = $file->storeAs("shipment-proofs/{$locked->id}", $filename, 'local');
+                    $proofPath = $newProofPath;
+                }
+
+                Shipment::updateOrCreate(
+                    ['transaction_id' => $locked->id],
+                    [
+                        'courier_name' => $validated['courier_name'],
+                        'tracking_number' => $validated['tracking_number'],
+                        'shipped_date' => $validated['shipped_date'],
+                        'notes' => $validated['notes'] ?? null,
+                        'proof_path' => $proofPath,
+                        'recorded_by' => $seller->id,
+                    ],
                 );
-                $transaction->refresh();
+
+                $autoCompleteHours = max(1, (int) PlatformSetting::getValue('auto_complete_hours', 48));
+
+                $this->statusService->transition(
+                    $locked,
+                    TransactionStatus::Shipped,
+                    $seller,
+                    "Pesanan dikirim melalui {$validated['courier_name']} (Resi: {$validated['tracking_number']}).",
+                    ['auto_complete_at' => now()->addHours($autoCompleteHours)],
+                );
+            });
+        } catch (DomainException $exception) {
+            if ($newProofPath !== null) {
+                Storage::disk('local')->delete($newProofPath);
             }
 
-            $proofPath = $transaction->shipment?->proof_path;
-
-            if ($request->hasFile('proof')) {
-                $file = $request->file('proof');
-                $extension = strtolower($file->getClientOriginalExtension() ?: 'bin');
-                $filename = Str::uuid().'.'.$extension;
-                $proofPath = $file->storeAs("shipment-proofs/{$transaction->id}", $filename, 'local');
+            return back()->withErrors(['status' => $exception->getMessage()]);
+        } catch (Throwable $exception) {
+            if ($newProofPath !== null) {
+                Storage::disk('local')->delete($newProofPath);
             }
 
-            Shipment::updateOrCreate(
-                ['transaction_id' => $transaction->id],
-                [
-                    'courier_name' => $validated['courier_name'],
-                    'tracking_number' => $validated['tracking_number'],
-                    'shipped_date' => $validated['shipped_date'],
-                    'notes' => $validated['notes'] ?? null,
-                    'proof_path' => $proofPath,
-                    'recorded_by' => $seller->id,
-                ],
-            );
+            throw $exception;
+        }
 
-            $autoCompleteHours = max(1, (int) PlatformSetting::getValue('auto_complete_hours', 48));
-
-            $this->statusService->transition(
-                $transaction,
-                TransactionStatus::Shipped,
-                $seller,
-                "Pesanan dikirim melalui {$validated['courier_name']} (Resi: {$validated['tracking_number']}).",
-                ['auto_complete_at' => now()->addHours($autoCompleteHours)],
-            );
-        });
+        if ($newProofPath !== null && $oldProofPath !== null && $oldProofPath !== $newProofPath) {
+            Storage::disk('local')->delete($oldProofPath);
+        }
 
         if ($transaction->buyer) {
             $this->notificationService->send(
@@ -279,13 +316,33 @@ class TransactionController extends Controller
             ? trim((string) $validated['reason'])
             : 'Transaksi dibatalkan oleh penjual sebelum pembayaran.';
 
-        $this->statusService->transition(
-            $transaction,
-            TransactionStatus::Cancelled,
-            $request->user(),
-            $reason,
-            ['cancellation_reason' => $reason],
-        );
+        try {
+            DB::transaction(function () use ($transaction, $request, $reason): void {
+                /** @var Transaction $locked */
+                $locked = Transaction::query()
+                    ->whereKey($transaction->id)
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                if (! in_array($locked->status, [TransactionStatus::WaitingBuyer, TransactionStatus::WaitingPayment], true)) {
+                    throw new DomainException('Transaksi tidak dapat dibatalkan pada status saat ini.');
+                }
+
+                if ($locked->payments()->whereIn('status', [PaymentStatus::Verifying, PaymentStatus::Paid])->exists()) {
+                    throw new DomainException('Transaksi tidak dapat dibatalkan karena sudah ada pembayaran yang sedang diverifikasi atau lunas.');
+                }
+
+                $this->statusService->transition(
+                    $locked,
+                    TransactionStatus::Cancelled,
+                    $request->user(),
+                    $reason,
+                    ['cancellation_reason' => $reason],
+                );
+            });
+        } catch (DomainException $exception) {
+            return back()->withErrors(['status' => $exception->getMessage()]);
+        }
 
         if ($transaction->buyer) {
             $this->notificationService->send(

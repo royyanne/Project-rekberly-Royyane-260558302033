@@ -7,9 +7,16 @@
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
     <!-- Panel Kiri: Daftar Percakapan Pengguna -->
     <div class="lg:col-span-4 bg-slate-900/90 rounded-2xl border border-slate-800 shadow-lg shadow-black/20 overflow-hidden flex flex-col">
-        <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
-            <h2 class="text-sm font-extrabold text-slate-100">Daftar Pengguna</h2>
-            <span class="text-xs font-semibold text-indigo-400">{{ $conversations->count() }} Percakapan</span>
+        <div class="px-5 py-4 border-b border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+                <h2 class="text-sm font-extrabold text-slate-100">Daftar Pengguna</h2>
+                <span class="text-xs font-semibold text-indigo-400">{{ $conversations->total() }} Percakapan</span>
+            </div>
+            <form method="GET" action="{{ route('admin.support-chats.index') }}" class="flex gap-2">
+                <label for="support-chat-search" class="sr-only">Cari pengguna atau pesan</label>
+                <input id="support-chat-search" name="search" type="text" value="{{ $search ?? '' }}" placeholder="Cari nama, email, atau pesan..." class="flex-1 rounded-lg border border-slate-700 bg-slate-950/70 text-slate-100 px-3 py-1.5 text-xs focus:border-indigo-500 outline-none">
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition">Cari</button>
+            </form>
         </div>
 
         <div class="divide-y divide-slate-800 max-h-[540px] overflow-y-auto">
@@ -22,7 +29,7 @@
                         : 'bg-blue-500/15 text-blue-300 border-blue-500/30';
                 @endphp
                 <a
-                    href="{{ route('admin.support-chats.index', ['user' => $convUser->id]) }}"
+                    href="{{ route('admin.support-chats.index', array_filter(['user' => $convUser->id, 'search' => $search ?? null, 'page' => request('page')])) }}"
                     class="block px-5 py-4 transition {{ $isSelected ? 'bg-indigo-600/20 border-l-4 border-l-indigo-500' : 'hover:bg-slate-800/60' }}"
                 >
                     <div class="flex items-start justify-between gap-2">
@@ -44,10 +51,15 @@
                 </a>
             @empty
                 <div class="p-8 text-center text-xs text-slate-400">
-                    Belum ada pesan bantuan dari Pembeli atau Penjual.
+                    Belum ada pesan bantuan yang cocok.
                 </div>
             @endforelse
         </div>
+        @if($conversations->hasPages())
+            <div class="px-4 py-3 border-t border-slate-800">
+                {{ $conversations->links() }}
+            </div>
+        @endif
     </div>
 
     <!-- Panel Kanan: Ruang Balas Pesan -->
@@ -58,6 +70,7 @@
                 x-data="{
                     messages: @js($messages),
                     poll() {
+                        if (document.hidden) return;
                         fetch(@js(route('admin.support-chats.messages', $activeUser)), { headers: { 'Accept': 'application/json' } })
                             .then(r => r.ok ? r.json() : null)
                             .then(d => {

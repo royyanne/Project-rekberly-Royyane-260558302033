@@ -4,11 +4,11 @@
 @section('header', 'Undangan Transaksi')
 
 @section('content')
-<div class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+<div class="max-w-3xl mx-auto hud-card p-6 sm:p-8 space-y-6">
     <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-            <p class="font-mono text-xs font-semibold text-slate-500">{{ $transaction->code }}</p>
-            <h2 class="text-2xl font-bold text-slate-900 mt-1">{{ $transaction->title }}</h2>
+            <p class="font-mono text-xs font-semibold text-cyan-400">{{ $transaction->code }}</p>
+            <h2 class="text-2xl font-bold text-slate-100 mt-1">{{ $transaction->title }}</h2>
             @php $sellerTrust = $transaction->seller->sellerTrustSummary(); @endphp
             <div class="flex flex-wrap items-center gap-2 mt-1">
                 <p class="text-sm text-slate-400">Penjual: <span class="font-semibold text-slate-100">{{ $transaction->seller->name }}</span></p>
@@ -20,30 +20,59 @@
         <x-status-badge :status="$transaction->status" />
     </div>
 
-    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-sm">
-        <p class="font-semibold text-slate-900">Deskripsi Transaksi</p>
-        <p class="text-slate-600 whitespace-pre-line">{{ $transaction->description }}</p>
+    <div class="p-4 rounded-xl bg-slate-950/75 border border-slate-800 space-y-2 text-sm">
+        <p class="font-semibold text-slate-100">Deskripsi Transaksi</p>
+        <p class="text-slate-300 whitespace-pre-line">{{ $transaction->description }}</p>
     </div>
 
     @if($transaction->terms)
-        <div class="p-4 rounded-xl bg-blue-50 border border-blue-100 space-y-1 text-sm">
-            <p class="font-semibold text-blue-900">Ketentuan Transaksi</p>
-            <p class="text-blue-800 whitespace-pre-line">{{ $transaction->terms }}</p>
+        <div class="p-4 rounded-xl bg-blue-500/15 border border-cyan-500/30 space-y-1 text-sm">
+            <p class="font-semibold text-cyan-300">Ketentuan Transaksi</p>
+            <p class="text-slate-200 whitespace-pre-line">{{ $transaction->terms }}</p>
         </div>
     @endif
 
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-b border-slate-100 py-4 text-sm">
+    @php
+        $buyerFeeShare = $transaction->buyerFeeShare();
+        $sellerFeeShare = $transaction->sellerFeeShare();
+    @endphp
+    <div class="p-4 rounded-xl bg-slate-950/75 border border-slate-800 space-y-2 text-xs">
+        <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-400">Nominal Barang / Jasa</span>
+            <span class="font-semibold text-slate-100 tabular-nums">{{ $transaction->formattedAmount() }}</span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-400">Penanggung Biaya Admin</span>
+            <span class="font-semibold text-cyan-300">{{ $transaction->feeBearerLabel() }}</span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-400">Biaya Platform (Bagian Pembeli)</span>
+            <span class="font-semibold text-slate-200 tabular-nums">Rp {{ number_format($buyerFeeShare, 0, ',', '.') }}</span>
+        </div>
+        @if($sellerFeeShare > 0)
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-400">Biaya Platform Ditanggung Penjual</span>
+                <span class="font-semibold text-slate-300 tabular-nums">Rp {{ number_format($sellerFeeShare, 0, ',', '.') }}</span>
+            </div>
+        @endif
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+            <span class="text-slate-300 font-semibold">Estimasi Dana Bersih Penjual</span>
+            <span class="font-bold text-emerald-400 tabular-nums">{{ $transaction->formattedSellerNetAmount() }}</span>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-b border-slate-800 py-4 text-sm">
         <div>
-            <p class="text-xs text-slate-500">Total Harga</p>
-            <p class="text-lg font-bold text-slate-900">{{ $transaction->formattedTotalAmount() }}</p>
+            <p class="text-xs text-slate-400">Total Tagihan Pembeli</p>
+            <p class="text-lg font-bold text-cyan-300 tabular-nums">{{ $transaction->formattedTotalAmount() }}</p>
         </div>
         <div>
-            <p class="text-xs text-slate-500">Batas Persetujuan</p>
-            <p class="font-medium">{{ $transaction->approval_deadline->format('d M Y H:i') }}</p>
+            <p class="text-xs text-slate-400">Batas Persetujuan</p>
+            <p class="font-medium text-slate-100">{{ $transaction->approval_deadline->format('d M Y H:i') }}</p>
         </div>
         <div>
-            <p class="text-xs text-slate-500">Platform</p>
-            <p class="font-medium">REKBERLY Escrow</p>
+            <p class="text-xs text-slate-400">Platform</p>
+            <p class="font-medium text-slate-100">REKBERLY Escrow</p>
         </div>
     </div>
 

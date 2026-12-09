@@ -8,6 +8,7 @@ use App\Models\Payment;
 use App\Models\PaymentWebhook;
 use App\Models\Transaction;
 use DomainException;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 
 class WebhookService
@@ -28,34 +29,55 @@ class WebhookService
         $signatureValid = $this->gateway->verifyWebhookSignature($rawPayload, $headers);
         $parsed = $this->gateway->parseWebhookPayload($payload);
 
-        $eventId = $parsed['event_id'] !== '' ? $parsed['event_id'] : hash('sha256', $rawPayload);
+        $safeProvider = mb_substr($provider, 0, 50, 'UTF-8');
+        $rawEventId = $parsed['event_id'] !== '' ? $parsed['event_id'] : hash('sha256', $rawPayload);
+        $eventId = mb_substr($rawEventId, 0, 100, 'UTF-8');
+        $safeEventType = mb_substr($parsed['event_type'], 0, 100, 'UTF-8');
+        $safePaymentReference = $parsed['payment_reference'] !== ''
+            ? mb_substr($parsed['payment_reference'], 0, 64, 'UTF-8')
+            : null;
+        $safeTransactionCode = $parsed['transaction_code'] !== ''
+            ? mb_substr($parsed['transaction_code'], 0, 32, 'UTF-8')
+            : null;
 
-        if ($signatureValid) {
+        $storedEventId = $signatureValid
+            ? $eventId
+            : mb_substr($rawEventId, 0, 78, 'UTF-8').'-invalid-'.uniqid();
+        $sanitizedHeaders = $this->sanitizeHeaders($headers);
+
+        try {
+            $webhook = PaymentWebhook::query()->firstOrCreate(
+                [
+                    'provider' => $safeProvider,
+                    'event_id' => $storedEventId,
+                ],
+                [
+                    'event_type' => $safeEventType,
+                    'payment_reference' => $safePaymentReference,
+                    'transaction_code' => $safeTransactionCode,
+                    'signature_valid' => $signatureValid,
+                    'status' => 'RECEIVED',
+                    'payload' => $payload,
+                    'headers' => $sanitizedHeaders,
+                    'received_at' => now(),
+                ],
+            );
+        } catch (UniqueConstraintViolationException $exception) {
             $existing = PaymentWebhook::query()
-                ->where('provider', $provider)
-                ->where('event_id', $eventId)
-                ->where('signature_valid', true)
+                ->where('provider', $safeProvider)
+                ->where('event_id', $storedEventId)
                 ->first();
 
             if ($existing) {
                 return $existing;
             }
+
+            throw $exception;
         }
 
-        $storedEventId = $signatureValid ? $eventId : $eventId.'-invalid-'.uniqid();
-
-        $webhook = PaymentWebhook::create([
-            'provider' => $provider,
-            'event_id' => $storedEventId,
-            'event_type' => $parsed['event_type'],
-            'payment_reference' => $parsed['payment_reference'] ?: null,
-            'transaction_code' => $parsed['transaction_code'] ?: null,
-            'signature_valid' => $signatureValid,
-            'status' => 'RECEIVED',
-            'payload' => $payload,
-            'headers' => $headers,
-            'received_at' => now(),
-        ]);
+        if ($signatureValid && ! $webhook->wasRecentlyCreated) {
+            return $webhook;
+        }
 
         if (! $signatureValid) {
             $webhook->update([
@@ -67,7 +89,7 @@ class WebhookService
             return $webhook;
         }
 
-        if ($provider !== $this->gateway->gatewayName()) {
+        if ($safeProvider !== $this->gateway->gatewayName()) {
             $webhook->update([
                 'status' => 'IGNORED',
                 'error_message' => 'Provider webhook tidak cocok dengan konfigurasi aktif.',
@@ -87,7 +109,7 @@ class WebhookService
             return $webhook;
         }
 
-        DB::transaction(function () use ($webhook, $parsed): void {
+        DB::transaction(function () use ($webhook, $parsed, $safeProvider): void {
             $payment = Payment::query()
                 ->with('transaction')
                 ->where('payment_reference', $parsed['payment_reference'])
@@ -109,10 +131,14 @@ class WebhookService
             }
 
             if ($webhook->transaction_code === null) {
-                $webhook->update(['transaction_code' => $transaction->code]);
+                $webhook->update(['transaction_code' => mb_substr($transaction->code, 0, 32, 'UTF-8')]);
             }
 
-            if (bccomp((string) $parsed['amount'], (string) $transaction->total_amount, 2) !== 0) {
+            $expectedAmount = $safeProvider === 'midtrans'
+                ? (string) ($payment->gateway_payload['gross_amount'] ?? (int) round((float) $transaction->total_amount))
+                : (string) $transaction->total_amount;
+
+            if (bccomp((string) $parsed['amount'], $expectedAmount, 2) !== 0) {
                 $webhook->update([
                     'status' => 'FAILED',
                     'error_message' => 'Nominal webhook tidak sesuai dengan total transaksi.',
@@ -145,5 +171,45 @@ class WebhookService
         });
 
         return $webhook->fresh();
+    }
+
+    /**
+     * Redact sensitive authorization, cookie, and signature headers before persistence.
+     *
+     * @param  array<string, mixed>  $headers
+     * @return array<string, mixed>
+     */
+    private function sanitizeHeaders(array $headers): array
+    {
+        $sensitiveKeys = [
+            'authorization',
+            'proxy-authorization',
+            'cookie',
+            'set-cookie',
+            'x-api-key',
+            'x-auth-token',
+            'x-rekberly-signature',
+            'x-signature',
+            'x-webhook-secret',
+            'x-csrf-token',
+            'x-xsrf-token',
+        ];
+
+        $sanitized = [];
+
+        foreach ($headers as $key => $value) {
+            $normalizedKey = strtolower((string) $key);
+
+            if (in_array($normalizedKey, $sensitiveKeys, true)
+                || str_contains($normalizedKey, 'secret')
+                || str_contains($normalizedKey, 'token')
+                || str_contains($normalizedKey, 'signature')) {
+                $sanitized[$key] = ['[REDACTED]'];
+            } else {
+                $sanitized[$key] = $value;
+            }
+        }
+
+        return $sanitized;
     }
 }

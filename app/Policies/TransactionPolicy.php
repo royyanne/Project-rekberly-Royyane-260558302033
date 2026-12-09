@@ -25,6 +25,7 @@ class TransactionPolicy
 
         return $user->isBuyer()
             && $transaction->buyer_id === null
+            && $user->hasVerifiedEmail()
             && strcasecmp($user->email, $transaction->buyer_email) === 0;
     }
 
@@ -42,7 +43,8 @@ class TransactionPolicy
             return $transaction->buyer_id === $user->id;
         }
 
-        return strcasecmp($user->email, $transaction->buyer_email) === 0;
+        return $user->hasVerifiedEmail()
+            && strcasecmp($user->email, $transaction->buyer_email) === 0;
     }
 
     public function pay(User $user, Transaction $transaction): bool

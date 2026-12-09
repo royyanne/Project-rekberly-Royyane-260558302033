@@ -16,16 +16,20 @@
 <div
     class="max-w-3xl"
     x-data="{
-        amount: Number(@js($initialAmount !== '' ? $initialAmount : 0)) || 0,
+        amount: @js($initialAmount !== '' ? (string) $initialAmount : ''),
         feeBearer: @js($initialFeeBearer),
         feePercent: {{ (float) ($feePercentage ?? 0) }},
+        get numericAmount() {
+            const parsed = Number(this.amount);
+            return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+        },
         get totalFee() {
-            return Math.round(this.amount * (this.feePercent / 100));
+            return Math.round(this.numericAmount * (this.feePercent / 100));
         },
         get buyerTotal() {
-            if (this.feeBearer === 'seller') return this.amount;
-            if (this.feeBearer === 'split') return this.amount + Math.round(this.totalFee / 2);
-            return this.amount + this.totalFee;
+            if (this.feeBearer === 'seller') return this.numericAmount;
+            if (this.feeBearer === 'split') return this.numericAmount + Math.round(this.totalFee / 2);
+            return this.numericAmount + this.totalFee;
         },
         get sellerFee() {
             if (this.feeBearer === 'seller') return this.totalFee;
@@ -33,7 +37,7 @@
             return 0;
         },
         get sellerNet() {
-            return Math.max(0, this.amount - this.sellerFee);
+            return Math.max(0, this.numericAmount - this.sellerFee);
         },
         formatRupiah(val) {
             return 'Rp ' + new Intl.NumberFormat('id-ID').format(Math.max(0, Math.round(val)));
@@ -84,7 +88,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="amount" class="block text-sm font-medium text-slate-300 mb-1">Harga Transaksi (Rp)</label>
-                    <input id="amount" name="amount" type="number" min="1000" step="1" value="{{ $initialAmount }}" x-model.number="amount" required placeholder="1500000" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2.5 text-sm tabular-nums focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+                    <input id="amount" name="amount" type="number" min="1000" step="1" value="{{ $initialAmount }}" x-model="amount" required placeholder="1500000" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2.5 text-sm tabular-nums focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
                 </div>
                 <div>
                     <label for="fee_bearer" class="block text-sm font-medium text-slate-300 mb-1">Penanggung Biaya Admin ({{ $feePercentage }}%)</label>

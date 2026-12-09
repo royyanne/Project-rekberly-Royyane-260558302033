@@ -1,0 +1,520 @@
+:root {
+    --hud-bg: #060B14;
+    --hud-surface: rgba(11, 19, 36, 0.85);
+    --hud-input: #080E1A;
+    --hud-cyan: #00F0FF;
+    --hud-blue: #2563EB;
+    --hud-emerald: #10B981;
+    --hud-amber: #F59E0B;
+    --hud-rose: #F43F5E;
+    --hud-text: #F8FAFC;
+    --hud-muted: #94A3B8;
+}
+
+/* =========================================================
+   1. Cyber Grid Background & Ambient Command Glow
+   ========================================================= */
+@keyframes gridMove {
+    0% {
+        background-position: 0 0, 0 0, 0 0, 0 0;
+    }
+    100% {
+        background-position: 40px 40px, 40px 40px, 160px 160px, 160px 160px;
+    }
+}
+
+.cyber-grid-bg {
+    background-color: #060B14 !important;
+    color: #F8FAFC;
+}
+
+.cyber-grid-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.065) 1px, transparent 1px),
+        linear-gradient(to right, rgba(0, 240, 255, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.12) 1px, transparent 1px);
+    background-size: 40px 40px, 40px 40px, 160px 160px, 160px 160px;
+    animation: gridMove 16s linear infinite;
+}
+
+.cyber-ambient-glow {
+    position: fixed;
+    top: -160px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 960px;
+    height: 460px;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 9999px;
+    filter: blur(78px);
+    opacity: 0.48;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.32) 0%, rgba(37, 99, 235, 0.22) 45%, rgba(6, 11, 20, 0) 75%);
+}
+
+/* Futuristic HUD Display Typography */
+.hud-display,
+body.hud-command h1,
+body.hud-command h2,
+body.hud-public h1,
+body.hud-public h2 {
+    font-family: 'Rajdhani', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0.02em;
+}
+
+/* =========================================================
+   2. Mecha Armor HUD Cards (Sharp 12px Chamfers & Glowing Bevels)
+   ========================================================= */
+.hud-card,
+body.hud-command main .bg-white:not(.qris-qr-frame),
+body.hud-public main .bg-white:not(.qris-qr-frame) {
+    position: relative;
+    background: rgba(11, 19, 36, 0.85) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 240, 255, 0.28) !important;
+    border-radius: 0 !important;
+    color: #F8FAFC;
+    clip-path: polygon(
+        0 12px,
+        12px 0,
+        calc(100% - 12px) 0,
+        100% 12px,
+        100% calc(100% - 12px),
+        calc(100% - 12px) 100%,
+        12px 100%,
+        0 calc(100% - 12px)
+    );
+    box-shadow:
+        inset 0 1px 0 rgba(0, 240, 255, 0.22),
+        inset 0 -1px 0 rgba(37, 99, 235, 0.2),
+        0 18px 42px -16px rgba(0, 0, 0, 0.85);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+/* Crisp glowing 45-degree corner bevel lines + mecha circuit ticks */
+.hud-card::before,
+body.hud-command main .bg-white:not(.qris-qr-frame)::before,
+body.hud-public main .bg-white:not(.qris-qr-frame)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    background-image:
+        linear-gradient(135deg, transparent 7.5px, rgba(0, 240, 255, 0.9) 7.5px, rgba(0, 240, 255, 0.9) 9.5px, transparent 9.5px),
+        linear-gradient(225deg, transparent 7.5px, rgba(0, 240, 255, 0.9) 7.5px, rgba(0, 240, 255, 0.9) 9.5px, transparent 9.5px),
+        linear-gradient(315deg, transparent 7.5px, rgba(0, 240, 255, 0.9) 7.5px, rgba(0, 240, 255, 0.9) 9.5px, transparent 9.5px),
+        linear-gradient(45deg, transparent 7.5px, rgba(0, 240, 255, 0.9) 7.5px, rgba(0, 240, 255, 0.9) 9.5px, transparent 9.5px),
+        linear-gradient(to right, rgba(0, 240, 255, 0.95), rgba(0, 240, 255, 0.15)),
+        linear-gradient(to left, rgba(0, 240, 255, 0.95), rgba(0, 240, 255, 0.15)),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.9), transparent),
+        linear-gradient(to top, rgba(0, 240, 255, 0.9), transparent);
+    background-size:
+        16px 16px,
+        16px 16px,
+        16px 16px,
+        16px 16px,
+        56px 2px,
+        56px 2px,
+        2px 28px,
+        2px 28px;
+    background-position:
+        top left,
+        top right,
+        bottom right,
+        bottom left,
+        12px 0,
+        calc(100% - 12px) 100%,
+        0 12px,
+        100% calc(100% - 12px);
+    background-repeat: no-repeat;
+}
+
+.hud-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+.hud-card:hover,
+body.hud-command main .bg-white:not(.qris-qr-frame):hover {
+    border-color: rgba(0, 240, 255, 0.55) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(0, 240, 255, 0.35),
+        inset 0 0 28px -14px rgba(0, 240, 255, 0.25),
+        0 20px 44px -14px rgba(0, 0, 0, 0.9);
+}
+
+.hud-card-emerald {
+    border-color: rgba(16, 185, 129, 0.48) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(16, 185, 129, 0.28),
+        0 0 32px -10px rgba(16, 185, 129, 0.38);
+}
+
+.hud-card-emerald::before {
+    background-image:
+        linear-gradient(135deg, transparent 7.5px, rgba(16, 185, 129, 0.95) 7.5px, rgba(16, 185, 129, 0.95) 9.5px, transparent 9.5px),
+        linear-gradient(225deg, transparent 7.5px, rgba(16, 185, 129, 0.95) 7.5px, rgba(16, 185, 129, 0.95) 9.5px, transparent 9.5px),
+        linear-gradient(315deg, transparent 7.5px, rgba(16, 185, 129, 0.95) 7.5px, rgba(16, 185, 129, 0.95) 9.5px, transparent 9.5px),
+        linear-gradient(45deg, transparent 7.5px, rgba(16, 185, 129, 0.95) 7.5px, rgba(16, 185, 129, 0.95) 9.5px, transparent 9.5px),
+        linear-gradient(to right, rgba(16, 185, 129, 0.95), rgba(16, 185, 129, 0.15)),
+        linear-gradient(to left, rgba(16, 185, 129, 0.95), rgba(16, 185, 129, 0.15)),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.9), transparent),
+        linear-gradient(to top, rgba(16, 185, 129, 0.9), transparent);
+}
+
+.hud-card-rose {
+    border-color: rgba(244, 63, 94, 0.48) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(244, 63, 94, 0.25),
+        0 0 28px -10px rgba(244, 63, 94, 0.35);
+}
+
+.hud-card-rose::before {
+    background-image:
+        linear-gradient(135deg, transparent 7.5px, rgba(244, 63, 94, 0.95) 7.5px, rgba(244, 63, 94, 0.95) 9.5px, transparent 9.5px),
+        linear-gradient(225deg, transparent 7.5px, rgba(244, 63, 94, 0.95) 7.5px, rgba(244, 63, 94, 0.95) 9.5px, transparent 9.5px),
+        linear-gradient(315deg, transparent 7.5px, rgba(244, 63, 94, 0.95) 7.5px, rgba(244, 63, 94, 0.95) 9.5px, transparent 9.5px),
+        linear-gradient(45deg, transparent 7.5px, rgba(244, 63, 94, 0.95) 7.5px, rgba(244, 63, 94, 0.95) 9.5px, transparent 9.5px),
+        linear-gradient(to right, rgba(244, 63, 94, 0.95), rgba(244, 63, 94, 0.15)),
+        linear-gradient(to left, rgba(244, 63, 94, 0.95), rgba(244, 63, 94, 0.15)),
+        linear-gradient(to bottom, rgba(244, 63, 94, 0.9), transparent),
+        linear-gradient(to top, rgba(244, 63, 94, 0.9), transparent);
+}
+
+.hud-card-amber {
+    border-color: rgba(245, 158, 11, 0.48) !important;
+}
+
+.hud-card-amber::before {
+    background-image:
+        linear-gradient(135deg, transparent 7.5px, rgba(245, 158, 11, 0.95) 7.5px, rgba(245, 158, 11, 0.95) 9.5px, transparent 9.5px),
+        linear-gradient(225deg, transparent 7.5px, rgba(245, 158, 11, 0.95) 7.5px, rgba(245, 158, 11, 0.95) 9.5px, transparent 9.5px),
+        linear-gradient(315deg, transparent 7.5px, rgba(245, 158, 11, 0.95) 7.5px, rgba(245, 158, 11, 0.95) 9.5px, transparent 9.5px),
+        linear-gradient(45deg, transparent 7.5px, rgba(245, 158, 11, 0.95) 7.5px, rgba(245, 158, 11, 0.95) 9.5px, transparent 9.5px),
+        linear-gradient(to right, rgba(245, 158, 11, 0.95), rgba(245, 158, 11, 0.15)),
+        linear-gradient(to left, rgba(245, 158, 11, 0.95), rgba(245, 158, 11, 0.15)),
+        linear-gradient(to bottom, rgba(245, 158, 11, 0.9), transparent),
+        linear-gradient(to top, rgba(245, 158, 11, 0.9), transparent);
+}
+
+/* =========================================================
+   3. Interactive Animations
+   ========================================================= */
+/* HUD Boot-Up */
+@keyframes hudBootUp {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+        filter: brightness(1.4);
+    }
+    65% {
+        opacity: 1;
+        filter: brightness(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: brightness(1);
+    }
+}
+
+.animate-hud-boot {
+    animation: hudBootUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Hologram Scanline (4s vertical sweep across stat cards) */
+@keyframes hudScanSweep {
+    0% {
+        top: -8%;
+        opacity: 0;
+    }
+    12% {
+        opacity: 0.85;
+    }
+    82% {
+        opacity: 0.5;
+    }
+    100% {
+        top: 108%;
+        opacity: 0;
+    }
+}
+
+.hud-scanline-card {
+    overflow: hidden;
+}
+
+.hud-scanline-card::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    top: -8%;
+    pointer-events: none;
+    z-index: 5;
+    background: linear-gradient(90deg, transparent 0%, rgba(0, 240, 255, 0.95) 50%, transparent 100%);
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+    animation: hudScanSweep 4s linear infinite;
+}
+
+/* Modal Scale-Up */
+@keyframes hudModalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.hud-modal-panel {
+    animation: hudModalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Hologram Bar Chart Fill */
+.hud-bar-track {
+    background: rgba(8, 14, 26, 0.92);
+    border: 1px solid rgba(0, 240, 255, 0.25);
+}
+
+.hud-bar-fill {
+    position: relative;
+    background: linear-gradient(180deg, #00F0FF 0%, #2563EB 100%);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.45);
+    overflow: hidden;
+}
+
+.hud-bar-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(6, 11, 20, 0.34) 0px,
+        rgba(6, 11, 20, 0.34) 2px,
+        transparent 2px,
+        transparent 5px
+    );
+}
+
+/* Futuristic Chamfered Buttons & Light Sweep */
+.hud-btn,
+.hud-action-btn,
+body.hud-command main button[type="submit"],
+body.hud-public main button[type="submit"] {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 !important;
+    clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+    transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease, filter 0.2s ease;
+}
+
+.hud-btn::after,
+.hud-action-btn::after,
+body.hud-command main button[type="submit"]::after,
+body.hud-public main button[type="submit"]::after {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -130%;
+    width: 60%;
+    height: 180%;
+    transform: skewX(-24deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), rgba(0, 240, 255, 0.5), transparent);
+    pointer-events: none;
+    transition: left 0.55s ease;
+}
+
+.hud-btn:hover::after,
+.hud-action-btn:hover::after,
+body.hud-command main button[type="submit"]:hover::after,
+body.hud-public main button[type="submit"]:hover::after {
+    left: 150%;
+}
+
+.hud-btn:hover,
+.hud-action-btn:hover {
+    border-color: rgba(0, 240, 255, 0.85) !important;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.38);
+}
+
+/* Sidebar Active Link with Left Vertical Glowing Indicator */
+.hud-nav-active {
+    position: relative;
+    border-radius: 0 !important;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+    background: linear-gradient(90deg, rgba(0, 240, 255, 0.2) 0%, rgba(37, 99, 235, 0.16) 100%);
+    border: 1px solid rgba(0, 240, 255, 0.38);
+    border-left: 3px solid #00F0FF;
+    color: #F8FAFC;
+    box-shadow: inset 6px 0 14px -6px rgba(0, 240, 255, 0.8), 0 0 18px -6px rgba(0, 240, 255, 0.4);
+}
+
+.hud-nav-idle {
+    border-radius: 0 !important;
+    border: 1px solid transparent;
+    border-left: 3px solid transparent;
+    color: #94A3B8;
+}
+
+.hud-nav-idle:hover {
+    background: rgba(0, 240, 255, 0.08);
+    border-color: rgba(0, 240, 255, 0.2);
+    border-left-color: rgba(0, 240, 255, 0.65);
+    color: #F8FAFC;
+}
+
+/* =========================================================
+   4. Command Center Surface, Table, & Input Normalization
+   ========================================================= */
+body.hud-command main .bg-slate-50,
+body.hud-command main .bg-slate-100,
+body.hud-public main .bg-slate-50,
+body.hud-public main .bg-slate-100 {
+    background-color: rgba(8, 14, 26, 0.82) !important;
+    border-color: rgba(0, 240, 255, 0.22) !important;
+}
+
+body.hud-command main .bg-blue-50,
+body.hud-public main .bg-blue-50 {
+    background-color: rgba(37, 99, 235, 0.16) !important;
+    border-color: rgba(0, 240, 255, 0.35) !important;
+    color: #E0F2FE !important;
+}
+
+/* Tables: Uppercase Cyan Headers + Laser Row Hover */
+body.hud-command table thead,
+body.hud-public table thead {
+    background: rgba(8, 14, 26, 0.94) !important;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+body.hud-command table thead th,
+body.hud-public table thead th {
+    color: #00F0FF !important;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+}
+
+body.hud-command table tbody,
+body.hud-public table tbody {
+    border-color: rgba(0, 240, 255, 0.14);
+}
+
+body.hud-command table tbody tr,
+body.hud-public table tbody tr {
+    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+body.hud-command table tbody tr:hover,
+body.hud-public table tbody tr:hover {
+    background-color: rgba(0, 240, 255, 0.06) !important;
+    box-shadow: inset 3px 0 0 #00F0FF;
+}
+
+/* Text & Border Harmony */
+body.hud-command main .divide-slate-100 > :not(:last-child),
+body.hud-command main .divide-slate-200 > :not(:last-child),
+body.hud-command main .border-slate-100,
+body.hud-command main .border-slate-200,
+body.hud-command main .border-slate-200\/80,
+body.hud-public main .divide-slate-100 > :not(:last-child),
+body.hud-public main .border-slate-100,
+body.hud-public main .border-slate-200,
+body.hud-public main .border-slate-200\/80 {
+    border-color: rgba(0, 240, 255, 0.18) !important;
+}
+
+body.hud-command main .text-slate-900,
+body.hud-command main .text-slate-800,
+body.hud-public main .text-slate-900,
+body.hud-public main .text-slate-800 {
+    color: #F8FAFC !important;
+}
+
+body.hud-command main .text-slate-700,
+body.hud-public main .text-slate-700 {
+    color: #CBD5E1 !important;
+}
+
+body.hud-command main .text-slate-600,
+body.hud-command main .text-slate-500,
+body.hud-public main .text-slate-600,
+body.hud-public main .text-slate-500 {
+    color: #94A3B8 !important;
+}
+
+body.hud-command main .text-blue-700,
+body.hud-command main .text-blue-600,
+body.hud-public main .text-blue-700,
+body.hud-public main .text-blue-600 {
+    color: #00F0FF;
+}
+
+/* Inputs, Selects, Textareas */
+body.hud-command input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+body.hud-command select,
+body.hud-command textarea,
+body.hud-public input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+body.hud-public select,
+body.hud-public textarea {
+    background-color: #080E1A !important;
+    border: 1px solid rgba(0, 240, 255, 0.25) !important;
+    border-radius: 6px !important;
+    color: #F8FAFC !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.hud-command input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+body.hud-command select:focus,
+body.hud-command textarea:focus,
+body.hud-public input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+body.hud-public select:focus,
+body.hud-public textarea:focus {
+    border-color: #00F0FF !important;
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.95), 0 0 18px -4px rgba(0, 240, 255, 0.45) !important;
+    outline: none !important;
+}
+
+body.hud-command input[type="file"],
+body.hud-public input[type="file"] {
+    background-color: #080E1A !important;
+    border: 1px solid rgba(0, 240, 255, 0.25) !important;
+    border-radius: 6px !important;
+    color: #CBD5E1 !important;
+}
+
+body.hud-command input::placeholder,
+body.hud-command textarea::placeholder,
+body.hud-public input::placeholder,
+body.hud-public textarea::placeholder {
+    color: #64748B !important;
+}
+
+body.hud-command input[type="datetime-local"],
+body.hud-command input[type="date"],
+body.hud-public input[type="datetime-local"],
+body.hud-public input[type="date"] {
+    color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cyber-grid-layer,
+    .animate-hud-boot,
+    .hud-scanline-card::after,
+    .hud-modal-panel {
+        animation: none !important;
+    }
+}

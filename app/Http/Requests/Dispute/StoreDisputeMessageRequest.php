@@ -18,7 +18,7 @@ class StoreDisputeMessageRequest extends FormRequest
     {
         return [
             'message' => ['required', 'string', 'min:2', 'max:2000'],
-            'attachment' => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:2048'],
+            'attachment' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:2048'],
         ];
     }
 }

@@ -158,6 +158,10 @@ class UserController extends Controller
             request: $request,
         );
 
+        $tombstonePrefix = 'deleted_'.$user->id.'_'.now()->timestamp.'_';
+        $tombstonedEmail = mb_substr($tombstonePrefix.$user->email, 0, 255, 'UTF-8');
+
+        $user->forceFill(['email' => $tombstonedEmail])->save();
         $user->delete();
 
         return redirect()->route('admin.users.index')

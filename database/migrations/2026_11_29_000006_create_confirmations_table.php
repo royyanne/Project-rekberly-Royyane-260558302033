@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('transaction_id')->unique()->constrained('transactions')->cascadeOnDelete();
             $table->foreignId('buyer_id')->constrained('users')->restrictOnDelete();
             $table->text('notes')->nullable();
-            $table->timestamp('confirmed_at');
+            $table->dateTime('confirmed_at');
             $table->string('ip_address', 45)->nullable();
             $table->text('user_agent')->nullable();
             $table->timestamps();

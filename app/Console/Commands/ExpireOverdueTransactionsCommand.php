@@ -7,7 +7,11 @@ use App\Enums\TransactionStatus;
 use App\Models\Transaction;
 use App\Services\NotificationService;
 use App\Services\TransactionStatusService;
+use DomainException;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class ExpireOverdueTransactionsCommand extends Command
 {
@@ -28,14 +32,35 @@ class ExpireOverdueTransactionsCommand extends Command
             ->get();
 
         foreach ($overdueApproval as $transaction) {
-            $statusService->transition(
-                $transaction,
-                TransactionStatus::Expired,
-                null,
-                'Batas waktu persetujuan pembeli telah berakhir.',
-            );
+            try {
+                $expiredTx = DB::transaction(function () use ($transaction, $statusService): Transaction {
+                    /** @var Transaction $locked */
+                    $locked = Transaction::query()
+                        ->whereKey($transaction->id)
+                        ->lockForUpdate()
+                        ->firstOrFail();
 
-            $this->notifyParticipants($transaction, $notificationService, 'Batas waktu persetujuan pembeli berakhir.');
+                    if ($locked->status !== TransactionStatus::WaitingBuyer) {
+                        throw new DomainException('Status transaksi sudah berubah.');
+                    }
+
+                    return $statusService->transition(
+                        $locked,
+                        TransactionStatus::Expired,
+                        null,
+                        'Batas waktu persetujuan pembeli telah berakhir.',
+                    )->loadMissing(['seller', 'buyer']);
+                });
+            } catch (Throwable $exception) {
+                Log::warning('[REKBERLY ExpireOverdue Approval Skipped]', [
+                    'transaction_id' => $transaction->id,
+                    'error' => $exception->getMessage(),
+                ]);
+
+                continue;
+            }
+
+            $this->notifyParticipants($expiredTx, $notificationService, 'Batas waktu persetujuan pembeli berakhir.');
             $expiredCount++;
         }
 
@@ -49,14 +74,39 @@ class ExpireOverdueTransactionsCommand extends Command
             ->get();
 
         foreach ($overduePayment as $transaction) {
-            $statusService->transition(
-                $transaction,
-                TransactionStatus::Expired,
-                null,
-                'Batas waktu pembayaran telah berakhir.',
-            );
+            try {
+                $expiredTx = DB::transaction(function () use ($transaction, $statusService): Transaction {
+                    /** @var Transaction $locked */
+                    $locked = Transaction::query()
+                        ->whereKey($transaction->id)
+                        ->lockForUpdate()
+                        ->firstOrFail();
 
-            $this->notifyParticipants($transaction, $notificationService, 'Batas waktu pembayaran berakhir.');
+                    $hasActivePayment = $locked->payments()
+                        ->whereIn('status', [PaymentStatus::Verifying, PaymentStatus::Paid])
+                        ->exists();
+
+                    if ($locked->status !== TransactionStatus::WaitingPayment || $hasActivePayment) {
+                        throw new DomainException('Status transaksi atau pembayaran sudah berubah.');
+                    }
+
+                    return $statusService->transition(
+                        $locked,
+                        TransactionStatus::Expired,
+                        null,
+                        'Batas waktu pembayaran telah berakhir.',
+                    )->loadMissing(['seller', 'buyer']);
+                });
+            } catch (Throwable $exception) {
+                Log::warning('[REKBERLY ExpireOverdue Payment Skipped]', [
+                    'transaction_id' => $transaction->id,
+                    'error' => $exception->getMessage(),
+                ]);
+
+                continue;
+            }
+
+            $this->notifyParticipants($expiredTx, $notificationService, 'Batas waktu pembayaran berakhir.');
             $expiredCount++;
         }
 
@@ -71,25 +121,39 @@ class ExpireOverdueTransactionsCommand extends Command
         string $reason,
     ): void {
         if ($transaction->seller) {
-            $notificationService->send(
-                $transaction->seller,
-                'transaction_expired',
-                'Transaksi Kedaluwarsa',
-                "Transaksi {$transaction->code} kedaluwarsa. {$reason}",
-                route('seller.transactions.show', $transaction),
-                ['transaction_id' => $transaction->id],
-            );
+            try {
+                $notificationService->send(
+                    $transaction->seller,
+                    'transaction_expired',
+                    'Transaksi Kedaluwarsa',
+                    "Transaksi {$transaction->code} kedaluwarsa. {$reason}",
+                    route('seller.transactions.show', $transaction),
+                    ['transaction_id' => $transaction->id],
+                );
+            } catch (Throwable $exception) {
+                Log::error('[REKBERLY ExpireOverdue Seller Notification Failed]', [
+                    'transaction_id' => $transaction->id,
+                    'error' => $exception->getMessage(),
+                ]);
+            }
         }
 
         if ($transaction->buyer) {
-            $notificationService->send(
-                $transaction->buyer,
-                'transaction_expired',
-                'Transaksi Kedaluwarsa',
-                "Transaksi {$transaction->code} kedaluwarsa. {$reason}",
-                route('buyer.transactions.show', $transaction),
-                ['transaction_id' => $transaction->id],
-            );
+            try {
+                $notificationService->send(
+                    $transaction->buyer,
+                    'transaction_expired',
+                    'Transaksi Kedaluwarsa',
+                    "Transaksi {$transaction->code} kedaluwarsa. {$reason}",
+                    route('buyer.transactions.show', $transaction),
+                    ['transaction_id' => $transaction->id],
+                );
+            } catch (Throwable $exception) {
+                Log::error('[REKBERLY ExpireOverdue Buyer Notification Failed]', [
+                    'transaction_id' => $transaction->id,
+                    'error' => $exception->getMessage(),
+                ]);
+            }
         }
     }
 }

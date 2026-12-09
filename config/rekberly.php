@@ -10,4 +10,12 @@ return [
     'webhook_secret' => env('REKBERLY_WEBHOOK_SECRET', ''),
     'dispute_evidence_max_kb' => 2048,
     'email_notifications_enabled' => (bool) env('REKBERLY_EMAIL_NOTIFICATIONS', true),
+    'security' => [
+        'csp_enabled' => (bool) env('REKBERLY_CSP_ENABLED', true),
+        'hsts_enabled' => (bool) env('REKBERLY_HSTS_ENABLED', true),
+        'permissions_policy' => env(
+            'REKBERLY_PERMISSIONS_POLICY',
+            'camera=(), microphone=(), geolocation=(), usb=(), magnetometer=(), gyroscope=()',
+        ),
+    ],
 ];

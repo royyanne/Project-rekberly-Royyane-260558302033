@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-6">Cara Kerja REKBERLY</h1>
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-[#00F0FF] mb-6">Cara Kerja REKBERLY</h1>
     <div class="space-y-4">
         @foreach([
             ['1. Penjual Membuat Transaksi', 'Penjual mengisi nama barang/jasa, deskripsi, harga, identitas pembeli, serta batas waktu persetujuan dan pembayaran.'],

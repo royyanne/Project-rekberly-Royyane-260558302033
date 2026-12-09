@@ -9,6 +9,10 @@ use App\Services\NotificationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+use Throwable;
 
 class TransactionMessageController extends Controller
 {
@@ -26,6 +30,10 @@ class TransactionMessageController extends Controller
                 'user_name' => $msg->user?->name ?? 'Pengguna Terhapus',
                 'role_label' => $msg->user?->role->label() ?? '-',
                 'message' => $msg->message,
+                'attachment_url' => $msg->attachment_path
+                    ? route('transactions.messages.attachment', [$transaction, $msg])
+                    : null,
+                'is_image' => $msg->attachment_path !== null && ! str_ends_with(strtolower($msg->attachment_path), '.pdf'),
                 'created_at' => $msg->created_at->format('d M Y H:i'),
             ]);
 
@@ -37,12 +45,29 @@ class TransactionMessageController extends Controller
         Gate::authorize('sendMessage', $transaction);
 
         $sender = $request->user();
+        $attachmentPath = null;
 
-        TransactionMessage::create([
-            'transaction_id' => $transaction->id,
-            'user_id' => $sender->id,
-            'message' => $request->validated('message'),
-        ]);
+        if ($request->hasFile('attachment')) {
+            $file = $request->file('attachment');
+            $extension = strtolower($file->extension() ?: 'bin');
+            $filename = Str::uuid().'.'.$extension;
+            $attachmentPath = $file->storeAs("transaction-messages/{$transaction->id}", $filename, 'local');
+        }
+
+        try {
+            TransactionMessage::create([
+                'transaction_id' => $transaction->id,
+                'user_id' => $sender->id,
+                'message' => trim((string) ($request->validated('message') ?? '')),
+                'attachment_path' => $attachmentPath,
+            ]);
+        } catch (Throwable $exception) {
+            if ($attachmentPath !== null) {
+                Storage::disk('local')->delete($attachmentPath);
+            }
+
+            throw $exception;
+        }
 
         $recipient = $sender->id === $transaction->seller_id ? $transaction->buyer : $transaction->seller;
 
@@ -62,5 +87,18 @@ class TransactionMessageController extends Controller
         }
 
         return back()->with('success', 'Pesan berhasil dikirim.');
+    }
+
+    public function attachment(Transaction $transaction, TransactionMessage $message): StreamedResponse
+    {
+        Gate::authorize('view', $transaction);
+
+        if ($message->transaction_id !== $transaction->id
+            || ! $message->attachment_path
+            || ! Storage::disk('local')->exists($message->attachment_path)) {
+            abort(404);
+        }
+
+        return Storage::disk('local')->response($message->attachment_path);
     }
 }

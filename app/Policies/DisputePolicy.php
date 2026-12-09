@@ -35,6 +35,7 @@ class DisputePolicy
         $transaction = $dispute->transaction;
 
         return $user->isBuyer()
+            && $dispute->opened_by === $user->id
             && $transaction->buyer_id === $user->id
             && $transaction->status === TransactionStatus::Disputed
             && ! $dispute->status->isResolved();

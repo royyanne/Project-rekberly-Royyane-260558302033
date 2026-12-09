@@ -5,17 +5,17 @@
 
 @section('content')
 <div class="max-w-2xl mx-auto space-y-6">
-    <!-- Digital Receipt Card -->
-    <div class="bg-slate-900/90 rounded-2xl border border-slate-800 shadow-lg shadow-black/20 overflow-hidden">
-        <div class="bg-gradient-to-r from-blue-700 to-indigo-700 px-6 py-5 text-white flex items-center justify-between">
+    <!-- Digital Receipt HUD Card -->
+    <div class="hud-card animate-hud-boot overflow-hidden">
+        <div class="bg-gradient-to-r from-[#08152E] via-[#0E244D] to-[#08152E] border-b border-cyan-500/25 px-6 py-5 text-[#F8FAFC] flex items-center justify-between">
             <div>
-                <p class="font-mono text-xs text-blue-200">{{ $transaction->code }}</p>
+                <p class="font-mono text-xs text-[#00F0FF]">{{ $transaction->code }}</p>
                 <h2 class="text-lg font-extrabold mt-0.5">{{ $transaction->title }}</h2>
-                <p class="text-xs text-blue-100 mt-0.5">Penjual: {{ $transaction->seller->name }}</p>
+                <p class="text-xs text-[#94A3B8] mt-0.5">Penjual: {{ $transaction->seller->name }}</p>
             </div>
             <div class="text-right">
-                <p class="text-[11px] uppercase tracking-wider text-blue-200">Total Tagihan</p>
-                <p class="text-xl font-extrabold tabular-nums">{{ $transaction->formattedTotalAmount() }}</p>
+                <p class="text-[11px] font-mono uppercase tracking-wider text-[#00F0FF]">Total Tagihan</p>
+                <p class="text-xl font-extrabold tabular-nums text-[#F8FAFC]">{{ $transaction->formattedTotalAmount() }}</p>
             </div>
         </div>
 
@@ -25,16 +25,33 @@
                 <span class="text-emerald-400 font-bold">Buyer Protection</span>
             </div>
 
+            @php
+                $buyerFeeShare = $transaction->buyerFeeShare();
+                $sellerFeeShare = $transaction->sellerFeeShare();
+                $isVerifyingManual = $latestManualPayment && $latestManualPayment->status->value === 'VERIFYING';
+            @endphp
             <div class="p-4 rounded-2xl bg-slate-800/60 border border-slate-700/80 space-y-2 text-sm">
                 <div class="flex justify-between">
                     <span class="text-slate-400">Nominal Barang/Jasa</span>
                     <span class="font-semibold text-slate-100 tabular-nums">{{ $transaction->formattedAmount() }}</span>
                 </div>
+                <div class="flex justify-between text-xs">
+                    <span class="text-slate-400">Penanggung Biaya Admin</span>
+                    <span class="font-semibold text-cyan-300">{{ $transaction->feeBearerLabel() }}</span>
+                </div>
                 @if((float) $transaction->fee_amount > 0)
                     <div class="flex justify-between">
-                        <span class="text-slate-400">Biaya Platform</span>
-                        <span class="font-semibold text-slate-100 tabular-nums">Rp {{ number_format((float) $transaction->fee_amount, 0, ',', '.') }}</span>
+                        <span class="text-slate-400">Biaya Platform (Bagian Pembeli)</span>
+                        <span class="font-semibold text-slate-100 tabular-nums">
+                            {{ $buyerFeeShare > 0 ? 'Rp '.number_format($buyerFeeShare, 0, ',', '.') : 'Rp 0 (Ditanggung Penjual)' }}
+                        </span>
                     </div>
+                    @if($sellerFeeShare > 0)
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-400">Biaya Platform Ditanggung Penjual</span>
+                            <span class="text-slate-300 tabular-nums">Rp {{ number_format($sellerFeeShare, 0, ',', '.') }}</span>
+                        </div>
+                    @endif
                 @endif
                 <div class="flex items-center justify-between border-t border-slate-700/80 pt-2.5 text-base">
                     <span class="font-bold text-slate-100">Total Pembayaran</span>
@@ -72,8 +89,11 @@
                         <span class="text-[11px] text-slate-400 mt-2">Scan menggunakan Mobile Banking atau E-Wallet</span>
                     </div>
                 @else
-                    <div class="p-4 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs text-amber-300">
-                        Gambar QRIS Merchant belum diunggah oleh Admin. Hubungi Admin atau gunakan metode alternatif di bawah jika tersedia.
+                    <div class="p-4 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs text-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <p>Gambar QRIS Merchant belum diunggah oleh Admin. Hubungi Admin CS untuk bantuan pembayaran atau gunakan metode alternatif di bawah jika tersedia.</p>
+                        <a href="{{ route('support.chat') }}" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs hover:bg-amber-400 transition shrink-0 text-center">
+                            Hubungi Admin CS
+                        </a>
                     </div>
                 @endif
 
@@ -116,7 +136,7 @@
                 @endif
             </div>
 
-            @if($gatewayName === 'midtrans')
+            @if(! $isVerifyingManual && $gatewayName === 'midtrans')
                 <div class="border-t border-slate-800 pt-5 space-y-3">
                     <p class="text-xs font-semibold text-slate-400 uppercase">Alternatif Otomatis (Midtrans Snap)</p>
                     @if($gatewayError)
@@ -143,7 +163,7 @@
                         </script>
                     @endif
                 </div>
-            @elseif($simulationAllowed)
+            @elseif(! $isVerifyingManual && $simulationAllowed)
                 <details class="border-t border-slate-800 pt-4">
                     <summary class="text-xs font-semibold text-slate-400 cursor-pointer hover:text-slate-200">Opsi Simulasi Sandbox (Mode Development)</summary>
                     <div class="mt-3 space-y-2">

@@ -15,20 +15,33 @@ class SupportChatController extends Controller
 {
     public function index(Request $request): View
     {
+        $search = trim((string) $request->query('search', ''));
+
         $conversations = User::query()
             ->whereHas('supportMessages')
+            ->when($search !== '', function ($query) use ($search): void {
+                $query->where(function ($subQuery) use ($search): void {
+                    $subQuery->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%")
+                        ->orWhereHas('supportMessages', function ($msgQuery) use ($search): void {
+                            $msgQuery->where('message', 'like', "%{$search}%");
+                        });
+                });
+            })
             ->withCount([
                 'supportMessages as unread_count' => fn ($query) => $query->where('is_read_by_admin', false),
             ])
+            ->withMax('supportMessages as latest_message_id', 'id')
             ->with(['supportMessages' => fn ($query) => $query->latest('id')->limit(1)])
-            ->get()
-            ->sortByDesc(fn (User $u) => $u->supportMessages->first()?->id ?? 0)
-            ->values();
+            ->orderByDesc('latest_message_id')
+            ->paginate(15)
+            ->withQueryString();
 
         $selectedUserId = $request->integer('user');
         $activeUser = $selectedUserId > 0
-            ? $conversations->firstWhere('id', $selectedUserId)
-            : $conversations->first();
+            ? ($conversations->getCollection()->firstWhere('id', $selectedUserId)
+                ?? User::query()->whereKey($selectedUserId)->whereHas('supportMessages')->first())
+            : $conversations->getCollection()->first();
 
         $messages = [];
 
@@ -42,7 +55,7 @@ class SupportChatController extends Controller
             $messages = $this->formatMessages($activeUser->id);
         }
 
-        return view('admin.support-chats.index', compact('conversations', 'activeUser', 'messages'));
+        return view('admin.support-chats.index', compact('conversations', 'activeUser', 'messages', 'search'));
     }
 
     public function messages(User $user): JsonResponse

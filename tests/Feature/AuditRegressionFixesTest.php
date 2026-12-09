@@ -5,6 +5,7 @@ use App\Enums\PaymentStatus;
 use App\Enums\PayoutStatus;
 use App\Enums\PayoutType;
 use App\Enums\TransactionStatus;
+use App\Models\AdminLog;
 use App\Models\Dispute;
 use App\Models\Payment;
 use App\Models\PaymentWebhook;
@@ -163,7 +164,18 @@ test('admin cancelling disputed transaction closes dispute and creates refund pa
         ])
         ->assertRedirect();
 
-    expect($txDisputed->fresh()->status)->toBe(TransactionStatus::Cancelled)
+    $cancelledDisputedTx = $txDisputed->fresh();
+    $auditLog = AdminLog::query()
+        ->where('action', 'transaction.cancelled')
+        ->where('target_id', $txDisputed->id)
+        ->latest('id')
+        ->first();
+
+    expect($cancelledDisputedTx->status)->toBe(TransactionStatus::RefundPending)
+        ->and($cancelledDisputedTx->cancellation_reason)->toBe('Penjual tidak merespons mediasi.')
+        ->and($cancelledDisputedTx->cancelled_at)->not->toBeNull()
+        ->and($auditLog)->not->toBeNull()
+        ->and($auditLog->new_values['status'] ?? null)->toBe(TransactionStatus::RefundPending->value)
         ->and($dispute->fresh()->status)->toBe(DisputeStatus::Closed)
         ->and(Payout::where('transaction_id', $txDisputed->id)->where('type', PayoutType::Refund)->exists())->toBeTrue();
 

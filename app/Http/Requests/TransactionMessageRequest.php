@@ -17,7 +17,8 @@ class TransactionMessageRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'message' => ['required', 'string', 'min:1', 'max:2000'],
+            'message' => ['nullable', 'required_without:attachment', 'string', 'max:2000'],
+            'attachment' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:2048'],
         ];
     }
 }

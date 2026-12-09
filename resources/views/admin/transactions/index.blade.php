@@ -6,8 +6,8 @@
 @section('content')
 <div class="space-y-4">
     <form method="GET" class="flex flex-wrap gap-2">
-        <input name="search" type="text" value="{{ $search }}" placeholder="Cari kode, judul, atau email pembeli..." class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm w-64">
-        <select name="status" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+        <input name="search" type="text" value="{{ $search }}" placeholder="Cari kode, judul, atau email pembeli..." class="rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2 text-sm w-64">
+        <select name="status" class="rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3 py-2 text-sm">
             <option value="">Semua Status</option>
             @foreach($statuses as $status)
                 <option value="{{ $status->value }}" @selected($statusFilter === $status->value)>{{ $status->label() }}</option>
@@ -19,10 +19,10 @@
         </a>
     </form>
 
-    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+    <div class="hud-card overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
-                <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
+                <thead class="text-xs uppercase">
                     <tr>
                         <th class="px-6 py-3">Kode</th>
                         <th class="px-6 py-3">Judul</th>
@@ -33,26 +33,26 @@
                         <th class="px-6 py-3 text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100">
+                <tbody class="divide-y divide-cyan-500/15">
                     @forelse($transactions as $tx)
-                        <tr class="hover:bg-slate-50">
-                            <td class="px-6 py-3.5 font-mono text-xs font-semibold">{{ $tx->code }}</td>
-                            <td class="px-6 py-3.5 font-medium text-slate-900">{{ $tx->title }}</td>
-                            <td class="px-6 py-3.5 text-slate-600">{{ $tx->seller->name }}</td>
-                            <td class="px-6 py-3.5 text-slate-600">{{ $tx->buyer?->name ?? $tx->buyer_name }}</td>
-                            <td class="px-6 py-3.5 font-semibold">{{ $tx->formattedTotalAmount() }}</td>
+                        <tr class="transition-colors">
+                            <td class="px-6 py-3.5 font-mono text-xs font-semibold text-cyan-400">{{ $tx->code }}</td>
+                            <td class="px-6 py-3.5 font-medium text-slate-100">{{ $tx->title }}</td>
+                            <td class="px-6 py-3.5 text-slate-300">{{ $tx->seller->name }}</td>
+                            <td class="px-6 py-3.5 text-slate-300">{{ $tx->buyer?->name ?? $tx->buyer_name }}</td>
+                            <td class="px-6 py-3.5 font-semibold text-slate-100 tabular-nums">{{ $tx->formattedTotalAmount() }}</td>
                             <td class="px-6 py-3.5"><x-status-badge :status="$tx->status" /></td>
                             <td class="px-6 py-3.5 text-right">
-                                <a href="{{ route('admin.transactions.show', $tx) }}" class="text-blue-600 font-semibold hover:underline">Detail</a>
+                                <a href="{{ route('admin.transactions.show', $tx) }}" class="text-cyan-400 font-semibold hover:underline">Detail</a>
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="7" class="px-6 py-8 text-center text-slate-500">Tidak ada transaksi ditemukan.</td></tr>
+                        <tr><td colspan="7" class="px-6 py-8 text-center text-slate-400">Tidak ada transaksi ditemukan.</td></tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
-        <div class="p-4 border-t border-slate-100">{{ $transactions->links() }}</div>
+        <div class="p-4 border-t border-cyan-500/15">{{ $transactions->links() }}</div>
     </div>
 </div>
 @endsection

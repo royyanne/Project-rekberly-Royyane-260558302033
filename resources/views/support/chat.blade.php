@@ -18,6 +18,7 @@
     x-data="{
         messages: @js($messages),
         poll() {
+            if (document.hidden) return;
             fetch(@js(route('support.chat.messages')), { headers: { 'Accept': 'application/json' } })
                 .then(r => r.ok ? r.json() : null)
                 .then(d => {

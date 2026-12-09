@@ -15,14 +15,14 @@ return new class extends Migration
             $table->foreignId('bank_account_id')->nullable()->constrained('user_bank_accounts')->nullOnDelete();
             $table->decimal('amount', 15, 2);
             $table->string('type', 30);
-            $table->string('status', 40)->default('NOT_IMPLEMENTED_SANDBOX')->index();
+            $table->string('status', 40)->default('PENDING')->index();
             $table->string('reference', 64)->nullable();
             $table->text('notes')->nullable();
             $table->foreignId('processed_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('processed_at')->nullable();
             $table->timestamps();
 
-            $table->index(['transaction_id', 'type']);
+            $table->unique(['transaction_id', 'type']);
         });
     }
 

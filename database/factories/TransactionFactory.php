@@ -33,6 +33,7 @@ class TransactionFactory extends Factory
             'terms' => 'Barang harus sesuai deskripsi dan dikirim dengan packing aman.',
             'amount' => $amount,
             'fee_amount' => 0,
+            'fee_bearer' => 'buyer',
             'total_amount' => $amount,
             'status' => TransactionStatus::WaitingBuyer,
             'approval_deadline' => now()->addDays(2),

@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\TransactionStatus;
 use App\Enums\UserRole;
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,7 +16,7 @@ use Illuminate\Notifications\Notifiable;
 
 #[Fillable(['name', 'email', 'phone', 'default_address', 'role', 'is_active', 'password'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, SoftDeletes;
@@ -99,19 +100,33 @@ class User extends Authenticatable
     }
 
     /**
+     * @var array{average_rating: float|null, review_count: int, completed_count: int}|null
+     */
+    private ?array $cachedSellerTrustSummary = null;
+
+    /**
      * @return array{average_rating: float|null, review_count: int, completed_count: int}
      */
     public function sellerTrustSummary(): array
     {
-        $reviewCount = $this->sellerReviews()->count();
-        $averageRating = $reviewCount > 0
-            ? round((float) $this->sellerReviews()->avg('rating'), 1)
+        if ($this->cachedSellerTrustSummary !== null) {
+            return $this->cachedSellerTrustSummary;
+        }
+
+        $reviewStats = $this->sellerReviews()
+            ->selectRaw('COUNT(*) as review_count, AVG(rating) as average_rating')
+            ->first();
+
+        $reviewCount = (int) ($reviewStats->review_count ?? 0);
+        $averageRating = $reviewCount > 0 && $reviewStats->average_rating !== null
+            ? round((float) $reviewStats->average_rating, 1)
             : null;
+
         $completedCount = $this->sellerTransactions()
             ->where('status', TransactionStatus::Completed)
             ->count();
 
-        return [
+        return $this->cachedSellerTrustSummary = [
             'average_rating' => $averageRating,
             'review_count' => $reviewCount,
             'completed_count' => $completedCount,

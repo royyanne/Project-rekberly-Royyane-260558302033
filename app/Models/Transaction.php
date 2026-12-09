@@ -26,6 +26,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
     'shipping_address',
     'amount',
     'fee_amount',
+    'fee_bearer',
     'total_amount',
     'status',
     'approval_deadline',
@@ -50,6 +51,13 @@ class Transaction extends Model
 {
     /** @use HasFactory<TransactionFactory> */
     use HasFactory, SoftDeletes;
+
+    /**
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'fee_bearer' => 'buyer',
+    ];
 
     /**
      * @return array<string, string>
@@ -159,6 +167,77 @@ class Transaction extends Model
     public function formattedTotalAmount(): string
     {
         return 'Rp '.number_format((float) $this->total_amount, 0, ',', '.');
+    }
+
+    public function buyerFeeShare(): float
+    {
+        return max(0.0, round((float) $this->total_amount - (float) $this->amount, 2));
+    }
+
+    public function sellerFeeShare(): float
+    {
+        return max(0.0, round((float) $this->fee_amount - $this->buyerFeeShare(), 2));
+    }
+
+    public function sellerNetAmount(): float
+    {
+        return max(0.0, round((float) $this->total_amount - (float) $this->fee_amount, 2));
+    }
+
+    public function resolvedFeeBearer(): string
+    {
+        $stored = is_string($this->fee_bearer) ? $this->fee_bearer : 'buyer';
+
+        if (in_array($stored, ['seller', 'split'], true)) {
+            return $stored;
+        }
+
+        if ((float) $this->fee_amount > 0) {
+            $buyerShare = $this->buyerFeeShare();
+
+            if ($buyerShare <= 0.0) {
+                return 'seller';
+            }
+
+            if ($buyerShare < round((float) $this->fee_amount, 2)) {
+                return 'split';
+            }
+        }
+
+        return 'buyer';
+    }
+
+    public function feeBearerLabel(): string
+    {
+        return match ($this->resolvedFeeBearer()) {
+            'seller' => 'Ditanggung Penjual',
+            'split' => 'Dibagi Dua (50:50)',
+            default => 'Ditanggung Pembeli',
+        };
+    }
+
+    public function formattedFeeAmount(): string
+    {
+        return 'Rp '.number_format((float) $this->fee_amount, 0, ',', '.');
+    }
+
+    public function formattedSellerNetAmount(): string
+    {
+        return 'Rp '.number_format($this->sellerNetAmount(), 0, ',', '.');
+    }
+
+    public function maskedBuyerEmail(): string
+    {
+        $email = trim((string) $this->buyer_email);
+
+        if ($email === '' || ! str_contains($email, '@')) {
+            return '***';
+        }
+
+        [$local, $domain] = explode('@', $email, 2);
+        $visible = mb_substr($local, 0, 1);
+
+        return $visible.'***@'.$domain;
     }
 
     public function invitationUrl(): string

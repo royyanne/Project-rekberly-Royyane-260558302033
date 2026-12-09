@@ -18,6 +18,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'status',
     'admin_notes',
     'resolution_decision',
+    'buyer_refund_amount',
+    'seller_payout_amount',
     'resolved_by',
     'resolved_at',
 ])]
@@ -33,6 +35,8 @@ class Dispute extends Model
         return [
             'evidence_paths' => 'array',
             'status' => DisputeStatus::class,
+            'buyer_refund_amount' => 'decimal:2',
+            'seller_payout_amount' => 'decimal:2',
             'resolved_at' => 'datetime',
         ];
     }

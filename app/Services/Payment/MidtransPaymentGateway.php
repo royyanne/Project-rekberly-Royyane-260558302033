@@ -162,9 +162,12 @@ class MidtransPaymentGateway implements PaymentGatewayInterface
 
         $orderId = (string) ($payload['order_id'] ?? '');
         $transactionId = (string) ($payload['transaction_id'] ?? $orderId);
+        $eventId = $transactionStatus === 'capture'
+            ? "{$transactionId}-{$transactionStatus}-{$fraudStatus}"
+            : "{$transactionId}-{$transactionStatus}";
 
         return [
-            'event_id' => $transactionId.'-'.$transactionStatus,
+            'event_id' => $eventId,
             'event_type' => 'midtrans.'.$transactionStatus,
             'payment_reference' => $orderId,
             'transaction_code' => '',

@@ -27,14 +27,16 @@ class DashboardController extends Controller
             'cancelled_or_rejected' => Transaction::query()->whereIn('status', [TransactionStatus::Cancelled, TransactionStatus::Rejected, TransactionStatus::Expired])->count(),
         ];
 
+        $verifiedGmvStatuses = [
+            TransactionStatus::Paid,
+            TransactionStatus::Processing,
+            TransactionStatus::Shipped,
+            TransactionStatus::Completed,
+        ];
+
         $financials = [
             'gmv_total' => (float) Transaction::query()
-                ->whereIn('status', [
-                    TransactionStatus::Paid,
-                    TransactionStatus::Processing,
-                    TransactionStatus::Shipped,
-                    TransactionStatus::Completed,
-                ])
+                ->whereIn('status', $verifiedGmvStatuses)
                 ->sum('total_amount'),
             'escrow_hold' => (float) Transaction::query()
                 ->whereIn('status', [
@@ -51,18 +53,20 @@ class DashboardController extends Controller
         ];
 
         $recentSixMonths = Transaction::query()
-            ->where('created_at', '>=', now()->subMonths(5)->startOfMonth())
+            ->where('created_at', '>=', now()->startOfMonth()->subMonths(5))
             ->get(['created_at', 'total_amount', 'status']);
 
-        $monthlyTrend = collect(range(5, 0))->map(function (int $monthsAgo) use ($recentSixMonths): array {
-            $month = now()->subMonths($monthsAgo);
+        $monthlyTrend = collect(range(5, 0))->map(function (int $monthsAgo) use ($recentSixMonths, $verifiedGmvStatuses): array {
+            $month = now()->startOfMonth()->subMonths($monthsAgo);
             $monthKey = $month->format('Y-m');
             $items = $recentSixMonths->filter(fn (Transaction $tx): bool => $tx->created_at->format('Y-m') === $monthKey);
+            $verifiedItems = $items->filter(fn (Transaction $tx): bool => in_array($tx->status, $verifiedGmvStatuses, true));
 
             return [
                 'label' => $month->translatedFormat('M Y'),
                 'count' => $items->count(),
-                'gmv' => (float) $items->sum('total_amount'),
+                'verified_count' => $verifiedItems->count(),
+                'gmv' => (float) $verifiedItems->sum('total_amount'),
             ];
         });
 

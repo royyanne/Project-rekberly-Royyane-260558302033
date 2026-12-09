@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-6">Pertanyaan yang Sering Diajukan (FAQ)</h1>
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-[#00F0FF] mb-6">Pertanyaan yang Sering Diajukan (FAQ)</h1>
     <div class="space-y-4">
         @foreach([
             ['Bagaimana cara pembayaran di REKBERLY?', 'Pembeli melakukan pembayaran melalui QRIS Merchant resmi atau metode pembayaran aktif yang tersedia pada halaman pembayaran transaksi, lalu menunggu verifikasi sistem/Admin.'],

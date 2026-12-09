@@ -17,17 +17,17 @@
         </div>
     @endif
 
-    <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-6 sm:p-8 space-y-5">
+    <div class="hud-card p-6 sm:p-8 space-y-5">
         <div>
-            <h2 class="text-lg font-bold text-slate-900">Formulir Pengajuan Refund</h2>
-            <p class="text-sm text-slate-600 mt-1">Transaksi: <strong>{{ $transaction->title }}</strong> ({{ $transaction->formattedTotalAmount() }})</p>
+            <h2 class="text-lg font-bold text-slate-100">Formulir Pengajuan Refund</h2>
+            <p class="text-sm text-slate-400 mt-1">Transaksi: <strong class="text-slate-100">{{ $transaction->title }}</strong> ({{ $transaction->formattedTotalAmount() }})</p>
         </div>
 
         <form method="POST" action="{{ route('disputes.store', $transaction) }}" enctype="multipart/form-data" class="space-y-4">
             @csrf
             <div>
-                <label for="category" class="block text-sm font-medium text-slate-700 mb-1">Kategori Masalah</label>
-                <select id="category" name="category" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm">
+                <label for="category" class="block text-sm font-medium text-slate-300 mb-1">Kategori Masalah</label>
+                <select id="category" name="category" required class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2.5 text-sm">
                     <option value="Barang tidak dikirim">Barang tidak dikirim</option>
                     <option value="Barang tidak sesuai deskripsi">Barang tidak sesuai deskripsi</option>
                     <option value="Barang rusak">Barang rusak</option>
@@ -37,13 +37,13 @@
             </div>
 
             <div>
-                <label for="description" class="block text-sm font-medium text-slate-700 mb-1">Deskripsi Masalah</label>
-                <textarea id="description" name="description" rows="4" required placeholder="Jelaskan kronologi masalah secara objektif dan rinci..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">{{ old('description') }}</textarea>
+                <label for="description" class="block text-sm font-medium text-slate-300 mb-1">Deskripsi Masalah</label>
+                <textarea id="description" name="description" rows="4" required placeholder="Jelaskan kronologi masalah secara objektif dan rinci..." class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2.5 text-sm">{{ old('description') }}</textarea>
             </div>
 
             <div>
-                <label for="evidences" class="block text-sm font-medium text-slate-700 mb-1">Bukti Pendukung (JPG, PNG, WEBP, PDF — maks. 2MB/file, maks. 5 file)</label>
-                <input id="evidences" name="evidences[]" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                <label for="evidences" class="block text-sm font-medium text-slate-300 mb-1">Bukti Pendukung (JPG, PNG, WEBP, PDF — maks. 2MB/file, maks. 5 file)</label>
+                <input id="evidences" name="evidences[]" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-300 px-3 py-2 text-sm">
             </div>
 
             <button type="submit" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700">

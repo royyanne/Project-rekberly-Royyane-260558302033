@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'transaction_id',
     'user_id',
     'message',
+    'attachment_path',
 ])]
 class TransactionMessage extends Model
 {

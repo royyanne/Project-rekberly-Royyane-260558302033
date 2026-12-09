@@ -7,6 +7,7 @@ use App\Http\Requests\ProfileUpdateRequest;
 use App\Models\Payout;
 use App\Models\UserBankAccount;
 use App\Services\PayoutService;
+use App\Support\PhoneNumber;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -25,7 +26,27 @@ class ProfileController extends Controller
 
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->update($request->validated());
+        $user = $request->user();
+        $validated = $request->validated();
+        $validated['phone'] = PhoneNumber::normalize($validated['phone']);
+        $emailChanged = strcasecmp($user->email, $validated['email']) !== 0;
+
+        $user->fill($validated);
+
+        if ($emailChanged) {
+            $user->email_verified_at = null;
+        }
+
+        $user->save();
+
+        if ($emailChanged) {
+            $user->sendEmailVerificationNotification();
+
+            return back()->with(
+                'warning',
+                'Profil diperbarui. Karena alamat email diubah, status verifikasi direset dan tautan verifikasi baru telah dikirim ke email Anda.',
+            );
+        }
 
         return back()->with('success', 'Profil berhasil diperbarui.');
     }

@@ -24,8 +24,8 @@ return new class extends Migration
             $table->decimal('fee_amount', 15, 2)->default(0);
             $table->decimal('total_amount', 15, 2);
             $table->string('status', 30)->default('WAITING_BUYER')->index();
-            $table->timestamp('approval_deadline');
-            $table->timestamp('payment_deadline');
+            $table->dateTime('approval_deadline');
+            $table->dateTime('payment_deadline');
             $table->timestamp('approved_at')->nullable();
             $table->timestamp('rejected_at')->nullable();
             $table->text('rejection_reason')->nullable();

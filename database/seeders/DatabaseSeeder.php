@@ -63,10 +63,12 @@ class DatabaseSeeder extends Seeder
         );
 
         $settings = [
-            ['key' => 'platform_name', 'value' => 'REKBERLY', 'description' => 'Nama resmi platform'],
-            ['key' => 'platform_tagline', 'value' => 'Transaksi Nyaman, Semua Jadi Aman.', 'description' => 'Tagline resmi platform'],
-            ['key' => 'support_email', 'value' => 'support@rekberly.local', 'description' => 'Email layanan bantuan'],
-            ['key' => 'payment_mode', 'value' => 'sandbox_simulation', 'description' => 'Mode pembayaran aktif saat ini'],
+            ['key' => 'platform_name', 'value' => 'REKBERLY', 'type' => 'string', 'description' => 'Nama resmi platform'],
+            ['key' => 'platform_tagline', 'value' => 'Transaksi Nyaman, Semua Jadi Aman.', 'type' => 'string', 'description' => 'Tagline resmi platform'],
+            ['key' => 'support_email', 'value' => 'support@rekberly.local', 'type' => 'string', 'description' => 'Email layanan bantuan'],
+            ['key' => 'payment_mode', 'value' => 'sandbox_simulation', 'type' => 'string', 'description' => 'Mode pembayaran aktif saat ini'],
+            ['key' => 'default_fee_percentage', 'value' => (string) config('rekberly.default_fee_percentage', 0), 'type' => 'string', 'description' => 'Persentase biaya layanan platform default (%) untuk transaksi baru.'],
+            ['key' => 'auto_complete_hours', 'value' => '48', 'type' => 'integer', 'description' => 'Batas waktu (jam) konfirmasi penerimaan barang oleh pembeli sebelum transaksi otomatis selesai.'],
         ];
 
         foreach ($settings as $item) {

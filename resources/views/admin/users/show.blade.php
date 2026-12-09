@@ -45,7 +45,7 @@
                     </button>
                 </form>
 
-                <form method="POST" action="{{ route('admin.users.destroy', $user) }}" onsubmit="return confirm('Yakin ingin menghapus akun {{ $user->name }}?')" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <form method="POST" action="{{ route('admin.users.destroy', $user) }}" data-confirm-message="Yakin ingin menghapus akun {{ $user->name }}?" onsubmit="return confirm(this.dataset.confirmMessage)" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                     @csrf
                     @method('DELETE')
                     <input name="reason" type="text" required placeholder="Alasan penghapusan akun..." class="rounded-xl border border-rose-500/30 bg-slate-950 text-slate-100 px-3.5 py-2 text-xs w-full sm:w-56">

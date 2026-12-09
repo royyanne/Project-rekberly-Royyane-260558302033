@@ -27,7 +27,7 @@ class ProfileUpdateRequest extends FormRequest
                 'lowercase',
                 'email',
                 'max:255',
-                Rule::unique('users', 'email')->ignore($this->user()?->id),
+                Rule::unique('users', 'email')->ignore($this->user()?->id)->whereNull('deleted_at'),
             ],
         ];
     }

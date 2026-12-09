@@ -21,7 +21,14 @@ class RegisterRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email'],
+            'email' => [
+                'required',
+                'string',
+                'lowercase',
+                'email',
+                'max:255',
+                Rule::unique('users', 'email')->whereNull('deleted_at'),
+            ],
             'phone' => ['required', 'string', 'max:30'],
             'role' => ['required', 'string', Rule::in([UserRole::Seller->value, UserRole::Buyer->value])],
             'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],

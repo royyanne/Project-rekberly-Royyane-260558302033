@@ -15,11 +15,14 @@ class DashboardController extends Controller
         $buyer = $request->user();
 
         $baseQuery = Transaction::query()->where(function ($query) use ($buyer): void {
-            $query->where('buyer_id', $buyer->id)
-                ->orWhere(function ($subQuery) use ($buyer): void {
+            $query->where('buyer_id', $buyer->id);
+
+            if ($buyer->hasVerifiedEmail()) {
+                $query->orWhere(function ($subQuery) use ($buyer): void {
                     $subQuery->whereNull('buyer_id')
                         ->whereRaw('LOWER(buyer_email) = ?', [strtolower($buyer->email)]);
                 });
+            }
         });
 
         $stats = [

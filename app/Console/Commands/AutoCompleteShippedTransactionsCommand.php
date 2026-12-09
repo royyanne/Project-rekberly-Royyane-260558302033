@@ -11,6 +11,9 @@ use App\Services\NotificationService;
 use App\Services\PayoutService;
 use App\Services\TransactionStatusService;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class AutoCompleteShippedTransactionsCommand extends Command
 {
@@ -48,35 +51,69 @@ class AutoCompleteShippedTransactionsCommand extends Command
         $completedCount = 0;
 
         foreach ($transactions as $transaction) {
-            $completed = $statusService->transition(
-                $transaction,
-                TransactionStatus::Completed,
-                null,
-                "Transaksi otomatis selesai setelah melewati batas konfirmasi {$hours} jam sejak pengiriman.",
-            );
+            try {
+                $completed = DB::transaction(function () use ($transaction, $statusService, $payoutService, $hours): Transaction {
+                    /** @var Transaction $locked */
+                    $locked = Transaction::query()
+                        ->whereKey($transaction->id)
+                        ->lockForUpdate()
+                        ->firstOrFail();
 
-            $payoutService->createForTransaction($completed, PayoutType::Payout);
+                    $hasActiveDispute = $locked->disputes()
+                        ->whereIn('status', [DisputeStatus::Open, DisputeStatus::UnderReview])
+                        ->exists();
 
-            if ($completed->seller) {
-                $notificationService->send(
-                    $completed->seller,
-                    'transaction_auto_completed',
-                    'Transaksi Selesai Otomatis',
-                    "Transaksi {$completed->code} telah selesai otomatis setelah {$hours} jam. Dana masuk antrean pencairan.",
-                    route('seller.transactions.show', $completed),
-                    ['transaction_id' => $completed->id],
-                );
+                    if ($locked->status !== TransactionStatus::Shipped || $hasActiveDispute) {
+                        throw new \DomainException('Transaksi tidak memenuhi syarat auto-complete saat dikunci.');
+                    }
+
+                    $completed = $statusService->transition(
+                        $locked,
+                        TransactionStatus::Completed,
+                        null,
+                        "Transaksi otomatis selesai setelah melewati batas konfirmasi {$hours} jam sejak pengiriman.",
+                    );
+
+                    $payoutService->createForTransaction($completed, PayoutType::Payout);
+
+                    return $completed->loadMissing(['seller', 'buyer']);
+                });
+            } catch (Throwable $exception) {
+                Log::warning('[REKBERLY AutoComplete Skipped]', [
+                    'transaction_id' => $transaction->id,
+                    'error' => $exception->getMessage(),
+                ]);
+
+                continue;
             }
 
-            if ($completed->buyer) {
-                $notificationService->send(
-                    $completed->buyer,
-                    'transaction_auto_completed',
-                    'Transaksi Selesai Otomatis',
-                    "Transaksi {$completed->code} otomatis selesai karena melewati batas konfirmasi {$hours} jam.",
-                    route('buyer.transactions.show', $completed),
-                    ['transaction_id' => $completed->id],
-                );
+            try {
+                if ($completed->seller) {
+                    $notificationService->send(
+                        $completed->seller,
+                        'transaction_auto_completed',
+                        'Transaksi Selesai Otomatis',
+                        "Transaksi {$completed->code} telah selesai otomatis setelah {$hours} jam. Dana masuk antrean pencairan.",
+                        route('seller.transactions.show', $completed),
+                        ['transaction_id' => $completed->id],
+                    );
+                }
+
+                if ($completed->buyer) {
+                    $notificationService->send(
+                        $completed->buyer,
+                        'transaction_auto_completed',
+                        'Transaksi Selesai Otomatis',
+                        "Transaksi {$completed->code} otomatis selesai karena melewati batas konfirmasi {$hours} jam.",
+                        route('buyer.transactions.show', $completed),
+                        ['transaction_id' => $completed->id],
+                    );
+                }
+            } catch (Throwable $exception) {
+                Log::error('[REKBERLY AutoComplete Notification Failed]', [
+                    'transaction_id' => $completed->id,
+                    'error' => $exception->getMessage(),
+                ]);
             }
 
             $completedCount++;

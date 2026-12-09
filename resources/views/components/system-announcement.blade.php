@@ -6,19 +6,19 @@
 
     $styles = match ($type) {
         'warning' => [
-            'wrapper' => 'bg-amber-500/15 border-amber-500/40 text-amber-100',
-            'icon' => 'bg-amber-500/20 text-amber-300',
-            'title' => 'text-amber-300',
+            'card' => 'hud-card-amber',
+            'icon' => 'bg-[#F59E0B]/20 border border-[#F59E0B]/40 text-[#F59E0B]',
+            'title' => 'text-[#F59E0B]',
         ],
         'danger' => [
-            'wrapper' => 'bg-rose-500/15 border-rose-500/40 text-rose-100',
-            'icon' => 'bg-rose-500/20 text-rose-300',
-            'title' => 'text-rose-300',
+            'card' => 'hud-card-rose',
+            'icon' => 'bg-[#F43F5E]/20 border border-[#F43F5E]/40 text-[#F43F5E]',
+            'title' => 'text-[#F43F5E]',
         ],
         default => [
-            'wrapper' => 'bg-blue-500/15 border-cyan-500/40 text-blue-100',
-            'icon' => 'bg-cyan-500/20 text-cyan-300',
-            'title' => 'text-cyan-300',
+            'card' => '',
+            'icon' => 'bg-[#00F0FF]/15 border border-[#00F0FF]/35 text-[#00F0FF]',
+            'title' => 'text-[#00F0FF]',
         ],
     };
 @endphp
@@ -28,7 +28,7 @@
         x-data="{ open: true }"
         x-show="open"
         x-transition
-        class="rounded-2xl border p-4 sm:p-5 flex items-start justify-between gap-4 shadow-lg shadow-black/20 {{ $styles['wrapper'] }}"
+        class="hud-card animate-hud-boot {{ $styles['card'] }} p-4 sm:p-5 flex items-start justify-between gap-4"
     >
         <div class="flex items-start gap-3.5 min-w-0">
             <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 {{ $styles['icon'] }}">
@@ -40,13 +40,13 @@
                 @if($title !== '')
                     <p class="text-sm font-extrabold {{ $styles['title'] }}">{{ $title }}</p>
                 @endif
-                <p class="text-xs sm:text-sm mt-0.5 leading-relaxed whitespace-pre-line">{{ $message }}</p>
+                <p class="text-xs sm:text-sm text-[#F8FAFC] mt-0.5 leading-relaxed whitespace-pre-line">{{ $message }}</p>
             </div>
         </div>
         <button
             type="button"
             @click="open = false"
-            class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition shrink-0"
+            class="p-1.5 rounded-lg text-[#94A3B8] hover:text-[#00F0FF] hover:bg-cyan-500/10 transition shrink-0"
             aria-label="Tutup Pengumuman"
         >
             &times;

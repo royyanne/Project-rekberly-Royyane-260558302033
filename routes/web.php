@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\SupportChatController as AdminSupportChatControll
 use App\Http\Controllers\Admin\TransactionController as AdminTransactionController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
@@ -39,6 +40,7 @@ Route::get('/faq', [PublicPageController::class, 'faq'])->name('faq');
 Route::get('/kontak', [PublicPageController::class, 'contact'])->name('contact');
 Route::get('/syarat-ketentuan', [PublicPageController::class, 'terms'])->name('terms');
 Route::get('/kebijakan-privasi', [PublicPageController::class, 'privacy'])->name('privacy');
+Route::get('/ruang-transaksi', [PublicPageController::class, 'transactionRoom'])->name('transaction-room.preview');
 
 // Payment Webhook (External / Sandbox)
 Route::post('/webhooks/payment/{provider}', [WebhookController::class, 'handle'])->name('webhooks.payment');
@@ -62,6 +64,15 @@ Route::middleware('guest')->group(function (): void {
 Route::middleware(['auth', 'active'])->group(function (): void {
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
+    // Email Verification
+    Route::get('/email/verify', [EmailVerificationController::class, 'notice'])->name('verification.notice');
+    Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('verification.verify');
+    Route::post('/email/verification-notification', [EmailVerificationController::class, 'send'])
+        ->middleware('throttle:6,1')
+        ->name('verification.send');
+
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
     // Profile & Bank Accounts
@@ -75,7 +86,9 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     // Customer Support Chat (Buyer & Seller)
     Route::get('/support/chat', [SupportChatController::class, 'index'])->name('support.chat');
     Route::get('/support/chat/messages', [SupportChatController::class, 'messages'])->name('support.chat.messages');
-    Route::post('/support/chat', [SupportChatController::class, 'store'])->name('support.chat.store');
+    Route::post('/support/chat', [SupportChatController::class, 'store'])
+        ->middleware('throttle:30,1')
+        ->name('support.chat.store');
 
     // In-App Notifications
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
@@ -85,20 +98,30 @@ Route::middleware(['auth', 'active'])->group(function (): void {
 
     // Transaction Messages & Printable Receipt & Shipment Proof
     Route::get('/transactions/{transaction}/messages', [TransactionMessageController::class, 'index'])->name('transactions.messages.index');
-    Route::post('/transactions/{transaction}/messages', [TransactionMessageController::class, 'store'])->name('transactions.messages.store');
+    Route::post('/transactions/{transaction}/messages', [TransactionMessageController::class, 'store'])
+        ->middleware('throttle:30,1')
+        ->name('transactions.messages.store');
+    Route::get('/transactions/{transaction}/messages/{message}/attachment', [TransactionMessageController::class, 'attachment'])->name('transactions.messages.attachment');
     Route::get('/transactions/{transaction}/receipt', TransactionReceiptController::class)->name('transactions.receipt');
     Route::get('/transactions/{transaction}/shipment-proof', [SellerTransactionController::class, 'shipmentProof'])->name('transactions.shipment.proof');
 
     // Disputes (Seller, Buyer, Admin)
     Route::get('/disputes', [DisputeController::class, 'index'])->name('disputes.index');
     Route::get('/transactions/{transaction}/dispute/create', [DisputeController::class, 'create'])->name('disputes.create');
-    Route::post('/transactions/{transaction}/dispute', [DisputeController::class, 'store'])->name('disputes.store');
+    Route::post('/transactions/{transaction}/dispute', [DisputeController::class, 'store'])
+        ->middleware('throttle:15,1')
+        ->name('disputes.store');
     Route::get('/disputes/{dispute}', [DisputeController::class, 'show'])->name('disputes.show');
-    Route::post('/disputes/{dispute}/messages', [DisputeController::class, 'storeMessage'])->name('disputes.messages.store');
+    Route::post('/disputes/{dispute}/messages', [DisputeController::class, 'storeMessage'])
+        ->middleware('throttle:30,1')
+        ->name('disputes.messages.store');
     Route::get('/disputes/{dispute}/evidence/{filename}', [DisputeController::class, 'evidence'])->name('disputes.evidence');
 
     // Payment Proof (Protected by PaymentPolicy::view for Admin or owning Buyer)
     Route::get('/payments/{payment}/proof', [AdminPaymentController::class, 'proof'])->name('admin.payments.proof');
+
+    // Official QRIS Merchant Image (Authenticated Users)
+    Route::get('/qris/merchant-image', [AdminQrisSettingController::class, 'image'])->name('qris.merchant-image');
 
     // Seller Routes
     Route::prefix('seller')->name('seller.')->middleware('role:seller')->group(function (): void {
@@ -109,7 +132,9 @@ Route::middleware(['auth', 'active'])->group(function (): void {
         Route::get('/transactions/history', [SellerTransactionController::class, 'history'])->name('transactions.history');
         Route::get('/transactions/{transaction}', [SellerTransactionController::class, 'show'])->name('transactions.show');
         Route::post('/transactions/{transaction}/process', [SellerTransactionController::class, 'startProcessing'])->name('transactions.process');
-        Route::post('/transactions/{transaction}/shipment', [SellerTransactionController::class, 'storeShipment'])->name('transactions.shipment.store');
+        Route::post('/transactions/{transaction}/shipment', [SellerTransactionController::class, 'storeShipment'])
+            ->middleware('throttle:15,1')
+            ->name('transactions.shipment.store');
         Route::post('/transactions/{transaction}/cancel', [SellerTransactionController::class, 'cancel'])->name('transactions.cancel');
         Route::get('/payouts', [PayoutController::class, 'index'])->name('payouts.index');
         Route::get('/payouts/{payout}/proof', [PayoutController::class, 'proof'])->name('payouts.proof');
@@ -126,7 +151,9 @@ Route::middleware(['auth', 'active'])->group(function (): void {
         Route::post('/transactions/{transaction}/approve', [BuyerTransactionController::class, 'approve'])->name('transactions.approve');
         Route::post('/transactions/{transaction}/reject', [BuyerTransactionController::class, 'reject'])->name('transactions.reject');
         Route::get('/transactions/{transaction}/pay', [BuyerTransactionController::class, 'paymentPage'])->name('transactions.pay');
-        Route::post('/transactions/{transaction}/pay/upload-proof', [BuyerTransactionController::class, 'uploadProof'])->name('transactions.pay.upload-proof');
+        Route::post('/transactions/{transaction}/pay/upload-proof', [BuyerTransactionController::class, 'uploadProof'])
+            ->middleware('throttle:15,1')
+            ->name('transactions.pay.upload-proof');
         Route::post('/transactions/{transaction}/pay/simulate', [BuyerTransactionController::class, 'simulatePayment'])->name('transactions.pay.simulate');
         Route::post('/transactions/{transaction}/confirm', [BuyerTransactionController::class, 'confirmReceipt'])->name('transactions.confirm');
         Route::post('/transactions/{transaction}/review', [BuyerTransactionController::class, 'storeReview'])->name('transactions.reviews.store');
@@ -151,7 +178,9 @@ Route::middleware(['auth', 'active'])->group(function (): void {
         Route::post('/payments/{payment}/approve', [AdminPaymentController::class, 'approve'])->name('payments.approve');
         Route::post('/payments/{payment}/reject', [AdminPaymentController::class, 'reject'])->name('payments.reject');
         Route::get('/payouts', [AdminPayoutController::class, 'index'])->name('payouts.index');
-        Route::post('/payouts/{payout}/process', [AdminPayoutController::class, 'process'])->name('payouts.process');
+        Route::post('/payouts/{payout}/process', [AdminPayoutController::class, 'process'])
+            ->middleware('throttle:30,1')
+            ->name('payouts.process');
         Route::get('/payouts/{payout}/proof', [AdminPayoutController::class, 'proof'])->name('payouts.proof');
         Route::get('/disputes', [AdminDisputeController::class, 'index'])->name('disputes.index');
         Route::get('/disputes/{dispute}', [AdminDisputeController::class, 'show'])->name('disputes.show');
@@ -159,7 +188,9 @@ Route::middleware(['auth', 'active'])->group(function (): void {
         Route::get('/audit-logs', [AdminAuditLogController::class, 'index'])->name('audit-logs.index');
         Route::get('/support-chats', [AdminSupportChatController::class, 'index'])->name('support-chats.index');
         Route::get('/support-chats/{user}/messages', [AdminSupportChatController::class, 'messages'])->name('support-chats.messages');
-        Route::post('/support-chats/{user}', [AdminSupportChatController::class, 'store'])->name('support-chats.store');
+        Route::post('/support-chats/{user}', [AdminSupportChatController::class, 'store'])
+            ->middleware('throttle:60,1')
+            ->name('support-chats.store');
         Route::get('/settings/qris', [AdminQrisSettingController::class, 'edit'])->name('settings.qris.edit');
         Route::put('/settings/qris', [AdminQrisSettingController::class, 'update'])->name('settings.qris.update');
         Route::get('/settings', [AdminPlatformSettingController::class, 'index'])->name('settings.index');

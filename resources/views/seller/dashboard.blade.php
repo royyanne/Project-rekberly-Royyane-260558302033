@@ -6,50 +6,51 @@
 @section('content')
 <div class="space-y-6">
     <x-system-announcement />
+
     <!-- Hero Welcome Card Penjual -->
-    <div class="rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-700 to-teal-600 text-white p-6 sm:p-7 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="hud-card animate-hud-boot p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-emerald-100">Portal Penjual REKBERLY</p>
-            <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Halo, {{ auth()->user()->name }}</h2>
-            <p class="text-sm text-emerald-100 mt-1">
-                Anda memiliki <strong class="text-white tabular-nums">{{ $stats['processing'] }}</strong> pesanan siap diproses/kirim dan <strong class="text-white tabular-nums">{{ $stats['completed'] }}</strong> transaksi selesai.
+            <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#10B981]">[ Portal Penjual REKBERLY ]</p>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#F8FAFC] mt-1">Halo, {{ auth()->user()->name }}</h2>
+            <p class="text-sm text-[#94A3B8] mt-1">
+                Anda memiliki <strong class="text-[#00F0FF] tabular-nums" data-hud-counter>{{ $stats['processing'] }}</strong> pesanan siap diproses/kirim dan <strong class="text-[#10B981] tabular-nums" data-hud-counter>{{ $stats['completed'] }}</strong> transaksi selesai.
             </p>
         </div>
-        <a href="{{ route('seller.transactions.create') }}" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white text-emerald-700 text-sm font-bold hover:bg-emerald-50 active:scale-95 shadow-xs transition shrink-0">
+        <a href="{{ route('seller.transactions.create') }}" class="hud-btn inline-flex items-center justify-center px-5 py-3 rounded-xl bg-gradient-to-r from-[#10B981] to-[#00F0FF] text-slate-950 text-sm font-extrabold active:scale-95 shadow-[0_0_24px_-4px_rgba(16,185,129,0.6)] transition shrink-0">
             + Buat Transaksi Baru
         </a>
     </div>
 
     <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3.5">
         @foreach([
-            ['Total Transaksi', $stats['total'], 'text-slate-100', 'bg-slate-800 text-slate-300'],
-            ['Menunggu Pembeli', $stats['waiting_buyer'], 'text-amber-400', 'bg-amber-500/15 text-amber-400'],
-            ['Menunggu Bayar', $stats['waiting_payment'], 'text-blue-400', 'bg-blue-500/15 text-blue-400'],
-            ['Diproses', $stats['processing'], 'text-teal-400', 'bg-teal-500/15 text-teal-400'],
-            ['Dikirim', $stats['shipped'], 'text-cyan-400', 'bg-cyan-500/15 text-cyan-400'],
-            ['Selesai', $stats['completed'], 'text-emerald-400', 'bg-emerald-500/15 text-emerald-400'],
-            ['Bermasalah', $stats['problematic'], 'text-rose-400', 'bg-rose-500/15 text-rose-400'],
+            ['Total Transaksi', $stats['total'], 'text-[#F8FAFC]', 'bg-[#00F0FF]/15 text-[#00F0FF]'],
+            ['Menunggu Pembeli', $stats['waiting_buyer'], 'text-[#F59E0B]', 'bg-[#F59E0B]/15 text-[#F59E0B]'],
+            ['Menunggu Bayar', $stats['waiting_payment'], 'text-blue-400', 'bg-[#2563EB]/20 text-blue-300'],
+            ['Diproses', $stats['processing'], 'text-teal-300', 'bg-teal-500/15 text-teal-300'],
+            ['Dikirim', $stats['shipped'], 'text-[#00F0FF]', 'bg-[#00F0FF]/15 text-[#00F0FF]'],
+            ['Selesai', $stats['completed'], 'text-[#10B981]', 'bg-[#10B981]/15 text-[#10B981]'],
+            ['Bermasalah', $stats['problematic'], 'text-[#F43F5E]', 'bg-[#F43F5E]/15 text-[#F43F5E]'],
         ] as [$label, $value, $color, $iconBg])
-            <div style="animation-delay: {{ $loop->index * 45 }}ms" class="group animate-fade-in-up bg-slate-900/90 rounded-2xl border border-slate-800 shadow-lg shadow-black/20 p-4 flex flex-col justify-between hover:-translate-y-1 hover:shadow-emerald-500/10 hover:border-emerald-500/50 transition-all duration-300">
+            <div style="animation-delay: {{ $loop->index * 50 }}ms" class="group hud-card hud-scanline-card animate-hud-boot p-4 flex flex-col justify-between hover:-translate-y-1">
                 <div class="flex items-start justify-between gap-1.5">
-                    <p class="text-xs font-semibold text-slate-400">{{ $label }}</p>
+                    <p class="text-[11px] font-semibold text-[#94A3B8]">{{ $label }}</p>
                     <span class="w-6 h-6 rounded-lg {{ $iconBg }} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-200">
                         <span class="w-2 h-2 rounded-full bg-current"></span>
                     </span>
                 </div>
-                <p class="text-2xl font-extrabold mt-2 tabular-nums {{ $color }}">{{ $value }}</p>
+                <p class="text-2xl font-extrabold mt-2 tabular-nums {{ $color }}" data-hud-counter>{{ $value }}</p>
             </div>
         @endforeach
     </div>
 
-    <div class="bg-slate-900/90 rounded-2xl border border-slate-800 shadow-lg shadow-black/20 overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
-            <h3 class="font-bold text-slate-100">Transaksi Terbaru</h3>
-            <a href="{{ route('seller.transactions.index') }}" class="text-sm font-semibold text-emerald-400 hover:underline">Lihat Semua</a>
+    <div class="hud-card animate-hud-boot overflow-hidden">
+        <div class="px-6 py-4 border-b border-cyan-500/20 flex items-center justify-between">
+            <h3 class="font-extrabold text-[#F8FAFC]">Transaksi Terbaru</h3>
+            <a href="{{ route('seller.transactions.index') }}" class="text-sm font-semibold text-[#00F0FF] hover:underline">Lihat Semua</a>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
-                <thead class="bg-slate-800/60 text-slate-400 text-xs uppercase">
+                <thead class="text-xs">
                     <tr>
                         <th class="px-6 py-3">Kode</th>
                         <th class="px-6 py-3">Barang / Jasa</th>
@@ -59,26 +60,26 @@
                         <th class="px-6 py-3 text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-800">
+                <tbody class="divide-y divide-cyan-500/15">
                     @forelse($recentTransactions as $tx)
-                        <tr class="hover:bg-emerald-500/10 transition-colors">
-                            <td class="px-6 py-3.5 font-mono text-xs font-semibold text-slate-300">{{ $tx->code }}</td>
-                            <td class="px-6 py-3.5 font-medium text-slate-100">{{ $tx->title }}</td>
-                            <td class="px-6 py-3.5 text-slate-400">{{ $tx->buyer_name }}</td>
-                            <td class="px-6 py-3.5 font-semibold tabular-nums text-slate-100">{{ $tx->formattedTotalAmount() }}</td>
+                        <tr>
+                            <td class="px-6 py-3.5 font-mono text-xs font-semibold text-[#00F0FF]">{{ $tx->code }}</td>
+                            <td class="px-6 py-3.5 font-medium text-[#F8FAFC]">{{ $tx->title }}</td>
+                            <td class="px-6 py-3.5 text-[#94A3B8]">{{ $tx->buyer_name }}</td>
+                            <td class="px-6 py-3.5 font-semibold tabular-nums text-[#F8FAFC]">{{ $tx->formattedTotalAmount() }}</td>
                             <td class="px-6 py-3.5"><x-status-badge :status="$tx->status" /></td>
                             <td class="px-6 py-3.5 text-right">
-                                <a href="{{ route('seller.transactions.show', $tx) }}" class="text-emerald-400 font-semibold hover:underline">Detail</a>
+                                <a href="{{ route('seller.transactions.show', $tx) }}" class="hud-action-btn inline-flex items-center px-3 py-1 rounded-lg border border-cyan-500/35 bg-cyan-500/10 text-[#00F0FF] text-xs font-semibold transition">Detail</a>
                             </td>
                         </tr>
                     @empty
                         <tr>
                             <td colspan="6" class="px-6 py-12 text-center">
-                                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 mx-auto flex items-center justify-center mb-3 animate-float-slow">
+                                <div class="w-12 h-12 rounded-2xl bg-[#10B981]/15 border border-[#10B981]/35 text-[#10B981] mx-auto flex items-center justify-center mb-3 animate-float-slow">
                                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
                                 </div>
-                                <p class="font-bold text-slate-100">Belum ada transaksi penjualan</p>
-                                <p class="text-xs text-slate-400 mt-1">Mulai buat transaksi rekber pertama Anda untuk dikirimkan ke Pembeli.</p>
+                                <p class="font-bold text-[#F8FAFC]">Belum ada transaksi penjualan</p>
+                                <p class="text-xs text-[#94A3B8] mt-1">Mulai buat transaksi rekber pertama Anda untuk dikirimkan ke Pembeli.</p>
                             </td>
                         </tr>
                     @endforelse
@@ -88,36 +89,36 @@
     </div>
 
     <!-- Kartu Skor Reputasi & Ulasan Terbaru -->
-    <div class="bg-slate-900/90 rounded-2xl border border-emerald-500/30 shadow-lg shadow-black/20 p-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+    <div class="hud-card hud-card-emerald animate-hud-boot p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-cyan-500/20 pb-4">
             <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Kepercayaan Pembeli</span>
-                <h3 class="text-lg font-extrabold text-slate-100 mt-0.5">Reputasi & Ulasan Pembeli</h3>
+                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#10B981]">[ Kepercayaan Pembeli ]</span>
+                <h3 class="text-lg font-extrabold text-[#F8FAFC] mt-0.5">Reputasi & Ulasan Pembeli</h3>
             </div>
-            <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30">
-                <span class="text-2xl font-extrabold text-amber-400 tabular-nums">
+            <div class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#10B981]/15 border border-[#10B981]/40">
+                <span class="text-2xl font-extrabold text-[#F59E0B] tabular-nums">
                     &#9733; {{ $trustSummary['average_rating'] !== null ? number_format($trustSummary['average_rating'], 1) : 'Baru' }}
                 </span>
                 <div class="text-xs">
-                    <p class="font-bold text-slate-100">{{ $trustSummary['review_count'] }} Ulasan</p>
-                    <p class="text-emerald-300">{{ $trustSummary['completed_count'] }} Transaksi Selesai</p>
+                    <p class="font-bold text-[#F8FAFC]">{{ $trustSummary['review_count'] }} Ulasan</p>
+                    <p class="text-[#10B981]">{{ $trustSummary['completed_count'] }} Transaksi Selesai</p>
                 </div>
             </div>
         </div>
 
         @if($recentReviews->isEmpty())
-            <p class="text-sm text-slate-400">Belum ada ulasan dari pembeli. Ulasan akan muncul setelah pembeli menyelesaikan transaksi dan memberikan rating.</p>
+            <p class="text-sm text-[#94A3B8]">Belum ada ulasan dari pembeli. Ulasan akan muncul setelah pembeli menyelesaikan transaksi dan memberikan rating.</p>
         @else
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 @foreach($recentReviews as $review)
-                    <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2">
+                    <div class="p-4 rounded-xl bg-[#080E1A]/90 border border-cyan-500/20 space-y-2">
                         <div class="flex items-center justify-between gap-2">
-                            <p class="text-xs font-bold text-slate-100 truncate">{{ $review->buyer->name }}</p>
-                            <span class="text-xs font-bold text-amber-400 shrink-0">&#9733; {{ $review->rating }}/5</span>
+                            <p class="text-xs font-bold text-[#F8FAFC] truncate">{{ $review->buyer->name }}</p>
+                            <span class="text-xs font-bold text-[#F59E0B] shrink-0">&#9733; {{ $review->rating }}/5</span>
                         </div>
-                        <p class="text-[11px] font-semibold text-emerald-400 truncate">{{ $review->transaction->title }}</p>
+                        <p class="text-[11px] font-semibold text-[#10B981] truncate">{{ $review->transaction->title }}</p>
                         @if($review->comment)
-                            <p class="text-xs text-slate-300 leading-relaxed">"{{ $review->comment }}"</p>
+                            <p class="text-xs text-[#CBD5E1] leading-relaxed">"{{ $review->comment }}"</p>
                         @endif
                     </div>
                 @endforeach

@@ -10,12 +10,39 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class QrisSettingController extends Controller
 {
     public function __construct(
         public AuditLogService $auditLogService,
     ) {}
+
+    public static function resolveImageUrl(?string $imagePath = null): ?string
+    {
+        $path = $imagePath ?? PlatformSetting::getValue('qris_image_path');
+        $normalized = self::normalizeImagePath($path);
+
+        if ($normalized === null || ! Storage::disk('public')->exists($normalized)) {
+            return null;
+        }
+
+        return route('qris.merchant-image', ['v' => substr(sha1($normalized), 0, 12)]);
+    }
+
+    public function image(): StreamedResponse
+    {
+        $normalizedPath = self::normalizeImagePath(PlatformSetting::getValue('qris_image_path'));
+
+        if ($normalizedPath === null || ! Storage::disk('public')->exists($normalizedPath)) {
+            abort(404);
+        }
+
+        return Storage::disk('public')->response($normalizedPath, null, [
+            'Cache-Control' => 'private, max-age=300',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
 
     public function edit(): View
     {
@@ -25,7 +52,7 @@ class QrisSettingController extends Controller
             'Scan kode QRIS di atas menggunakan aplikasi mobile banking atau e-wallet Anda. Pastikan nominal transfer sesuai persis dengan Total Pembayaran, lalu unggah bukti transfer.',
         );
         $imagePath = PlatformSetting::getValue('qris_image_path');
-        $imageUrl = $imagePath ? Storage::disk('public')->url($imagePath) : null;
+        $imageUrl = self::resolveImageUrl(is_string($imagePath) ? $imagePath : null);
 
         return view('admin.settings.qris', compact('merchantName', 'instructions', 'imageUrl', 'imagePath'));
     }
@@ -43,7 +70,7 @@ class QrisSettingController extends Controller
 
         if ($request->hasFile('qris_image')) {
             $file = $request->file('qris_image');
-            $extension = strtolower($file->getClientOriginalExtension() ?: 'png');
+            $extension = strtolower($file->extension() ?: 'png');
             $filename = 'qris-merchant-'.Str::uuid().'.'.$extension;
             $storedPath = $file->storeAs('qris', $filename, 'public');
 
@@ -76,5 +103,26 @@ class QrisSettingController extends Controller
         );
 
         return back()->with('success', 'Pengaturan QRIS Merchant berhasil disimpan.');
+    }
+
+    private static function normalizeImagePath(mixed $imagePath): ?string
+    {
+        if (! is_string($imagePath)) {
+            return null;
+        }
+
+        $trimmed = trim($imagePath);
+
+        if ($trimmed === '' || str_contains($trimmed, "\0") || str_contains($trimmed, '..')) {
+            return null;
+        }
+
+        $normalized = ltrim(str_replace('\\', '/', $trimmed), '/');
+
+        if (! str_starts_with($normalized, 'qris/')) {
+            return null;
+        }
+
+        return $normalized;
     }
 }

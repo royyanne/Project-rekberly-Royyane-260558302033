@@ -53,12 +53,14 @@ REKBERLY adalah platform rekening bersama (rekber) berbasis web yang dibangun de
    REKBERLY_WEBHOOK_SECRET=change-this-webhook-secret
    ```
 
-4. **Generate key, jalankan migration & seeder, lalu build aset frontend**
+4. **Generate key, buat symlink storage publik, jalankan migration & seeder, lalu build aset frontend**
    ```bash
    php artisan key:generate
+   php artisan storage:link
    php artisan migrate --seed
    npm run build
    ```
+   > **Catatan QRIS & Storage:** `php artisan storage:link` memastikan gambar QRIS Merchant di `storage/app/public` tersaji melalui `public/storage`. Selain itu, aplikasi menyediakan endpoint terautentikasi `/qris/merchant-image` sebagai fallback yang aman.
 
 5. **Jalankan server lokal**
    ```bash
@@ -103,7 +105,29 @@ php artisan test --compact
 
 ---
 
-## 6. Struktur Proyek Utama
+## 6. Konfigurasi & Hardening Production
+
+Sebelum men-deploy REKBERLY ke environment produksi, pastikan hal-hal berikut telah diterapkan:
+
+1. **Environment & Debug**
+   - Atur `APP_ENV=production` dan `APP_DEBUG=false` (serta `LOG_LEVEL=warning`) agar stack trace dan informasi sensitif tidak pernah bocor ke pengguna.
+   - Pastikan `expose_php = Off` pada konfigurasi `php.ini` (dan header `X-Powered-By` dinonaktifkan di Nginx/Apache).
+2. **Keamanan Sesi, HTTPS & HTTP Security Headers**
+   - Jalankan di balik HTTPS dan atur `SESSION_SECURE_COOKIE=true`, `SESSION_HTTP_ONLY=true`, serta `SESSION_ENCRYPT=true`.
+   - Middleware `App\Http\Middleware\SecurityHeaders` secara otomatis menambahkan `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `Content-Security-Policy` (dapat dikonfigurasi via `REKBERLY_CSP_ENABLED`), serta `Strict-Transport-Security` pada request HTTPS production (`REKBERLY_HSTS_ENABLED`).
+3. **Storage, Gateway, Email & WhatsApp Production**
+   - Jalankan `php artisan storage:link` di server target agar file publik di `storage/app/public` dapat diakses.
+   - Gunakan driver produksi: `MAIL_MAILER=smtp` (dengan kredensial SMTP valid), `WHATSAPP_DRIVER=fonnte` (dengan `FONNTE_TOKEN`), `REKBERLY_PAYMENT_GATEWAY=midtrans`, `MIDTRANS_IS_PRODUCTION=true`, dan `REKBERLY_PAYMENT_SIMULATION=false`.
+   - Jalankan optimasi cache Laravel setelah konfigurasi `.env` produksi:
+     ```bash
+     php artisan config:cache
+     php artisan route:cache
+     php artisan view:cache
+     ```
+
+---
+
+## 7. Struktur Proyek Utama
 
 - `app/Enums/` — Enum `UserRole`, `TransactionStatus`, `PaymentStatus`, `DisputeStatus`
 - `app/Contracts/` — `PaymentGatewayInterface`

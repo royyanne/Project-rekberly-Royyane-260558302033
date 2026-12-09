@@ -41,13 +41,52 @@
             </div>
 
             <!-- Stempel Status -->
+            @php
+                $buyerFeeShare = $transaction->buyerFeeShare();
+                $sellerFeeShare = $transaction->sellerFeeShare();
+                $stamp = match ($transaction->status) {
+                    \App\Enums\TransactionStatus::Paid,
+                    \App\Enums\TransactionStatus::Processing,
+                    \App\Enums\TransactionStatus::Shipped,
+                    \App\Enums\TransactionStatus::Completed => [
+                        'label' => 'TERVERIFIKASI REKBERLY',
+                        'classes' => 'border-emerald-600 text-emerald-700',
+                    ],
+                    \App\Enums\TransactionStatus::WaitingBuyer => [
+                        'label' => 'MENUNGGU PERSETUJUAN',
+                        'classes' => 'border-amber-500 text-amber-700',
+                    ],
+                    \App\Enums\TransactionStatus::WaitingPayment => [
+                        'label' => 'MENUNGGU PEMBAYARAN',
+                        'classes' => 'border-amber-500 text-amber-700',
+                    ],
+                    \App\Enums\TransactionStatus::Disputed => [
+                        'label' => 'DALAM SENGKETA / REFUND',
+                        'classes' => 'border-rose-500 text-rose-700',
+                    ],
+                    \App\Enums\TransactionStatus::RefundPending => [
+                        'label' => 'MENUNGGU REFUND',
+                        'classes' => 'border-orange-500 text-orange-700',
+                    ],
+                    \App\Enums\TransactionStatus::Refunded => [
+                        'label' => 'DANA DIKEMBALIKAN',
+                        'classes' => 'border-purple-600 text-purple-700',
+                    ],
+                    \App\Enums\TransactionStatus::Cancelled,
+                    \App\Enums\TransactionStatus::Rejected,
+                    \App\Enums\TransactionStatus::Expired => [
+                        'label' => 'TIDAK AKTIF / DIBATALKAN',
+                        'classes' => 'border-rose-500 text-rose-700',
+                    ],
+                };
+            @endphp
             <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
                 <div>
                     <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Status Escrow</p>
                     <p class="text-base font-extrabold text-slate-900 mt-0.5">{{ $transaction->status->label() }}</p>
                 </div>
-                <div class="px-3.5 py-1.5 rounded-lg border-2 border-emerald-600 text-emerald-700 font-extrabold text-xs uppercase tracking-widest rotate-[-2deg]">
-                    TERVERIFIKASI REKBERLY
+                <div class="px-3.5 py-1.5 rounded-lg border-2 {{ $stamp['classes'] }} font-extrabold text-xs uppercase tracking-widest rotate-[-2deg]">
+                    {{ $stamp['label'] }}
                 </div>
             </div>
 
@@ -80,12 +119,39 @@
                                 <td class="px-4 py-3 text-right font-semibold tabular-nums text-slate-900">{{ $transaction->formattedAmount() }}</td>
                             </tr>
                             <tr>
-                                <td class="px-4 py-3 text-slate-600">Biaya Admin / Platform</td>
-                                <td class="px-4 py-3 text-right font-semibold tabular-nums text-slate-900">Rp {{ number_format((float) $transaction->fee_amount, 0, ',', '.') }}</td>
+                                <td class="px-4 py-3 text-slate-600">Penanggung Biaya Admin</td>
+                                <td class="px-4 py-3 text-right font-semibold text-slate-900">{{ $transaction->feeBearerLabel() }}</td>
                             </tr>
+                            @if((float) $transaction->fee_amount > 0)
+                                <tr>
+                                    <td class="px-4 py-3 text-slate-600">Biaya Admin / Platform (Total)</td>
+                                    <td class="px-4 py-3 text-right font-semibold tabular-nums text-slate-900">{{ $transaction->formattedFeeAmount() }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 text-slate-500 text-xs">Bagian Dibayar Pembeli</td>
+                                    <td class="px-4 py-3 text-right font-medium tabular-nums text-slate-700 text-xs">
+                                        {{ $buyerFeeShare > 0 ? 'Rp '.number_format($buyerFeeShare, 0, ',', '.') : 'Rp 0' }}
+                                    </td>
+                                </tr>
+                                @if($sellerFeeShare > 0)
+                                    <tr>
+                                        <td class="px-4 py-3 text-slate-500 text-xs">Potongan Biaya Ditanggung Penjual</td>
+                                        <td class="px-4 py-3 text-right font-medium tabular-nums text-slate-700 text-xs">Rp {{ number_format($sellerFeeShare, 0, ',', '.') }}</td>
+                                    </tr>
+                                @endif
+                            @else
+                                <tr>
+                                    <td class="px-4 py-3 text-slate-600">Biaya Admin / Platform</td>
+                                    <td class="px-4 py-3 text-right font-semibold tabular-nums text-slate-900">Rp 0</td>
+                                </tr>
+                            @endif
                             <tr class="bg-slate-50">
-                                <td class="px-4 py-3.5 font-extrabold text-slate-900">Total Pembayaran</td>
+                                <td class="px-4 py-3.5 font-extrabold text-slate-900">Total Pembayaran Pembeli</td>
                                 <td class="px-4 py-3.5 text-right font-extrabold text-blue-700 tabular-nums">{{ $transaction->formattedTotalAmount() }}</td>
+                            </tr>
+                            <tr class="bg-emerald-50/70">
+                                <td class="px-4 py-3 font-bold text-emerald-900">Estimasi Dana Bersih Penjual</td>
+                                <td class="px-4 py-3 text-right font-extrabold text-emerald-700 tabular-nums">{{ $transaction->formattedSellerNetAmount() }}</td>
                             </tr>
                         </tbody>
                     </table>
