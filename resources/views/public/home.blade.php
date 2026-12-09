@@ -388,209 +388,15 @@
         </section>
 
         <!-- 5. Section Kalkulator Biaya Admin Interaktif -->
-        <section id="kalkulator" class="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="hud-card animate-hud-boot overflow-hidden p-6 sm:p-10 hover:-translate-y-1">
-                <div class="pointer-events-none absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[#06B6D4]/10 blur-3xl" aria-hidden="true"></div>
+        @include('public.partials.home-calculator')
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative">
-                    <!-- Kiri: Info & Skema Tarif -->
-                    <div class="lg:col-span-5 space-y-4">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 text-xs font-semibold">
-                            Transparansi Biaya
-                        </span>
-                        <h2 class="font-jakarta text-2xl sm:text-3xl font-extrabold text-white">
-                            Kalkulator Biaya Admin Rekber
-                        </h2>
-                        <p class="text-sm text-slate-400 leading-relaxed">
-                            Hitung biaya admin REKBERLY, total pembayaran pembeli, serta dana bersih yang diterima penjual secara real-time.
-                        </p>
-
-                        @php
-                            $activeFeePercentage = max(0.0, (float) ($feePercentage ?? config('rekberly.default_fee_percentage', 0)));
-                            $defaultCalcAmount = 250000;
-                            $defaultCalcFee = $activeFeePercentage > 0 ? round($defaultCalcAmount * ($activeFeePercentage / 100)) : 0;
-                            $defaultCalcBuyerTotal = $defaultCalcAmount + $defaultCalcFee;
-                        @endphp
-                        <div class="bg-[#090D16]/75 border border-slate-800/90 rounded-2xl p-4 space-y-2 text-xs">
-                            <p class="font-bold text-slate-200 mb-1">Skema Tarif Biaya Admin Aktif:</p>
-                            <div class="flex justify-between text-slate-400">
-                                <span>Tarif Biaya Platform</span>
-                                <span class="font-semibold text-cyan-300">
-                                    {{ $activeFeePercentage > 0 ? rtrim(rtrim(number_format($activeFeePercentage, 2, '.', ''), '0'), '.').'% dari nominal transaksi' : 'Gratis (0%)' }}
-                                </span>
-                            </div>
-                            <div class="flex justify-between text-slate-400">
-                                <span>Opsi Penanggung Biaya</span>
-                                <span class="font-semibold text-slate-200">Pembeli / Penjual / Bagi Dua (50:50)</span>
-                            </div>
-                            <p class="text-[11px] text-slate-400 pt-1 border-t border-slate-800/80">
-                                Tarif ini disinkronkan langsung dengan pengaturan platform REKBERLY yang berlaku saat pembuatan transaksi.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Kanan: Form Kalkulator & Output -->
-                    <div class="lg:col-span-7 bg-[#090D16]/80 border border-slate-800/90 rounded-2xl p-5 sm:p-6 space-y-5">
-                        <!-- Input Nominal Format Rupiah Otomatis -->
-                        <div>
-                            <label for="calc-amount-display" class="block text-xs font-semibold text-slate-300 mb-2">Nominal Transaksi</label>
-                            <div class="relative">
-                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-sm font-bold text-cyan-400 pointer-events-none">Rp</span>
-                                <input id="calc-amount-display" type="text" inputmode="numeric" value="250.000"
-                                       oninput="handleAmountInput(this)"
-                                       placeholder="250.000"
-                                       class="w-full rounded-xl border border-slate-700 bg-[#111827] text-white pl-11 pr-4 py-3 text-base font-extrabold tabular-nums focus:border-[#06B6D4] focus:ring-2 focus:ring-[#06B6D4]/20 outline-none transition">
-                            </div>
-
-                            <!-- Tombol Cepat -->
-                            <div class="flex flex-wrap gap-2 mt-3">
-                                @foreach([
-                                    [50000, 'Rp 50.000'],
-                                    [250000, 'Rp 250.000'],
-                                    [1000000, 'Rp 1.000.000'],
-                                    [5000000, 'Rp 5.000.000'],
-                                ] as [$presetVal, $presetLabel])
-                                    <button type="button"
-                                            data-preset="{{ $presetVal }}"
-                                            onclick="setCalcAmount({{ $presetVal }})"
-                                            class="calc-preset-btn px-3.5 py-1.5 rounded-xl border border-slate-700/80 bg-[#111827] text-xs font-semibold text-slate-300 hover:border-cyan-500/50 hover:text-white transition-all">
-                                        {{ $presetLabel }}
-                                    </button>
-                                @endforeach
-                            </div>
-                        </div>
-
-                        <!-- Pilihan Penanggung Biaya Admin (Radio/Toggle) -->
-                        <div>
-                            <p class="text-xs font-semibold text-slate-300 mb-2">Penanggung Biaya Admin</p>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                                @foreach([
-                                    ['buyer', 'Ditanggung Pembeli'],
-                                    ['seller', 'Ditanggung Penjual'],
-                                    ['split', 'Bagi Dua (50:50)'],
-                                ] as [$payerValue, $payerLabel])
-                                    <label class="cursor-pointer">
-                                        <input type="radio" name="calc_payer" value="{{ $payerValue }}" {{ $payerValue === 'buyer' ? 'checked' : '' }}
-                                               onchange="calculateRekberFee()" class="peer sr-only">
-                                        <span class="block text-center px-3 py-2.5 rounded-xl border border-slate-700/80 bg-[#111827] text-xs font-semibold text-slate-300 peer-checked:border-[#06B6D4] peer-checked:bg-cyan-500/15 peer-checked:text-cyan-300 hover:border-slate-600 transition-all">
-                                            {{ $payerLabel }}
-                                        </span>
-                                    </label>
-                                @endforeach
-                            </div>
-                        </div>
-
-                        <!-- Hasil Rincian Real-time -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-800/80">
-                            <div class="bg-[#111827]/90 rounded-xl border border-slate-800 p-4 hover:-translate-y-1 transition-all duration-300">
-                                <p class="text-[11px] font-semibold text-slate-400">Nominal Transaksi</p>
-                                <p id="calc-nominal-output" class="font-jakarta text-lg font-extrabold text-white mt-1 tabular-nums">Rp 250.000</p>
-                            </div>
-                            <div class="bg-[#111827]/90 rounded-xl border border-slate-800 p-4 hover:-translate-y-1 transition-all duration-300">
-                                <p class="text-[11px] font-semibold text-slate-400">Biaya Admin</p>
-                                <p id="calc-fee-output" class="font-jakarta text-lg font-extrabold text-amber-300 mt-1 tabular-nums">Rp {{ number_format($defaultCalcFee, 0, ',', '.') }}</p>
-                            </div>
-                            <div class="bg-[#111827]/90 rounded-xl border border-[#3B82F6]/35 p-4 hover:-translate-y-1 transition-all duration-300">
-                                <p class="text-[11px] font-semibold text-[#06B6D4]">Total Bayar Pembeli</p>
-                                <p id="calc-buyer-output" class="font-jakarta text-lg font-extrabold text-[#06B6D4] mt-1 tabular-nums">Rp {{ number_format($defaultCalcBuyerTotal, 0, ',', '.') }}</p>
-                            </div>
-                            <div class="bg-[#111827]/90 rounded-xl border border-[#10B981]/35 p-4 hover:-translate-y-1 transition-all duration-300">
-                                <p class="text-[11px] font-semibold text-[#10B981]">Dana Bersih Diterima Penjual</p>
-                                <p id="calc-seller-output" class="font-jakarta text-lg font-extrabold text-[#10B981] mt-1 tabular-nums">Rp 250.000</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
 
         <!-- 6. Section Testimoni & Statistik Kepercayaan -->
-        <section id="testimoni" class="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-xs font-bold uppercase tracking-widest text-[#06B6D4]">Kepercayaan Komunitas</span>
-                <h2 class="font-jakarta text-2xl sm:text-3xl font-extrabold text-white mt-2">Dipercaya Ribuan Gamer &amp; Kreator Digital</h2>
-            </div>
+        @include('public.partials.home-testimonials')
 
-            <!-- Bar Statistik Singkat -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
-                <div class="hud-card hud-scanline-card animate-hud-boot p-5 text-center hover:-translate-y-1">
-                    <p class="font-jakarta text-2xl sm:text-3xl font-extrabold text-[#00F0FF] tabular-nums" data-hud-counter>10.000+</p>
-                    <p class="text-xs font-semibold text-[#94A3B8] mt-1">Transaksi Sukses</p>
-                </div>
-                <div class="hud-card hud-card-emerald hud-scanline-card animate-hud-boot p-5 text-center hover:-translate-y-1">
-                    <p class="font-jakarta text-2xl sm:text-3xl font-extrabold text-[#10B981]">Rp 2,5 Miliar+</p>
-                    <p class="text-xs font-semibold text-[#94A3B8] mt-1">Dana Diamankan</p>
-                </div>
-                <div class="hud-card hud-scanline-card animate-hud-boot p-5 text-center hover:-translate-y-1">
-                    <p class="font-jakarta text-2xl sm:text-3xl font-extrabold text-[#F59E0B]">4.9/5</p>
-                    <p class="text-xs font-semibold text-[#94A3B8] mt-1">Rating Pengguna</p>
-                </div>
-            </div>
-
-            <!-- Grid 3 Kartu Testimoni -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                @foreach([
-                    ['@kevinn_val', 'Akun Valorant', 'Beli akun Valorant Immortal skin lengkap jadi tenang banget. Pembayaran QRIS langsung kebaca, data akun dicek aman baru dana dilepas ke penjual.'],
-                    ['@nadia.uiux', 'Jasa Desain UI', 'Klien dari luar kota langsung percaya pakai REKBERLY buat proyek desain aplikasi. Progress rapi, begitu file Figma diterima dana cepat cair ke rekening.'],
-                    ['@dimas_gadget', 'iPhone Second', 'Transaksi iPhone 15 Pro bekas mulus lancar tanpa drama. Resi pengiriman tercatat jelas dan ada garansi penahanan dana sebelum barang saya cek fisik.'],
-                ] as [$handle, $category, $quote])
-                    <div class="hud-card animate-hud-boot p-6 flex flex-col justify-between gap-4 hover:-translate-y-1">
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between gap-2">
-                                <div role="img" class="flex items-center gap-1 text-amber-400" aria-label="Rating 5 dari 5 bintang">
-                                    @for($i = 0; $i < 5; $i++)
-                                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    @endfor
-                                </div>
-                                <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-[11px] font-semibold text-cyan-300">
-                                    {{ $category }}
-                                </span>
-                            </div>
-                            <p class="text-sm text-slate-300 leading-relaxed">"{{ $quote }}"</p>
-                        </div>
-
-                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
-                            <span class="font-mono text-xs font-bold text-white">{{ $handle }}</span>
-                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#10B981]/15 border border-[#10B981]/30 text-[10px] font-bold text-[#10B981]">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                                Transaksi Terverifikasi
-                            </span>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </section>
 
         <!-- 7. Section FAQ Accordion Interaktif -->
-        <section id="faq" class="py-12 sm:py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-10">
-                <span class="text-xs font-bold uppercase tracking-widest text-[#06B6D4]">Pertanyaan Umum</span>
-                <h2 class="font-jakarta text-2xl sm:text-3xl font-extrabold text-white mt-2">Sering Ditanyakan (FAQ)</h2>
-            </div>
-
-            <div class="space-y-3">
-                @foreach([
-                    ['Bagaimana cara kerja sistem penahanan dana di REKBERLY?', 'Saat pembeli membayar via QRIS atau metode pembayaran resmi, dana tidak langsung diteruskan ke penjual melainkan ditahan aman oleh sistem escrow REKBERLY. Dana baru dilepas setelah pembeli mengonfirmasi barang, akun, atau jasa diterima sesuai kesepakatan.'],
-                    ['Berapa lama proses pencairan dana ke rekening atau e-wallet penjual?', 'Begitu pembeli menekan tombol Konfirmasi Penerimaan (atau batas konfirmasi otomatis berakhir tanpa sengketa), antrean pencairan langsung dibuat dan diproses cepat oleh tim REKBERLY ke rekening bank atau e-wallet tujuan penjual.'],
-                    ['Bagaimana jika akun game atau barang yang dikirim tidak sesuai deskripsi?', 'Pembeli dapat langsung membuka pengajuan sengketa/refund dari halaman detail transaksi dengan melampirkan bukti screenshot, video unboxing, atau dokumen PDF. Dana tetap ditahan sampai mediator admin meninjau bukti dan memberi keputusan adil.'],
-                    ['Metode pembayaran apa saja yang didukung?', 'REKBERLY mendukung pembayaran instan melalui QRIS Merchant resmi yang kompatibel dengan seluruh aplikasi mobile banking (BCA, Mandiri, BRI, BNI, dll.) serta e-wallet populer (GoPay, OVO, DANA, ShopeePay).'],
-                    ['Apakah ada batas minimal dan maksimal transaksi?', 'Transaksi dapat dimulai dari nominal minimal Rp 1.000 hingga batas maksimal Rp 1.000.000.000 per ruang transaksi dengan struktur biaya admin yang transparan.'],
-                ] as $index => [$q, $a])
-                    <div class="hud-card animate-hud-boot overflow-hidden hover:-translate-y-1">
-                        <button type="button" onclick="toggleFaqItem({{ $index }})" aria-expanded="{{ $index === 0 ? 'true' : 'false' }}" id="faq-btn-{{ $index }}"
-                                class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
-                            <span class="font-jakarta text-sm sm:text-base font-bold text-white">{{ $q }}</span>
-                            <svg id="faq-icon-{{ $index }}" class="w-4 h-4 text-[#06B6D4] shrink-0 transition-transform duration-300 {{ $index === 0 ? 'rotate-180' : '' }}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>
-                            </svg>
-                        </button>
-                        <div id="faq-body-{{ $index }}" class="{{ $index === 0 ? '' : 'hidden' }} px-6 pb-5 text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 pt-3">
-                            {{ $a }}
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </section>
+        @include('public.partials.home-faq')
 
     </main>
 
@@ -615,11 +421,11 @@
 
                 <div class="md:col-span-4 space-y-2.5">
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Tautan Cepat</p>
-                    <div class="grid grid-cols-2 gap-2 text-xs text-slate-400">
-                        <a href="#cara-kerja" class="hover:text-[#06B6D4] transition-colors">Cara Kerja</a>
-                        <a href="#kalkulator" class="hover:text-[#06B6D4] transition-colors">Kalkulator</a>
-                        <a href="{{ route('terms') }}" class="hover:text-[#06B6D4] transition-colors">Syarat &amp; Ketentuan</a>
-                        <a href="{{ route('privacy') }}" class="hover:text-[#06B6D4] transition-colors">Kebijakan Privasi</a>
+                    <div class="grid grid-cols-2 gap-1 text-xs text-slate-400">
+                        <a href="#cara-kerja" class="min-h-[36px] inline-flex items-center hover:text-[#06B6D4] transition-colors">Cara Kerja</a>
+                        <a href="#kalkulator" class="min-h-[36px] inline-flex items-center hover:text-[#06B6D4] transition-colors">Kalkulator</a>
+                        <a href="{{ route('terms') }}" class="min-h-[36px] inline-flex items-center hover:text-[#06B6D4] transition-colors">Syarat &amp; Ketentuan</a>
+                        <a href="{{ route('privacy') }}" class="min-h-[36px] inline-flex items-center hover:text-[#06B6D4] transition-colors">Kebijakan Privasi</a>
                     </div>
                 </div>
 
@@ -627,14 +433,14 @@
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Bantuan Resmi</p>
                     <div class="flex flex-wrap gap-2 text-xs">
                         <a href="https://wa.me/628110000001" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#10B981]/15 border border-[#10B981]/30 text-[#10B981] font-semibold hover:bg-[#10B981]/25 transition">
+                           class="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#10B981]/15 border border-[#10B981]/30 text-[#10B981] font-semibold hover:bg-[#10B981]/25 transition">
                             <span>WhatsApp</span>
                         </a>
                         <a href="https://t.me/rekberly_support" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#06B6D4]/15 border border-[#06B6D4]/30 text-[#06B6D4] font-semibold hover:bg-[#06B6D4]/25 transition">
+                           class="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#06B6D4]/15 border border-[#06B6D4]/30 text-[#06B6D4] font-semibold hover:bg-[#06B6D4]/25 transition">
                             <span>Telegram</span>
                         </a>
-                        <a href="{{ route('contact') }}" class="inline-flex items-center px-3 py-2 rounded-xl border border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white transition">
+                        <a href="{{ route('contact') }}" class="min-h-[36px] inline-flex items-center px-3 py-2 rounded-xl border border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white transition">
                             Kontak
                         </a>
                     </div>
@@ -649,109 +455,8 @@
     </footer>
 
     <script>
-        function toggleMobileLandingNav(forceClose = false) {
-            const nav = document.getElementById('mobile-landing-nav');
-            const btn = document.getElementById('mobile-menu-btn');
-            if (!nav) return;
-
-            if (forceClose) {
-                nav.classList.add('hidden');
-                if (btn) btn.setAttribute('aria-expanded', 'false');
-                return;
-            }
-
-            const isNowHidden = nav.classList.toggle('hidden');
-            if (btn) btn.setAttribute('aria-expanded', String(!isNowHidden));
-        }
-
-        function formatDigitsId(number) {
-            if (!number || number <= 0) return '';
-            return Math.round(number).toLocaleString('id-ID');
-        }
-
-        function formatRupiah(value) {
-            return 'Rp ' + Math.round(Math.max(0, value)).toLocaleString('id-ID');
-        }
-
-        function parseAmountInput() {
-            const input = document.getElementById('calc-amount-display');
-            if (!input) return 0;
-            const digits = String(input.value || '').replace(/\D+/g, '');
-            return digits === '' ? 0 : Number(digits);
-        }
-
-        function handleAmountInput(input) {
-            const digits = String(input.value || '').replace(/\D+/g, '');
-            const numeric = digits === '' ? 0 : Number(digits);
-            input.value = numeric > 0 ? formatDigitsId(numeric) : '';
-            calculateRekberFee();
-        }
-
-        function setCalcAmount(amount) {
-            const input = document.getElementById('calc-amount-display');
-            if (!input) return;
-            input.value = formatDigitsId(amount);
-            calculateRekberFee();
-        }
-
         const PLATFORM_FEE_PERCENT = {{ (float) ($feePercentage ?? config('rekberly.default_fee_percentage', 0)) }};
-
-        function calculatePlatformFee(amount) {
-            if (amount <= 0 || PLATFORM_FEE_PERCENT <= 0) return 0;
-            return Math.round(amount * (PLATFORM_FEE_PERCENT / 100));
-        }
-
-        function calculateRekberFee() {
-            const amount = parseAmountInput();
-            const fee = calculatePlatformFee(amount);
-            const selectedPayer = document.querySelector('input[name="calc_payer"]:checked');
-            const payer = selectedPayer ? selectedPayer.value : 'buyer';
-
-            let buyerTotal = amount;
-            let sellerNet = amount;
-
-            if (payer === 'buyer') {
-                buyerTotal = amount + fee;
-            } else if (payer === 'seller') {
-                sellerNet = Math.max(0, amount - fee);
-            } else if (payer === 'split') {
-                const half = Math.round(fee / 2);
-                buyerTotal = amount + half;
-                sellerNet = Math.max(0, amount - (fee - half));
-            }
-
-            document.getElementById('calc-nominal-output').textContent = formatRupiah(amount);
-            document.getElementById('calc-fee-output').textContent = formatRupiah(fee);
-            document.getElementById('calc-buyer-output').textContent = formatRupiah(buyerTotal);
-            document.getElementById('calc-seller-output').textContent = formatRupiah(sellerNet);
-
-            document.querySelectorAll('.calc-preset-btn').forEach((btn) => {
-                const isMatch = Number(btn.dataset.preset) === amount;
-                btn.classList.toggle('border-[#06B6D4]', isMatch);
-                btn.classList.toggle('bg-cyan-500/15', isMatch);
-                btn.classList.toggle('text-cyan-300', isMatch);
-                btn.classList.toggle('border-slate-700/80', !isMatch);
-                btn.classList.toggle('bg-[#111827]', !isMatch);
-                btn.classList.toggle('text-slate-300', !isMatch);
-            });
-        }
-
-        function toggleFaqItem(index) {
-            const body = document.getElementById(`faq-body-${index}`);
-            const icon = document.getElementById(`faq-icon-${index}`);
-            const btn = document.getElementById(`faq-btn-${index}`);
-            if (!body) return;
-
-            const isHidden = body.classList.toggle('hidden');
-            if (icon) {
-                icon.classList.toggle('rotate-180', !isHidden);
-            }
-            if (btn) {
-                btn.setAttribute('aria-expanded', String(!isHidden));
-            }
-        }
-
-        calculateRekberFee();
     </script>
+    <script defer src="{{ asset('js/home-landing.js') }}?v={{ filemtime(public_path('js/home-landing.js')) }}"></script>
 </body>
 </html>

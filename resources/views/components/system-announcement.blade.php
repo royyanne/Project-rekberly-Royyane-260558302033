@@ -46,7 +46,7 @@
         <button
             type="button"
             @click="open = false"
-            class="p-1.5 rounded-lg text-[#94A3B8] hover:text-[#00F0FF] hover:bg-cyan-500/10 transition shrink-0"
+            class="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-[#94A3B8] hover:text-[#00F0FF] hover:bg-cyan-500/10 transition shrink-0"
             aria-label="Tutup Pengumuman"
         >
             &times;

@@ -29,15 +29,24 @@ class WebhookService
         $signatureValid = $this->gateway->verifyWebhookSignature($rawPayload, $headers);
         $parsed = $this->gateway->parseWebhookPayload($payload);
 
-        $safeProvider = mb_substr($provider, 0, 50, 'UTF-8');
-        $rawEventId = $parsed['event_id'] !== '' ? $parsed['event_id'] : hash('sha256', $rawPayload);
+        $safeProvider = mb_substr(strtolower(trim($provider)), 0, 50, 'UTF-8');
+        $parsedEventId = is_scalar($parsed['event_id'] ?? null) ? trim((string) $parsed['event_id']) : '';
+        $parsedEventType = is_scalar($parsed['event_type'] ?? null) ? trim((string) $parsed['event_type']) : 'payment.status';
+        $parsedPaymentRef = is_scalar($parsed['payment_reference'] ?? null) ? trim((string) $parsed['payment_reference']) : '';
+        $parsedTxCode = is_scalar($parsed['transaction_code'] ?? null) ? trim((string) $parsed['transaction_code']) : '';
+        $parsedCurrency = is_scalar($parsed['currency'] ?? null) ? strtoupper(trim((string) $parsed['currency'])) : 'IDR';
+        $resolvedStatus = PaymentStatus::tryFromNormalized(
+            is_scalar($parsed['status'] ?? null) ? (string) $parsed['status'] : null,
+        );
+
+        $rawEventId = $parsedEventId !== '' ? $parsedEventId : hash('sha256', $rawPayload);
         $eventId = mb_substr($rawEventId, 0, 100, 'UTF-8');
-        $safeEventType = mb_substr($parsed['event_type'], 0, 100, 'UTF-8');
-        $safePaymentReference = $parsed['payment_reference'] !== ''
-            ? mb_substr($parsed['payment_reference'], 0, 64, 'UTF-8')
+        $safeEventType = mb_substr($parsedEventType !== '' ? $parsedEventType : 'payment.status', 0, 100, 'UTF-8');
+        $safePaymentReference = $parsedPaymentRef !== ''
+            ? mb_substr($parsedPaymentRef, 0, 64, 'UTF-8')
             : null;
-        $safeTransactionCode = $parsed['transaction_code'] !== ''
-            ? mb_substr($parsed['transaction_code'], 0, 32, 'UTF-8')
+        $safeTransactionCode = $parsedTxCode !== ''
+            ? mb_substr($parsedTxCode, 0, 32, 'UTF-8')
             : null;
 
         $storedEventId = $signatureValid
@@ -99,7 +108,7 @@ class WebhookService
             return $webhook;
         }
 
-        if ($parsed['currency'] !== strtoupper((string) config('rekberly.currency', 'IDR'))) {
+        if ($parsedCurrency !== strtoupper((string) config('rekberly.currency', 'IDR'))) {
             $webhook->update([
                 'status' => 'FAILED',
                 'error_message' => 'Mata uang tidak sesuai.',
@@ -109,14 +118,26 @@ class WebhookService
             return $webhook;
         }
 
-        DB::transaction(function () use ($webhook, $parsed, $safeProvider): void {
-            $paymentLookup = Payment::query()
-                ->select(['id', 'transaction_id'])
-                ->where('payment_reference', $parsed['payment_reference'])
-                ->first();
+        if ($resolvedStatus === null) {
+            $webhook->update([
+                'status' => 'FAILED',
+                'error_message' => 'Status pembayaran webhook tidak dikenali.',
+                'processed_at' => now(),
+            ]);
 
-            $transaction = $parsed['transaction_code'] !== ''
-                ? Transaction::query()->where('code', $parsed['transaction_code'])->lockForUpdate()->first()
+            return $webhook;
+        }
+
+        DB::transaction(function () use ($webhook, $parsed, $safeProvider, $parsedPaymentRef, $parsedTxCode, $resolvedStatus): void {
+            $paymentLookup = $parsedPaymentRef !== ''
+                ? Payment::query()
+                    ->select(['id', 'transaction_id'])
+                    ->where('payment_reference', $parsedPaymentRef)
+                    ->first()
+                : null;
+
+            $transaction = $parsedTxCode !== ''
+                ? Transaction::query()->where('code', $parsedTxCode)->lockForUpdate()->first()
                 : ($paymentLookup ? Transaction::query()->whereKey($paymentLookup->transaction_id)->lockForUpdate()->first() : null);
 
             $payment = $paymentLookup
@@ -141,7 +162,7 @@ class WebhookService
                 ? ($payment->gateway_payload['gross_amount'] ?? round((float) $transaction->total_amount))
                 : $transaction->total_amount;
 
-            $actualAmount = $this->normalizeDecimalAmount($parsed['amount']);
+            $actualAmount = $this->normalizeDecimalAmount($parsed['amount'] ?? null);
             $expectedAmount = $this->normalizeDecimalAmount($rawExpected);
             $expectedTransactionAmount = $this->normalizeDecimalAmount(
                 $safeProvider === 'midtrans'
@@ -166,13 +187,12 @@ class WebhookService
             }
 
             try {
-                if ($parsed['status'] === PaymentStatus::Paid->value) {
-                    $this->paymentService->markPaymentVerified($payment, null, 'Terverifikasi melalui webhook.');
-                } elseif ($parsed['status'] === PaymentStatus::Failed->value) {
-                    $this->paymentService->markPaymentFailed($payment, null, 'Gagal melalui webhook.');
-                } elseif ($parsed['status'] === PaymentStatus::Expired->value) {
-                    $this->paymentService->markPaymentExpired($payment, null, 'Kedaluwarsa melalui webhook.');
-                }
+                match ($resolvedStatus) {
+                    PaymentStatus::Paid => $this->paymentService->markPaymentVerified($payment, null, 'Terverifikasi melalui webhook.'),
+                    PaymentStatus::Failed => $this->paymentService->markPaymentFailed($payment, null, 'Gagal melalui webhook.'),
+                    PaymentStatus::Expired => $this->paymentService->markPaymentExpired($payment, null, 'Kedaluwarsa melalui webhook.'),
+                    default => null,
+                };
 
                 $webhook->update([
                     'status' => 'PROCESSED',

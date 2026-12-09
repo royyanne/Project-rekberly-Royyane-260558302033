@@ -13,6 +13,25 @@ enum PaymentStatus: string
     case RefundPending = 'REFUND_PENDING';
     case Refunded = 'REFUNDED';
 
+    /**
+     * Normalize case-insensitive status strings (e.g. 'paid', 'PAID', ' settlement ') to a PaymentStatus enum.
+     */
+    public static function tryFromNormalized(?string $value): ?self
+    {
+        if ($value === null) {
+            return null;
+        }
+
+        $normalized = strtoupper(trim($value));
+
+        return match ($normalized) {
+            'SETTLEMENT', 'CAPTURE', 'SUCCESS' => self::Paid,
+            'CANCEL', 'DENY', 'FAILURE' => self::Failed,
+            'EXPIRE' => self::Expired,
+            default => self::tryFrom($normalized),
+        };
+    }
+
     public function label(): string
     {
         return match ($this) {

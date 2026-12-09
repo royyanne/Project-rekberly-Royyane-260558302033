@@ -120,18 +120,18 @@
                 </div>
                 <div>
                     <h4 class="text-xs font-bold uppercase tracking-widest text-[#00F0FF] mb-3">Navigasi</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="{{ route('about') }}" class="hover:text-[#00F0FF] transition">Tentang REKBERLY</a></li>
-                        <li><a href="{{ route('how-it-works') }}" class="hover:text-[#00F0FF] transition">Cara Kerja</a></li>
-                        <li><a href="{{ route('faq') }}" class="hover:text-[#00F0FF] transition">FAQ</a></li>
-                        <li><a href="{{ route('contact') }}" class="hover:text-[#00F0FF] transition">Kontak</a></li>
+                    <ul class="space-y-0.5 text-sm">
+                        <li><a href="{{ route('about') }}" class="inline-flex items-center min-h-[36px] hover:text-[#00F0FF] transition">Tentang REKBERLY</a></li>
+                        <li><a href="{{ route('how-it-works') }}" class="inline-flex items-center min-h-[36px] hover:text-[#00F0FF] transition">Cara Kerja</a></li>
+                        <li><a href="{{ route('faq') }}" class="inline-flex items-center min-h-[36px] hover:text-[#00F0FF] transition">FAQ</a></li>
+                        <li><a href="{{ route('contact') }}" class="inline-flex items-center min-h-[36px] hover:text-[#00F0FF] transition">Kontak</a></li>
                     </ul>
                 </div>
                 <div>
                     <h4 class="text-xs font-bold uppercase tracking-widest text-[#00F0FF] mb-3">Legal</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="{{ route('terms') }}" class="hover:text-[#00F0FF] transition">Syarat &amp; Ketentuan</a></li>
-                        <li><a href="{{ route('privacy') }}" class="hover:text-[#00F0FF] transition">Kebijakan Privasi</a></li>
+                    <ul class="space-y-0.5 text-sm">
+                        <li><a href="{{ route('terms') }}" class="inline-flex items-center min-h-[36px] hover:text-[#00F0FF] transition">Syarat &amp; Ketentuan</a></li>
+                        <li><a href="{{ route('privacy') }}" class="inline-flex items-center min-h-[36px] hover:text-[#00F0FF] transition">Kebijakan Privasi</a></li>
                     </ul>
                 </div>
             </div>

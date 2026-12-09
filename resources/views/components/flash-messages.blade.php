@@ -10,7 +10,7 @@
                 <p class="text-[10px] font-mono uppercase tracking-widest text-[#10B981] mb-0.5">System OK</p>
                 {{ session('success') }}
             </div>
-            <button type="button" onclick="dismissRekberlyToast()" class="text-[#94A3B8] hover:text-[#00F0FF] text-lg leading-none px-1 active:scale-95 transition" aria-label="Tutup">
+            <button type="button" onclick="dismissRekberlyToast()" class="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-[#94A3B8] hover:text-[#00F0FF] text-lg leading-none active:scale-95 transition" aria-label="Tutup">
                 &times;
             </button>
         </div>

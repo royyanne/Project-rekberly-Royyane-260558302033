@@ -5,7 +5,6 @@ namespace App\Services\Payment;
 use App\Contracts\PaymentGatewayInterface;
 use App\Enums\PaymentStatus;
 use App\Enums\TransactionStatus;
-use App\Enums\UserRole;
 use App\Models\Payment;
 use App\Models\Transaction;
 use App\Models\User;
@@ -27,6 +26,7 @@ class PaymentService
         public TransactionStatusService $statusService,
         public NotificationService $notificationService,
         public AuditLogService $auditLogService,
+        public PaymentNotifier $paymentNotifier,
     ) {}
 
     public function isSimulationAllowed(): bool
@@ -38,37 +38,8 @@ class PaymentService
     public function createGatewayPayment(Transaction $transaction, User $buyer): Payment
     {
         $payment = DB::transaction(function () use ($transaction, $buyer): ?Payment {
-            /** @var Transaction $lockedTransaction */
-            $lockedTransaction = Transaction::query()
-                ->with(['seller', 'buyer'])
-                ->whereKey($transaction->id)
-                ->lockForUpdate()
-                ->firstOrFail();
-
-            if ($lockedTransaction->buyer_id !== $buyer->id) {
-                throw new DomainException('Anda tidak memiliki hak untuk membayar transaksi ini.');
-            }
-
-            if ($lockedTransaction->status !== TransactionStatus::WaitingPayment) {
-                throw new DomainException('Transaksi tidak dalam status menunggu pembayaran.');
-            }
-
-            $alreadyPaid = $lockedTransaction->payments()
-                ->where('status', PaymentStatus::Paid)
-                ->exists();
-
-            if ($alreadyPaid) {
-                throw new DomainException('Pembayaran untuk transaksi ini sudah terverifikasi sebelumnya.');
-            }
-
-            if ($lockedTransaction->isPaymentExpired()) {
-                $this->statusService->transition(
-                    $lockedTransaction,
-                    TransactionStatus::Expired,
-                    $buyer,
-                    'Batas waktu pembayaran telah habis.',
-                );
-
+            $lockedTransaction = $this->lockPayableTransaction($transaction, $buyer);
+            if ($lockedTransaction === null) {
                 return null;
             }
 
@@ -121,37 +92,8 @@ class PaymentService
 
         try {
             $result = DB::transaction(function () use ($transaction, $buyer, $proofFile, $senderNotes, &$storedProofPath): ?array {
-                /** @var Transaction $lockedTransaction */
-                $lockedTransaction = Transaction::query()
-                    ->with(['seller', 'buyer'])
-                    ->whereKey($transaction->id)
-                    ->lockForUpdate()
-                    ->firstOrFail();
-
-                if ($lockedTransaction->buyer_id !== $buyer->id) {
-                    throw new DomainException('Anda tidak memiliki hak untuk membayar transaksi ini.');
-                }
-
-                if ($lockedTransaction->status !== TransactionStatus::WaitingPayment) {
-                    throw new DomainException('Transaksi tidak dalam status menunggu pembayaran.');
-                }
-
-                $alreadyPaid = $lockedTransaction->payments()
-                    ->where('status', PaymentStatus::Paid)
-                    ->exists();
-
-                if ($alreadyPaid) {
-                    throw new DomainException('Pembayaran untuk transaksi ini sudah terverifikasi lunas.');
-                }
-
-                if ($lockedTransaction->isPaymentExpired()) {
-                    $this->statusService->transition(
-                        $lockedTransaction,
-                        TransactionStatus::Expired,
-                        $buyer,
-                        'Batas waktu pembayaran telah habis.',
-                    );
-
+                $lockedTransaction = $this->lockPayableTransaction($transaction, $buyer, 'Pembayaran untuk transaksi ini sudah terverifikasi lunas.');
+                if ($lockedTransaction === null) {
                     return null;
                 }
 
@@ -233,26 +175,7 @@ class PaymentService
         $payment = $result['payment'];
         /** @var Transaction $lockedTransaction */
         $lockedTransaction = $result['transaction'];
-
-        $admins = User::query()->where('role', UserRole::Admin)->where('is_active', true)->get();
-
-        $this->notificationService->sendToMany(
-            $admins,
-            'payment_verifying',
-            'Bukti Pembayaran QRIS Masuk',
-            "Pembeli {$buyer->name} mengunggah bukti pembayaran QRIS untuk transaksi {$lockedTransaction->code} sebesar {$lockedTransaction->formattedTotalAmount()}.",
-            route('admin.payments.index'),
-            ['transaction_id' => $lockedTransaction->id, 'payment_id' => $payment->id],
-        );
-
-        $this->notificationService->send(
-            $buyer,
-            'payment_verifying',
-            'Bukti Pembayaran Diterima',
-            "Bukti pembayaran QRIS untuk transaksi {$lockedTransaction->code} telah diterima dan sedang menunggu verifikasi Admin.",
-            route('buyer.transactions.show', $lockedTransaction),
-            ['transaction_id' => $lockedTransaction->id, 'payment_id' => $payment->id],
-        );
+        $this->paymentNotifier->manualProofSubmitted($lockedTransaction, $buyer, $payment);
 
         return $payment;
     }
@@ -298,7 +221,7 @@ class PaymentService
         });
 
         if ($result['shouldNotify']) {
-            $this->dispatchPaymentVerifiedNotifications($result['transaction']);
+            $this->paymentNotifier->verified($result['transaction']);
         }
 
         return $result['payment'];
@@ -347,16 +270,7 @@ class PaymentService
         /** @var Transaction $transaction */
         $transaction = $result['transaction'];
 
-        if ($transaction->buyer) {
-            $this->notificationService->send(
-                $transaction->buyer,
-                'payment_rejected',
-                'Bukti Pembayaran Ditolak',
-                "Bukti pembayaran untuk transaksi {$transaction->code} ditolak oleh Admin. Alasan: {$reason}. Silakan unggah ulang bukti yang valid.",
-                route('buyer.transactions.pay', $transaction),
-                ['transaction_id' => $transaction->id, 'payment_id' => $rejectedPayment->id],
-            );
-        }
+        $this->paymentNotifier->manualPaymentRejected($transaction, $rejectedPayment, $reason);
 
         return $rejectedPayment;
     }
@@ -372,37 +286,8 @@ class PaymentService
         }
 
         $result = DB::transaction(function () use ($transaction, $buyer, $scenario): ?array {
-            /** @var Transaction $lockedTransaction */
-            $lockedTransaction = Transaction::query()
-                ->with(['seller', 'buyer'])
-                ->whereKey($transaction->id)
-                ->lockForUpdate()
-                ->firstOrFail();
-
-            if ($lockedTransaction->buyer_id !== $buyer->id) {
-                throw new DomainException('Anda tidak memiliki hak untuk membayar transaksi ini.');
-            }
-
-            if ($lockedTransaction->status !== TransactionStatus::WaitingPayment) {
-                throw new DomainException('Transaksi tidak dalam status menunggu pembayaran.');
-            }
-
-            $alreadyPaid = $lockedTransaction->payments()
-                ->where('status', PaymentStatus::Paid)
-                ->exists();
-
-            if ($alreadyPaid) {
-                throw new DomainException('Pembayaran untuk transaksi ini sudah terverifikasi sebelumnya.');
-            }
-
-            if ($lockedTransaction->isPaymentExpired()) {
-                $this->statusService->transition(
-                    $lockedTransaction,
-                    TransactionStatus::Expired,
-                    $buyer,
-                    'Batas waktu pembayaran telah habis.',
-                );
-
+            $lockedTransaction = $this->lockPayableTransaction($transaction, $buyer);
+            if ($lockedTransaction === null) {
                 return null;
             }
 
@@ -449,11 +334,11 @@ class PaymentService
         }
 
         if ($result['outcome'] === 'success' && $result['shouldNotify']) {
-            $this->dispatchPaymentVerifiedNotifications($result['transaction']);
+            $this->paymentNotifier->verified($result['transaction']);
         } elseif ($result['outcome'] === 'failed' && $result['shouldNotify']) {
-            $this->dispatchPaymentFailedNotification($result['transaction']);
+            $this->paymentNotifier->failed($result['transaction']);
         } elseif ($result['outcome'] === 'expired' && $result['transactionExpired']) {
-            $this->dispatchPaymentExpiredNotifications($result['transaction']);
+            $this->paymentNotifier->expired($result['transaction']);
         }
 
         return $result['payment'];
@@ -464,7 +349,7 @@ class PaymentService
         $result = DB::transaction(fn (): array => $this->verifyPaymentWithinTransaction($payment, $actor, $reason));
 
         if ($result['shouldNotify']) {
-            $this->dispatchPaymentVerifiedNotifications($result['transaction']);
+            $this->paymentNotifier->verified($result['transaction']);
         }
 
         return $result['payment'];
@@ -475,7 +360,7 @@ class PaymentService
         $result = DB::transaction(fn (): array => $this->failPaymentWithinTransaction($payment, $reason));
 
         if ($result['shouldNotify']) {
-            $this->dispatchPaymentFailedNotification($result['transaction']);
+            $this->paymentNotifier->failed($result['transaction']);
         }
 
         return $result['payment'];
@@ -486,10 +371,48 @@ class PaymentService
         $result = DB::transaction(fn (): array => $this->expirePaymentWithinTransaction($payment, $actor, $reason));
 
         if ($result['transactionExpired']) {
-            $this->dispatchPaymentExpiredNotifications($result['transaction']);
+            $this->paymentNotifier->expired($result['transaction']);
         }
 
         return $result['payment'];
+    }
+
+    private function lockPayableTransaction(
+        Transaction $transaction,
+        User $buyer,
+        string $alreadyPaidMessage = 'Pembayaran untuk transaksi ini sudah terverifikasi sebelumnya.',
+    ): ?Transaction {
+        /** @var Transaction $lockedTransaction */
+        $lockedTransaction = Transaction::query()
+            ->with(['seller', 'buyer'])
+            ->whereKey($transaction->id)
+            ->lockForUpdate()
+            ->firstOrFail();
+
+        if ($lockedTransaction->buyer_id !== $buyer->id) {
+            throw new DomainException('Anda tidak memiliki hak untuk membayar transaksi ini.');
+        }
+
+        if ($lockedTransaction->status !== TransactionStatus::WaitingPayment) {
+            throw new DomainException('Transaksi tidak dalam status menunggu pembayaran.');
+        }
+
+        if ($lockedTransaction->payments()->where('status', PaymentStatus::Paid)->exists()) {
+            throw new DomainException($alreadyPaidMessage);
+        }
+
+        if ($lockedTransaction->isPaymentExpired()) {
+            $this->statusService->transition(
+                $lockedTransaction,
+                TransactionStatus::Expired,
+                $buyer,
+                'Batas waktu pembayaran telah habis.',
+            );
+
+            return null;
+        }
+
+        return $lockedTransaction;
     }
 
     /**
@@ -652,65 +575,5 @@ class PaymentService
             'transactionExpired' => $transactionExpired,
             'transaction' => $transaction,
         ];
-    }
-
-    private function dispatchPaymentVerifiedNotifications(Transaction $transaction): void
-    {
-        $this->notificationService->send(
-            $transaction->seller,
-            'payment_paid',
-            'Pembayaran Terverifikasi',
-            "Pembayaran untuk transaksi {$transaction->code} sebesar {$transaction->formattedTotalAmount()} telah terverifikasi. Silakan proses pesanan.",
-            route('seller.transactions.show', $transaction),
-            ['transaction_id' => $transaction->id],
-        );
-
-        if ($transaction->buyer) {
-            $this->notificationService->send(
-                $transaction->buyer,
-                'payment_paid',
-                'Pembayaran Berhasil',
-                "Pembayaran Anda untuk transaksi {$transaction->code} telah terverifikasi.",
-                route('buyer.transactions.show', $transaction),
-                ['transaction_id' => $transaction->id],
-            );
-        }
-    }
-
-    private function dispatchPaymentFailedNotification(?Transaction $transaction): void
-    {
-        if ($transaction?->buyer) {
-            $this->notificationService->send(
-                $transaction->buyer,
-                'payment_failed',
-                'Pembayaran Gagal',
-                "Percobaan pembayaran untuk transaksi {$transaction->code} gagal. Anda dapat mencoba membayar ulang sebelum batas waktu.",
-                route('buyer.transactions.pay', $transaction),
-                ['transaction_id' => $transaction->id],
-            );
-        }
-    }
-
-    private function dispatchPaymentExpiredNotifications(Transaction $transaction): void
-    {
-        if ($transaction->buyer) {
-            $this->notificationService->send(
-                $transaction->buyer,
-                'payment_expired',
-                'Pembayaran Kedaluwarsa',
-                "Pembayaran untuk transaksi {$transaction->code} telah kedaluwarsa.",
-                route('buyer.transactions.show', $transaction),
-                ['transaction_id' => $transaction->id],
-            );
-        }
-
-        $this->notificationService->send(
-            $transaction->seller,
-            'payment_expired',
-            'Transaksi Kedaluwarsa',
-            "Pembayaran transaksi {$transaction->code} telah kedaluwarsa.",
-            route('seller.transactions.show', $transaction),
-            ['transaction_id' => $transaction->id],
-        );
     }
 }

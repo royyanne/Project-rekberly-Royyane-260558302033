@@ -59,18 +59,22 @@ class UserController extends Controller
             ->limit(15)
             ->get();
 
+        $txAggregate = (clone $txQuery)
+            ->selectRaw('COUNT(*) as total_transactions')
+            ->selectRaw('SUM(CASE WHEN status = ? THEN 1 ELSE 0 END) as completed_transactions', [TransactionStatus::Completed->value])
+            ->selectRaw('COALESCE(SUM(CASE WHEN status = ? THEN total_amount ELSE 0 END), 0) as total_volume', [TransactionStatus::Completed->value])
+            ->first();
+
         $stats = [
-            'total_transactions' => (clone $txQuery)->count(),
-            'completed_transactions' => (clone $txQuery)->where('status', TransactionStatus::Completed)->count(),
+            'total_transactions' => (int) ($txAggregate->total_transactions ?? 0),
+            'completed_transactions' => (int) ($txAggregate->completed_transactions ?? 0),
             'dispute_count' => Dispute::query()
                 ->whereHas('transaction', function ($query) use ($user): void {
                     $query->where('seller_id', $user->id)
                         ->orWhere('buyer_id', $user->id);
                 })
                 ->count(),
-            'total_volume' => (float) (clone $txQuery)
-                ->where('status', TransactionStatus::Completed)
-                ->sum('total_amount'),
+            'total_volume' => (float) ($txAggregate->total_volume ?? 0),
         ];
 
         $trustSummary = $user->isSeller() ? $user->sellerTrustSummary() : null;

@@ -359,7 +359,7 @@
                 button.disabled = true;
                 button.classList.add('opacity-70', 'cursor-wait');
                 if (button.tagName === 'BUTTON' && !button.dataset.noLoadingText) {
-                    button.dataset.originalText = button.innerHTML;
+                    button.dataset.originalText = button.textContent || '';
                     button.setAttribute('aria-busy', 'true');
                 }
             });

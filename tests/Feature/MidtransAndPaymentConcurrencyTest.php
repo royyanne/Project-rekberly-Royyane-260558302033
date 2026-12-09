@@ -254,3 +254,76 @@ test('SEC-02: QRIS payment proof upload enforces strict MIME/extension allowlist
         ->get(route('admin.payments.proof', $savedPayment))
         ->assertNotFound();
 });
+
+test('BUG-01: PaymentStatus::tryFromNormalized handles lowercase/mixed-case webhook statuses and rejects unknown statuses without 500', function () {
+    expect(PaymentStatus::tryFromNormalized('paid'))->toBe(PaymentStatus::Paid)
+        ->and(PaymentStatus::tryFromNormalized(' PAID '))->toBe(PaymentStatus::Paid)
+        ->and(PaymentStatus::tryFromNormalized('settlement'))->toBe(PaymentStatus::Paid)
+        ->and(PaymentStatus::tryFromNormalized('failed'))->toBe(PaymentStatus::Failed)
+        ->and(PaymentStatus::tryFromNormalized('expired'))->toBe(PaymentStatus::Expired)
+        ->and(PaymentStatus::tryFromNormalized('unknown_status'))->toBeNull()
+        ->and(PaymentStatus::tryFromNormalized(null))->toBeNull();
+
+    config()->set('rekberly.payment_gateway', 'sandbox');
+    config()->set('rekberly.webhook_secret', 'case-norm-secret');
+
+    $seller = User::factory()->create(['role' => UserRole::Seller]);
+    $buyer = User::factory()->create(['role' => UserRole::Buyer]);
+
+    $tx = Transaction::factory()->create([
+        'seller_id' => $seller->id,
+        'buyer_id' => $buyer->id,
+        'buyer_email' => $buyer->email,
+        'amount' => 150000,
+        'fee_amount' => 0,
+        'total_amount' => 150000,
+        'status' => TransactionStatus::WaitingPayment,
+    ]);
+
+    $payment = Payment::create([
+        'transaction_id' => $tx->id,
+        'payer_id' => $buyer->id,
+        'payment_reference' => 'PAY-CASE-001',
+        'gateway' => 'sandbox',
+        'method' => 'sandbox_simulation',
+        'amount' => 150000,
+        'currency' => 'IDR',
+        'status' => PaymentStatus::Pending,
+    ]);
+
+    // Lowercase status 'paid' succeeds cleanly
+    $payload = [
+        'event_id' => 'evt-lowercase-paid-1',
+        'event_type' => 'payment.verified',
+        'payment_reference' => $payment->payment_reference,
+        'transaction_code' => $tx->code,
+        'status' => 'paid',
+        'amount' => '150000.00',
+        'currency' => 'IDR',
+    ];
+    $raw = json_encode($payload, JSON_THROW_ON_ERROR);
+    $sig = hash_hmac('sha256', $raw, 'case-norm-secret');
+
+    $this->withHeaders(['X-Rekberly-Signature' => $sig])
+        ->postJson('/webhooks/payment/sandbox', $payload)
+        ->assertOk()
+        ->assertJson(['status' => 'PROCESSED']);
+
+    expect($tx->fresh()->status)->toBe(TransactionStatus::Paid);
+
+    // Unknown status fails gracefully (no 500)
+    $badPayload = [
+        'event_id' => 'evt-unknown-status-1',
+        'payment_reference' => $payment->payment_reference,
+        'status' => 'totally_unknown_status',
+        'amount' => '150000.00',
+        'currency' => 'IDR',
+    ];
+    $badRaw = json_encode($badPayload, JSON_THROW_ON_ERROR);
+    $badSig = hash_hmac('sha256', $badRaw, 'case-norm-secret');
+
+    $this->withHeaders(['X-Rekberly-Signature' => $badSig])
+        ->postJson('/webhooks/payment/sandbox', $badPayload)
+        ->assertOk()
+        ->assertJson(['status' => 'FAILED']);
+});
