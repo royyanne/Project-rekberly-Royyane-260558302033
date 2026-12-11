@@ -232,6 +232,15 @@
             </div>
         @endcan
 
+        @if(in_array($statusValue, ['PAID', 'PROCESSING'], true))
+            <div class="hud-card animate-hud-boot p-5 space-y-2 border border-cyan-500/30">
+                <h3 class="font-bold text-cyan-300 text-sm">Menunggu Penyerahan / Pengiriman Penjual</h3>
+                <p class="text-xs text-[#94A3B8] leading-relaxed">
+                    Dana Anda aman ditahan oleh REKBERLY. Tombol <strong class="text-[#10B981]">Konfirmasi Pesanan Sesuai &amp; Cairkan Dana</strong> akan otomatis muncul di sini setelah Penjual mengisi detail pengiriman dan menekan <em>Tandai Pesanan Sudah Dikirim</em>.
+                </p>
+            </div>
+        @endif
+
         @can('confirmReceipt', $transaction)
             <div class="hud-card hud-card-emerald animate-hud-boot p-5 space-y-3">
                 <h3 class="font-bold text-[#10B981] text-sm">Aksi Konfirmasi Penerimaan</h3>
