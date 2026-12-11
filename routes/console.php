@@ -8,6 +8,6 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Schedule::command('transactions:expire-overdue')->hourly();
-Schedule::command('transactions:auto-complete')->hourly();
-Schedule::command('transactions:send-reminders')->everyFifteenMinutes();
+Schedule::command('transactions:expire-overdue')->hourly()->withoutOverlapping();
+Schedule::command('transactions:auto-complete')->hourly()->withoutOverlapping();
+Schedule::command('transactions:send-reminders')->everyFifteenMinutes()->withoutOverlapping();

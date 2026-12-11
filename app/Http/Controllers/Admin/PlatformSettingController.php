@@ -54,12 +54,19 @@ class PlatformSettingController extends Controller
             'settings.*' => ['nullable', 'string', 'max:2000'],
             'settings.default_fee_percentage' => ['sometimes', 'required', 'numeric', 'min:0', 'max:50'],
             'settings.auto_complete_hours' => ['sometimes', 'required', 'integer', 'min:1', 'max:720'],
+            'settings.support_email' => ['sometimes', 'nullable', 'email', 'max:255'],
+            'settings.support_whatsapp' => ['sometimes', 'nullable', 'string', 'max:32', 'regex:/^[0-9+\-\s]*$/'],
+            'settings.support_telegram' => ['sometimes', 'nullable', 'string', 'max:64', 'regex:/^@?[A-Za-z0-9_]*$/'],
+            'settings.support_hours' => ['sometimes', 'nullable', 'string', 'max:120'],
             'reason' => ['required', 'string', 'min:5', 'max:500'],
         ], [
             'settings.default_fee_percentage.min' => 'Persentase biaya admin tidak boleh negatif.',
             'settings.default_fee_percentage.max' => 'Persentase biaya admin maksimal 50%.',
             'settings.auto_complete_hours.min' => 'Batas waktu auto-complete minimal 1 jam.',
             'settings.auto_complete_hours.max' => 'Batas waktu auto-complete maksimal 720 jam.',
+            'settings.support_email.email' => 'Format email dukungan resmi tidak valid.',
+            'settings.support_whatsapp.regex' => 'Nomor WhatsApp dukungan hanya boleh berisi angka, spasi, tanda + atau -.',
+            'settings.support_telegram.regex' => 'Username Telegram hanya boleh berisi huruf, angka, dan garis bawah.',
         ]);
 
         $admin = $request->user();
@@ -117,6 +124,26 @@ class PlatformSettingController extends Controller
                 'value' => '48',
                 'type' => 'integer',
                 'description' => 'Batas waktu (jam) konfirmasi penerimaan barang oleh pembeli sebelum transaksi otomatis selesai.',
+            ],
+            'support_email' => [
+                'value' => (string) config('rekberly.support.email', ''),
+                'type' => 'string',
+                'description' => 'Alamat email resmi dukungan pelanggan REKBERLY yang ditampilkan di halaman Kontak.',
+            ],
+            'support_whatsapp' => [
+                'value' => (string) config('rekberly.support.whatsapp', ''),
+                'type' => 'string',
+                'description' => 'Nomor WhatsApp resmi dukungan pelanggan (format internasional tanpa spasi, mis. 6281234567890). Kosongkan jika tidak ditampilkan.',
+            ],
+            'support_telegram' => [
+                'value' => (string) config('rekberly.support.telegram', ''),
+                'type' => 'string',
+                'description' => 'Username Telegram resmi dukungan pelanggan (tanpa https://t.me/, mis. rekberly_official). Kosongkan jika tidak ditampilkan.',
+            ],
+            'support_hours' => [
+                'value' => (string) config('rekberly.support.hours', 'Setiap Hari, 08.00 - 22.00 WIB'),
+                'type' => 'string',
+                'description' => 'Jam operasional layanan bantuan pelanggan REKBERLY.',
             ],
         ];
     }

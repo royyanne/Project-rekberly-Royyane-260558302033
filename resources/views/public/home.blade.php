@@ -425,17 +425,26 @@
                 <div class="md:col-span-3 space-y-2.5">
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Bantuan Resmi</p>
                     <div class="flex flex-wrap gap-2 text-xs">
-                        <a href="https://wa.me/628110000001" target="_blank" rel="noopener noreferrer"
-                           class="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#10B981]/15 border border-[#10B981]/30 text-[#10B981] font-semibold hover:bg-[#10B981]/25 transition">
-                            <span>WhatsApp</span>
-                        </a>
-                        <a href="https://t.me/rekberly_support" target="_blank" rel="noopener noreferrer"
-                           class="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#06B6D4]/15 border border-[#06B6D4]/30 text-[#06B6D4] font-semibold hover:bg-[#06B6D4]/25 transition">
-                            <span>Telegram</span>
-                        </a>
+                        @if(! empty($supportContacts['whatsapp_url']))
+                            <a href="{{ $supportContacts['whatsapp_url'] }}" target="_blank" rel="noopener noreferrer"
+                               class="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#10B981]/15 border border-[#10B981]/30 text-[#10B981] font-semibold hover:bg-[#10B981]/25 transition">
+                                <span>WhatsApp</span>
+                            </a>
+                        @endif
+                        @if(! empty($supportContacts['telegram_url']))
+                            <a href="{{ $supportContacts['telegram_url'] }}" target="_blank" rel="noopener noreferrer"
+                               class="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#06B6D4]/15 border border-[#06B6D4]/30 text-[#06B6D4] font-semibold hover:bg-[#06B6D4]/25 transition">
+                                <span>Telegram</span>
+                            </a>
+                        @endif
                         <a href="{{ route('contact') }}" class="min-h-[36px] inline-flex items-center px-3 py-2 rounded-xl border border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white transition">
-                            Kontak
+                            Pusat Kontak
                         </a>
+                        @auth
+                            <a href="{{ route('support.chat') }}" class="min-h-[36px] inline-flex items-center px-3 py-2 rounded-xl bg-[#00F0FF]/10 border border-[#00F0FF]/35 text-[#00F0FF] font-semibold hover:bg-[#00F0FF]/20 transition">
+                                Live Chat CS
+                            </a>
+                        @endauth
                     </div>
                 </div>
             </div>
