@@ -267,27 +267,6 @@
 
             <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto" id="main-content">
                 @include('components.flash-messages')
-                @if($user && ! $user->hasVerifiedEmail() && ! request()->routeIs('verification.*'))
-                    <div class="mb-5 hud-card hud-card-amber p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="text-xs sm:text-sm text-amber-200">
-                            <p class="font-bold text-amber-300">Alamat Email Belum Terverifikasi</p>
-                            <p class="text-xs text-amber-200/80 mt-0.5">
-                                Email <strong class="text-slate-100">{{ $user->email }}</strong> belum diverifikasi. Silakan verifikasi email Anda untuk klaim undangan transaksi dan keamanan akun penuh.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            <form method="POST" action="{{ route('verification.send') }}">
-                                @csrf
-                                <button type="submit" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold hover:bg-amber-400 transition">
-                                    Kirim Ulang Tautan Verifikasi
-                                </button>
-                            </form>
-                            <a href="{{ route('verification.notice') }}" class="px-3.5 py-2 rounded-xl border border-amber-500/40 text-amber-200 text-xs font-semibold hover:bg-amber-500/15 transition">
-                                Detail
-                            </a>
-                        </div>
-                    </div>
-                @endif
                 @yield('content')
             </main>
         </div>

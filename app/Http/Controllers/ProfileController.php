@@ -28,24 +28,9 @@ class ProfileController extends Controller
         $user = $request->user();
         $validated = $request->safe()->except(['current_password']);
         $validated['phone'] = PhoneNumber::normalize($validated['phone']);
-        $emailChanged = strcasecmp($user->email, $validated['email']) !== 0;
 
         $user->fill($validated);
-
-        if ($emailChanged) {
-            $user->email_verified_at = null;
-        }
-
         $user->save();
-
-        if ($emailChanged) {
-            $user->sendEmailVerificationNotification();
-
-            return back()->with(
-                'warning',
-                'Profil diperbarui. Karena alamat email diubah, status verifikasi direset dan tautan verifikasi baru telah dikirim ke email Anda.',
-            );
-        }
 
         return back()->with('success', 'Profil berhasil diperbarui.');
     }

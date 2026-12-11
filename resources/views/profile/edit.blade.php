@@ -8,30 +8,7 @@
     <div class="hud-card p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-lg font-bold text-slate-100">Informasi Profil</h2>
-            @if($user->hasVerifiedEmail())
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    Email Terverifikasi
-                </span>
-            @else
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                    Email Belum Terverifikasi
-                </span>
-            @endif
         </div>
-
-        @if(! $user->hasVerifiedEmail())
-            <div class="p-3.5 rounded-xl bg-amber-500/15 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <p class="text-xs text-amber-200">
-                    Alamat email Anda belum terverifikasi. Verifikasi email diperlukan untuk klaim undangan transaksi berbasis email pembeli.
-                </p>
-                <form method="POST" action="{{ route('verification.send') }}" class="shrink-0">
-                    @csrf
-                    <button type="submit" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold hover:bg-amber-400 transition">
-                        Kirim Ulang Verifikasi
-                    </button>
-                </form>
-            </div>
-        @endif
 
         <form method="POST" action="{{ route('profile.update') }}" class="space-y-4">
             @csrf
@@ -43,7 +20,6 @@
             <div>
                 <label for="profile_email" class="block text-sm font-medium text-slate-300 mb-1">Email</label>
                 <input id="profile_email" name="email" type="email" value="{{ old('email', $user->email) }}" autocomplete="email" required class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2.5 text-sm">
-                <p class="text-xs text-slate-400 mt-1">Mengubah alamat email akan mereset status verifikasi dan mengirimkan tautan verifikasi baru.</p>
             </div>
             <div>
                 <label for="profile_current_password" class="block text-sm font-medium text-slate-300 mb-1">Kata Sandi Saat Ini (Wajib jika mengubah email)</label>

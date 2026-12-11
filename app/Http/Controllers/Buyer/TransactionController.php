@@ -42,14 +42,11 @@ class TransactionController extends Controller
         $invitations = Transaction::query()
             ->where('status', TransactionStatus::WaitingBuyer)
             ->where(function ($query) use ($buyer): void {
-                $query->where('buyer_id', $buyer->id);
-
-                if ($buyer->hasVerifiedEmail()) {
-                    $query->orWhere(function ($subQuery) use ($buyer): void {
+                $query->where('buyer_id', $buyer->id)
+                    ->orWhere(function ($subQuery) use ($buyer): void {
                         $subQuery->whereNull('buyer_id')
                             ->whereRaw('LOWER(buyer_email) = ?', [strtolower($buyer->email)]);
                     });
-                }
             })
             ->with('seller')
             ->latest()
@@ -67,14 +64,11 @@ class TransactionController extends Controller
 
         $baseQuery = Transaction::query()
             ->where(function ($query) use ($buyer): void {
-                $query->where('buyer_id', $buyer->id);
-
-                if ($buyer->hasVerifiedEmail()) {
-                    $query->orWhere(function ($subQuery) use ($buyer): void {
+                $query->where('buyer_id', $buyer->id)
+                    ->orWhere(function ($subQuery) use ($buyer): void {
                         $subQuery->whereNull('buyer_id')
                             ->whereRaw('LOWER(buyer_email) = ?', [strtolower($buyer->email)]);
                     });
-                }
             });
 
         $tabCounts = [
@@ -171,10 +165,6 @@ class TransactionController extends Controller
         if ($user->isBuyer() && $transaction->buyer_id === null) {
             if (strcasecmp($user->email, $transaction->buyer_email) !== 0) {
                 abort(403, 'Undangan transaksi ini bukan ditujukan untuk akun email Anda.');
-            }
-
-            if (! $user->hasVerifiedEmail()) {
-                abort(403, 'Verifikasi alamat email Anda terlebih dahulu untuk mengakses atau menyetujui undangan transaksi ini.');
             }
         }
 
@@ -543,14 +533,11 @@ class TransactionController extends Controller
 
         $transactions = Transaction::query()
             ->where(function ($query) use ($buyer): void {
-                $query->where('buyer_id', $buyer->id);
-
-                if ($buyer->hasVerifiedEmail()) {
-                    $query->orWhere(function ($subQuery) use ($buyer): void {
+                $query->where('buyer_id', $buyer->id)
+                    ->orWhere(function ($subQuery) use ($buyer): void {
                         $subQuery->whereNull('buyer_id')
                             ->whereRaw('LOWER(buyer_email) = ?', [strtolower($buyer->email)]);
                     });
-                }
             })
             ->whereIn('status', [
                 TransactionStatus::Completed,

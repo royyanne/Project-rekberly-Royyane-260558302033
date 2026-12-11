@@ -99,7 +99,6 @@ class TransactionController extends Controller
         $matchedBuyer = User::query()
             ->whereRaw('LOWER(email) = ?', [$normalizedBuyerEmail])
             ->where('role', 'buyer')
-            ->whereNotNull('email_verified_at')
             ->first();
 
         $transaction = DB::transaction(function () use ($seller, $validated, $amount, $feeAmount, $feeBearer, $totalAmount, $matchedBuyer, $normalizedBuyerEmail): Transaction {

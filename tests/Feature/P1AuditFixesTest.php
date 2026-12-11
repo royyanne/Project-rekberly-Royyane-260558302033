@@ -9,7 +9,6 @@ use App\Models\User;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
-use Illuminate\Support\Facades\URL;
 
 uses(RefreshDatabase::class);
 
@@ -189,10 +188,10 @@ test('csv export sanitizes formula injection payloads including tabs, newlines, 
         ->and($csv)->toContain("'=HYPERLINK");
 });
 
-test('email verification resets on email change and blocks unverified buyer from claiming email-matched transactions', function (): void {
+test('registration and email-matched transactions work without email verification', function (): void {
     Notification::fake();
 
-    // 1. Registration dispatches VerifyEmail and user starts unverified
+    // 1. Registration does not dispatch VerifyEmail notification
     $this->post(route('register.store'), [
         'name' => 'Pembeli Baru',
         'email' => 'baru@example.com',
@@ -203,134 +202,85 @@ test('email verification resets on email change and blocks unverified buyer from
     ])->assertRedirect(route('buyer.dashboard'));
 
     $registeredUser = User::query()->where('email', 'baru@example.com')->firstOrFail();
-    expect($registeredUser->hasVerifiedEmail())->toBeFalse();
-    Notification::assertSentTo($registeredUser, VerifyEmail::class);
-
-    // Resend verification endpoint works for unverified user
-    $this->actingAs($registeredUser)
-        ->post(route('verification.send'))
-        ->assertRedirect();
-    Notification::assertSentToTimes($registeredUser, VerifyEmail::class, 2);
+    Notification::assertNotSentTo($registeredUser, VerifyEmail::class);
 
     auth()->logout();
 
-    // 2. Updating profile email resets verification; keeping same email preserves verification
+    // 2. Updating profile email does not send verification notification
     $seller = User::factory()->seller()->create();
-    $attacker = User::factory()->buyer()->create(['email' => 'attacker@example.com']);
-    $victimEmail = 'victim.buyer@example.com';
+    $buyer = User::factory()->buyer()->unverified()->create(['email' => 'buyer.awal@example.com']);
+    $targetEmail = 'buyer.tujuan@example.com';
 
     $tx = Transaction::factory()->create([
         'seller_id' => $seller->id,
         'buyer_id' => null,
-        'buyer_email' => $victimEmail,
+        'buyer_email' => $targetEmail,
         'status' => TransactionStatus::WaitingBuyer,
     ]);
 
-    // No email change preserves verified status
-    $this->actingAs($attacker)
+    $this->actingAs($buyer)
         ->put(route('profile.update'), [
-            'name' => 'Attacker Renamed',
-            'email' => 'attacker@example.com',
-            'phone' => '081200001111',
-        ])
-        ->assertRedirect();
-    expect($attacker->fresh()->hasVerifiedEmail())->toBeTrue();
-
-    // Changing email to victim's email resets email_verified_at & sends verification link
-    $this->actingAs($attacker)
-        ->put(route('profile.update'), [
-            'name' => 'Attacker Renamed',
-            'email' => $victimEmail,
+            'name' => 'Buyer Updated',
+            'email' => $targetEmail,
             'phone' => '081200001111',
             'current_password' => 'password',
         ])
-        ->assertSessionHas('warning');
+        ->assertSessionHas('success');
 
-    $attacker->refresh();
-    expect($attacker->hasVerifiedEmail())->toBeFalse();
-    Notification::assertSentTo($attacker, VerifyEmail::class);
+    $buyer->refresh();
+    Notification::assertNotSentTo($buyer, VerifyEmail::class);
 
-    // 3. Unverified buyer cannot view/claim/approve email-matched transaction
-    $this->actingAs($attacker)
-        ->get($tx->invitationUrl())
-        ->assertForbidden();
-
-    $this->actingAs($attacker)
-        ->get(route('buyer.transactions.show', $tx))
-        ->assertForbidden();
-
-    $this->actingAs($attacker)
-        ->post(route('buyer.transactions.approve', $tx), [
-            'shipping_address' => 'Jl. Jendral Sudirman No. 123, Jakarta',
-        ])
-        ->assertRedirect(route('verification.notice'));
-
-    $this->actingAs($attacker)
+    // 3. Buyer can immediately view, claim, and approve email-matched transaction without email verification
+    $this->actingAs($buyer)
         ->get(route('buyer.invitations.index'))
         ->assertOk()
-        ->assertDontSee($tx->code);
+        ->assertSee($tx->code);
 
-    $this->actingAs($attacker)
+    $this->actingAs($buyer)
         ->get(route('buyer.transactions.index'))
         ->assertOk()
-        ->assertDontSee($tx->code);
+        ->assertSee($tx->code);
 
-    $this->actingAs($attacker)
+    $this->actingAs($buyer)
         ->get(route('buyer.dashboard'))
-        ->assertOk()
-        ->assertDontSee($tx->code);
-
-    // Seller creating a new transaction for unverified email does not auto-link buyer_id
-    $this->actingAs($seller)
-        ->post(route('seller.transactions.store'), [
-            'title' => 'Transaksi Baru Untuk Victim',
-            'description' => 'Deskripsi transaksi baru untuk pengujian klaim email.',
-            'amount' => 250000,
-            'fee_bearer' => 'buyer',
-            'buyer_name' => 'Victim',
-            'buyer_email' => $victimEmail,
-            'approval_deadline' => now()->addDays(2)->format('Y-m-d\TH:i'),
-            'payment_deadline' => now()->addDays(4)->format('Y-m-d\TH:i'),
-        ])
-        ->assertRedirect();
-
-    $secondTx = Transaction::query()->where('title', 'Transaksi Baru Untuk Victim')->firstOrFail();
-    expect($secondTx->buyer_id)->toBeNull();
-
-    // 4. Signed email verification restores verified access
-    $verifyUrl = URL::temporarySignedRoute(
-        'verification.verify',
-        now()->addMinutes(60),
-        [
-            'id' => $attacker->id,
-            'hash' => sha1($attacker->getEmailForVerification()),
-        ],
-    );
-
-    $this->actingAs($attacker)
-        ->get($verifyUrl)
-        ->assertRedirect(route('buyer.dashboard'));
-
-    expect($attacker->fresh()->hasVerifiedEmail())->toBeTrue();
-
-    $this->actingAs($attacker)
-        ->get(route('buyer.invitations.index'))
         ->assertOk()
         ->assertSee($tx->code);
 
-    $this->actingAs($attacker)
+    $this->actingAs($buyer)
         ->get($tx->invitationUrl())
         ->assertOk()
         ->assertSee($tx->code);
 
-    $this->actingAs($attacker)
+    $this->actingAs($buyer)
+        ->get(route('buyer.transactions.show', $tx))
+        ->assertOk()
+        ->assertSee($tx->code);
+
+    $this->actingAs($buyer)
         ->post(route('buyer.transactions.approve', $tx), [
             'shipping_address' => 'Jl. Jendral Sudirman No. 123, Jakarta',
         ])
         ->assertRedirect(route('buyer.transactions.pay', $tx));
 
-    expect($tx->fresh()->buyer_id)->toBe($attacker->id)
+    expect($tx->fresh()->buyer_id)->toBe($buyer->id)
         ->and($tx->fresh()->status)->toBe(TransactionStatus::WaitingPayment);
+
+    // Seller creating a new transaction for buyer email auto-links buyer_id regardless of email_verified_at
+    $this->actingAs($seller)
+        ->post(route('seller.transactions.store'), [
+            'title' => 'Transaksi Baru Untuk Buyer',
+            'description' => 'Deskripsi transaksi baru untuk pengujian klaim email.',
+            'amount' => 250000,
+            'fee_bearer' => 'buyer',
+            'buyer_name' => 'Buyer Updated',
+            'buyer_email' => $targetEmail,
+            'approval_deadline' => now()->addDays(2)->format('Y-m-d\TH:i'),
+            'payment_deadline' => now()->addDays(4)->format('Y-m-d\TH:i'),
+        ])
+        ->assertRedirect();
+
+    $secondTx = Transaction::query()->where('title', 'Transaksi Baru Untuk Buyer')->firstOrFail();
+    expect($secondTx->buyer_id)->toBe($buyer->id);
 });
 
 test('desktop sidebar and mobile drawer share synchronized role navigation and internal views avoid light-mode classes', function (): void {

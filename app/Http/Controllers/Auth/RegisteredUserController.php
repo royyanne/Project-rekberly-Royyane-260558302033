@@ -7,7 +7,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
 use App\Support\PhoneNumber;
-use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -38,13 +37,11 @@ class RegisteredUserController extends Controller
             'is_active' => true,
         ])->save();
 
-        event(new Registered($user));
-
         Auth::login($user);
 
         $request->session()->regenerate();
 
         return redirect()->route($user->role->dashboardRoute())
-            ->with('success', 'Akun REKBERLY Anda berhasil dibuat. Silakan cek email Anda untuk memverifikasi alamat email.');
+            ->with('success', 'Akun REKBERLY Anda berhasil dibuat.');
     }
 }

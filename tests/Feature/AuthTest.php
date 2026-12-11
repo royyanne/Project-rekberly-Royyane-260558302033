@@ -214,7 +214,7 @@ test('password change and password reset invalidate other database sessions and 
     expect(DB::table('sessions')->where('id', 'attacker-session-before-reset')->exists())->toBeFalse();
 });
 
-test('email change and bank account mutations require current password and verified email', function (): void {
+test('email change and bank account mutations require current password without email verification gate', function (): void {
     $verified = User::factory()->seller()->create(['email' => 'verified.seller@example.com']);
     $unverified = User::factory()->seller()->unverified()->create(['email' => 'unverified.seller@example.com']);
 
@@ -248,10 +248,10 @@ test('email change and bank account mutations require current password and verif
         ->delete(route('profile.bank-accounts.destroy', $account))
         ->assertSessionHasErrors('current_password');
 
-    // Unverified seller is redirected to verification notice on transaction create & bank account routes
+    // Seller without email_verified_at can access transaction create & bank account routes directly
     $this->actingAs($unverified)
         ->get(route('seller.transactions.create'))
-        ->assertRedirect(route('verification.notice'));
+        ->assertOk();
 
     $this->actingAs($unverified)
         ->post(route('profile.bank-accounts.store'), [
@@ -260,7 +260,8 @@ test('email change and bank account mutations require current password and verif
             'account_number' => '1234567890',
             'account_holder_name' => $unverified->name,
         ])
-        ->assertRedirect(route('verification.notice'));
+        ->assertRedirect()
+        ->assertSessionHas('success');
 });
 
 test('blocking a user invalidates sessions and blocked user accessing invitation token is logged out', function (): void {

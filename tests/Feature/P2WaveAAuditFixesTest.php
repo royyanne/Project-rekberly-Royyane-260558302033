@@ -147,7 +147,7 @@ test('BUG-09: buyer transaction history includes verified email-matched historic
     $this->actingAs($unverifiedBuyer)
         ->get(route('buyer.transactions.history'))
         ->assertOk()
-        ->assertDontSee($unverifiedHistoryTx->code);
+        ->assertSee($unverifiedHistoryTx->code);
 });
 
 test('Partial Refund: validates split amount, creates buyer refund & seller payout, and completes to REFUNDED', function () {
