@@ -11,6 +11,9 @@
     $isEscrowHeld = in_array($statusValue, ['PAID', 'PROCESSING', 'SHIPPED', 'DISPUTED', 'REFUND_PENDING'], true);
 @endphp
 
+<!-- 0. Authoritative Connection & Sync Guard -->
+<x-transaction-sync-guard :transaction="$transaction" />
+
 <!-- 1. Top Status Stepper Bar (4 Tahap Horizontal) -->
 <x-transaction-stepper :transaction="$transaction" />
 

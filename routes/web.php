@@ -17,6 +17,7 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Buyer\DashboardController as BuyerDashboardController;
 use App\Http\Controllers\Buyer\TransactionController as BuyerTransactionController;
+use App\Http\Controllers\ConnectionSyncController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DisputeController;
 use App\Http\Controllers\NotificationController;
@@ -40,6 +41,13 @@ Route::get('/kontak', [PublicPageController::class, 'contact'])->name('contact')
 Route::get('/syarat-ketentuan', [PublicPageController::class, 'terms'])->name('terms');
 Route::get('/kebijakan-privasi', [PublicPageController::class, 'privacy'])->name('privacy');
 Route::get('/ruang-transaksi', [PublicPageController::class, 'transactionRoom'])->name('transaction-room.preview');
+
+// Connection Health, PWA Offline & Server Error Pages
+Route::get('/health/ping', [ConnectionSyncController::class, 'ping'])
+    ->middleware('throttle:120,1')
+    ->name('health.ping');
+Route::get('/offline', [ConnectionSyncController::class, 'offline'])->name('offline');
+Route::get('/server-error', [ConnectionSyncController::class, 'serverError'])->name('server.error');
 
 // Payment Webhook (External / Sandbox)
 Route::post('/webhooks/payment/{provider}', [WebhookController::class, 'handle'])
@@ -76,6 +84,14 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
+
+    // Authoritative Transaction Status Sync (Buyer, Seller, Admin)
+    Route::get('/sync/transactions', [ConnectionSyncController::class, 'transactionsBatch'])
+        ->middleware('throttle:60,1')
+        ->name('sync.transactions.batch');
+    Route::get('/sync/transactions/{transaction}', [ConnectionSyncController::class, 'transactionStatus'])
+        ->middleware('throttle:60,1')
+        ->name('sync.transactions.show');
 
     // Profile & Bank Accounts
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -121,7 +137,7 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::get('/disputes', [DisputeController::class, 'index'])->name('disputes.index');
     Route::get('/transactions/{transaction}/dispute/create', [DisputeController::class, 'create'])->name('disputes.create');
     Route::post('/transactions/{transaction}/dispute', [DisputeController::class, 'store'])
-        ->middleware('throttle:15,1')
+        ->middleware(['throttle:15,1', 'idempotent'])
         ->name('disputes.store');
     Route::get('/disputes/{dispute}', [DisputeController::class, 'show'])->name('disputes.show');
     Route::post('/disputes/{dispute}/messages', [DisputeController::class, 'storeMessage'])
@@ -142,16 +158,37 @@ Route::middleware(['auth', 'active'])->group(function (): void {
         Route::get('/dashboard', SellerDashboardController::class)->name('dashboard');
         Route::get('/transactions', [SellerTransactionController::class, 'index'])->name('transactions.index');
         Route::get('/transactions/create', [SellerTransactionController::class, 'create'])->name('transactions.create');
-        Route::post('/transactions', [SellerTransactionController::class, 'store'])->name('transactions.store');
+        Route::post('/transactions', [SellerTransactionController::class, 'store'])
+            ->middleware('idempotent')
+            ->name('transactions.store');
         Route::get('/transactions/history', [SellerTransactionController::class, 'history'])->name('transactions.history');
         Route::get('/transactions/{transaction}', [SellerTransactionController::class, 'show'])->name('transactions.show');
-        Route::post('/transactions/{transaction}/process', [SellerTransactionController::class, 'startProcessing'])->name('transactions.process');
+        Route::post('/transactions/{transaction}/process', [SellerTransactionController::class, 'startProcessing'])
+            ->middleware('idempotent')
+            ->name('transactions.process');
+        Route::post('/transactions/{transaction}/reject-paid', [SellerTransactionController::class, 'rejectPaidOrder'])
+            ->middleware(['throttle:10,1', 'idempotent'])
+            ->name('transactions.reject-paid');
         Route::post('/transactions/{transaction}/shipment', [SellerTransactionController::class, 'storeShipment'])
-            ->middleware('throttle:15,1')
+            ->middleware(['throttle:15,1', 'idempotent'])
             ->name('transactions.shipment.store');
-        Route::post('/transactions/{transaction}/cancel', [SellerTransactionController::class, 'cancel'])->name('transactions.cancel');
+        Route::put('/transactions/{transaction}/shipment', [SellerTransactionController::class, 'updateShipment'])
+            ->middleware(['throttle:15,1', 'idempotent'])
+            ->name('transactions.shipment.update');
+        Route::post('/transactions/{transaction}/cancel', [SellerTransactionController::class, 'cancel'])
+            ->middleware('idempotent')
+            ->name('transactions.cancel');
+        Route::post('/disputes/{dispute}/accept', [DisputeController::class, 'acceptBySeller'])
+            ->middleware(['throttle:15,1', 'idempotent'])
+            ->name('disputes.accept');
         Route::get('/payouts', [PayoutController::class, 'index'])->name('payouts.index');
         Route::get('/payouts/{payout}/proof', [PayoutController::class, 'proof'])->name('payouts.proof');
+        Route::post('/payouts/{payout}/confirm', [PayoutController::class, 'confirmReceipt'])
+            ->middleware(['throttle:15,1', 'idempotent'])
+            ->name('payouts.confirm');
+        Route::post('/payouts/{payout}/report', [PayoutController::class, 'reportIssue'])
+            ->middleware(['throttle:10,1', 'idempotent'])
+            ->name('payouts.report');
     });
 
     // Buyer Routes
@@ -162,16 +199,28 @@ Route::middleware(['auth', 'active'])->group(function (): void {
         Route::get('/transactions', [BuyerTransactionController::class, 'index'])->name('transactions.index');
         Route::get('/transactions/history', [BuyerTransactionController::class, 'history'])->name('transactions.history');
         Route::get('/transactions/{transaction}', [BuyerTransactionController::class, 'show'])->name('transactions.show');
-        Route::post('/transactions/{transaction}/approve', [BuyerTransactionController::class, 'approve'])->name('transactions.approve');
-        Route::post('/transactions/{transaction}/reject', [BuyerTransactionController::class, 'reject'])->name('transactions.reject');
+        Route::post('/transactions/{transaction}/approve', [BuyerTransactionController::class, 'approve'])
+            ->middleware('idempotent')
+            ->name('transactions.approve');
+        Route::post('/transactions/{transaction}/reject', [BuyerTransactionController::class, 'reject'])
+            ->middleware('idempotent')
+            ->name('transactions.reject');
         Route::get('/transactions/{transaction}/pay', [BuyerTransactionController::class, 'paymentPage'])->name('transactions.pay');
         Route::post('/transactions/{transaction}/pay/upload-proof', [BuyerTransactionController::class, 'uploadProof'])
-            ->middleware('throttle:15,1')
+            ->middleware(['throttle:15,1', 'idempotent'])
             ->name('transactions.pay.upload-proof');
-        Route::post('/transactions/{transaction}/pay/simulate', [BuyerTransactionController::class, 'simulatePayment'])->name('transactions.pay.simulate');
-        Route::post('/transactions/{transaction}/confirm', [BuyerTransactionController::class, 'confirmReceipt'])->name('transactions.confirm');
-        Route::post('/transactions/{transaction}/review', [BuyerTransactionController::class, 'storeReview'])->name('transactions.reviews.store');
-        Route::post('/disputes/{dispute}/cancel', [DisputeController::class, 'cancelByBuyer'])->name('disputes.cancel');
+        Route::post('/transactions/{transaction}/pay/simulate', [BuyerTransactionController::class, 'simulatePayment'])
+            ->middleware('idempotent')
+            ->name('transactions.pay.simulate');
+        Route::post('/transactions/{transaction}/confirm', [BuyerTransactionController::class, 'confirmReceipt'])
+            ->middleware('idempotent')
+            ->name('transactions.confirm');
+        Route::post('/transactions/{transaction}/review', [BuyerTransactionController::class, 'storeReview'])
+            ->middleware('idempotent')
+            ->name('transactions.reviews.store');
+        Route::post('/disputes/{dispute}/cancel', [DisputeController::class, 'cancelByBuyer'])
+            ->middleware('idempotent')
+            ->name('disputes.cancel');
         Route::get('/refunds', [PayoutController::class, 'index'])->name('refunds.index');
         Route::get('/payouts', [PayoutController::class, 'index'])->name('payouts.index');
         Route::get('/payouts/{payout}/proof', [PayoutController::class, 'proof'])->name('payouts.proof');
@@ -187,18 +236,26 @@ Route::middleware(['auth', 'active'])->group(function (): void {
         Route::get('/transactions', [AdminTransactionController::class, 'index'])->name('transactions.index');
         Route::get('/transactions/export', [AdminTransactionController::class, 'export'])->name('transactions.export');
         Route::get('/transactions/{transaction}', [AdminTransactionController::class, 'show'])->name('transactions.show');
-        Route::post('/transactions/{transaction}/cancel', [AdminTransactionController::class, 'cancel'])->name('transactions.cancel');
+        Route::post('/transactions/{transaction}/cancel', [AdminTransactionController::class, 'cancel'])
+            ->middleware('idempotent')
+            ->name('transactions.cancel');
         Route::get('/payments', [AdminPaymentController::class, 'index'])->name('payments.index');
-        Route::post('/payments/{payment}/approve', [AdminPaymentController::class, 'approve'])->name('payments.approve');
-        Route::post('/payments/{payment}/reject', [AdminPaymentController::class, 'reject'])->name('payments.reject');
+        Route::post('/payments/{payment}/approve', [AdminPaymentController::class, 'approve'])
+            ->middleware('idempotent')
+            ->name('payments.approve');
+        Route::post('/payments/{payment}/reject', [AdminPaymentController::class, 'reject'])
+            ->middleware('idempotent')
+            ->name('payments.reject');
         Route::get('/payouts', [AdminPayoutController::class, 'index'])->name('payouts.index');
         Route::post('/payouts/{payout}/process', [AdminPayoutController::class, 'process'])
-            ->middleware('throttle:30,1')
+            ->middleware(['throttle:30,1', 'idempotent'])
             ->name('payouts.process');
         Route::get('/payouts/{payout}/proof', [AdminPayoutController::class, 'proof'])->name('payouts.proof');
         Route::get('/disputes', [AdminDisputeController::class, 'index'])->name('disputes.index');
         Route::get('/disputes/{dispute}', [AdminDisputeController::class, 'show'])->name('disputes.show');
-        Route::post('/disputes/{dispute}/resolve', [AdminDisputeController::class, 'resolve'])->name('disputes.resolve');
+        Route::post('/disputes/{dispute}/resolve', [AdminDisputeController::class, 'resolve'])
+            ->middleware('idempotent')
+            ->name('disputes.resolve');
         Route::get('/audit-logs', [AdminAuditLogController::class, 'index'])->name('audit-logs.index');
         Route::get('/support-chats', [AdminSupportChatController::class, 'index'])->name('support-chats.index');
         Route::get('/support-chats/{user}/messages', [AdminSupportChatController::class, 'messages'])->name('support-chats.messages');

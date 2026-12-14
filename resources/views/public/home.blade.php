@@ -7,6 +7,7 @@
     <title>REKBERLY — Transaksi Game & Jasa Digital, Dijamin 100% Aman</title>
     <meta name="description" content="REKBERLY adalah platform rekening bersama (escrow) untuk transaksi game dan jasa digital. Transaksi nyaman, dana aman ditahan, verifikasi QRIS, dan mediasi sengketa transparan.">
     <meta name="theme-color" content="#060B14">
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta property="og:type" content="website">
     <meta property="og:title" content="REKBERLY — Transaksi Game & Jasa Digital, Dijamin 100% Aman">
@@ -25,6 +26,7 @@
     @vite(['resources/css/app.css'])
     <link rel="stylesheet" href="{{ asset('css/mecha-hud.css') }}?v={{ filemtime(public_path('css/mecha-hud.css')) }}">
     <script defer src="{{ asset('js/mecha-hud.js') }}?v={{ filemtime(public_path('js/mecha-hud.js')) }}"></script>
+    <script defer src="{{ asset('js/connection-manager.js') }}?v={{ filemtime(public_path('js/connection-manager.js')) }}"></script>
     <script type="application/ld+json">
         {
             "@@context": "https://schema.org",
@@ -37,7 +39,7 @@
         }
     </script>
 </head>
-<body class="hud-public cyber-grid-bg min-h-screen text-[#F8FAFC] font-inter antialiased overflow-x-hidden selection:bg-cyan-500/30 selection:text-cyan-200">
+<body class="hud-public cyber-grid-bg min-h-screen text-[#F8FAFC] font-inter antialiased overflow-x-hidden selection:bg-cyan-500/30 selection:text-cyan-200" data-authenticated="{{ auth()->check() ? 'true' : 'false' }}">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-cyan-500 focus:text-slate-950 focus:font-bold focus:text-xs">Lewati ke konten utama</a>
 
     <!-- Animated Cyber Grid Pattern -->
@@ -68,6 +70,20 @@
 
                 <!-- Right: Auth Buttons -->
                 <div class="hidden md:flex items-center gap-3 shrink-0">
+                    <button
+                        type="button"
+                        onclick="window.RekberlyConnection?.checkNow()"
+                        data-connection-indicator
+                        data-indicator-variant="pill"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 transition-colors"
+                        title="Terhubung ke server REKBERLY"
+                    >
+                        <span class="relative flex h-2 w-2 shrink-0">
+                            <span data-connection-ping class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
+                            <span data-connection-dot class="relative inline-flex rounded-full h-2 w-2 bg-[#10B981] shadow-[0_0_8px_#10B981]"></span>
+                        </span>
+                        <span data-connection-label>Online</span>
+                    </button>
                     @auth
                         <a href="{{ route('dashboard') }}" class="hud-btn px-5 py-2.5 bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 text-sm font-extrabold shadow-[0_0_24px_-4px_rgba(0,240,255,0.65)] hover:brightness-110 transition-all">
                             Dashboard

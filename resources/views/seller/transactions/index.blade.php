@@ -36,12 +36,12 @@
                 </thead>
                 <tbody class="divide-y divide-cyan-500/15">
                     @forelse($transactions as $tx)
-                        <tr class="transition-colors">
+                        <tr class="transition-colors" data-sync-tx-row="{{ $tx->id }}" data-sync-status="{{ $tx->status->value }}">
                             <td class="px-6 py-3.5 font-mono text-xs font-semibold text-cyan-400">{{ $tx->code }}</td>
                             <td class="px-6 py-3.5 font-medium text-slate-100">{{ $tx->title }}</td>
                             <td class="px-6 py-3.5 text-slate-300">{{ $tx->buyer_name }}<br><span class="text-xs text-slate-400">{{ $tx->buyer_email }}</span></td>
                             <td class="px-6 py-3.5 font-semibold text-slate-100 tabular-nums">{{ $tx->formattedTotalAmount() }}</td>
-                            <td class="px-6 py-3.5"><x-status-badge :status="$tx->status" /></td>
+                            <td class="px-6 py-3.5"><div data-sync-status-badge><x-status-badge :status="$tx->status" /></div></td>
                             <td class="px-6 py-3.5 text-right space-x-2">
                                 <a href="{{ route('seller.transactions.create', ['title' => $tx->title, 'description' => $tx->description, 'amount' => (int) round((float) $tx->amount), 'fee_bearer' => $tx->resolvedFeeBearer()]) }}" class="text-emerald-400 font-semibold hover:underline">Buat Ulang</a>
                                 <a href="{{ route('seller.transactions.show', $tx) }}" class="text-cyan-400 font-semibold hover:underline">Detail</a>

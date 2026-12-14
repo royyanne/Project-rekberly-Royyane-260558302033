@@ -20,6 +20,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'proof_path',
     'processed_by',
     'processed_at',
+    'recipient_confirmed_at',
+    'recipient_confirmation_notes',
+    'recipient_reported_at',
+    'recipient_report_reason',
 ])]
 class Payout extends Model
 {
@@ -33,6 +37,8 @@ class Payout extends Model
             'type' => PayoutType::class,
             'status' => PayoutStatus::class,
             'processed_at' => 'datetime',
+            'recipient_confirmed_at' => 'datetime',
+            'recipient_reported_at' => 'datetime',
         ];
     }
 
@@ -59,5 +65,15 @@ class Payout extends Model
     public function formattedAmount(): string
     {
         return 'Rp '.number_format((float) $this->amount, 0, ',', '.');
+    }
+
+    public function isConfirmedByRecipient(): bool
+    {
+        return $this->recipient_confirmed_at !== null;
+    }
+
+    public function isReportedByRecipient(): bool
+    {
+        return $this->recipient_reported_at !== null && $this->recipient_confirmed_at === null;
     }
 }

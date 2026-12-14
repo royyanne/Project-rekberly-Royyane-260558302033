@@ -110,7 +110,7 @@
                             default => 'hud-bar-fill',
                         };
                     @endphp
-                    <div class="hud-card animate-hud-boot p-5 flex flex-col justify-between gap-4 hover:-translate-y-0.5">
+                    <div class="hud-card animate-hud-boot p-5 flex flex-col justify-between gap-4 hover:-translate-y-0.5" data-sync-tx-row="{{ $tx->id }}" data-sync-status="{{ $tx->status->value }}">
                         <div class="space-y-3">
                             <div class="flex items-start justify-between gap-2">
                                 <div>
@@ -118,7 +118,7 @@
                                     <h4 class="font-bold text-[#F8FAFC] mt-0.5">{{ $tx->title }}</h4>
                                     <p class="text-xs text-[#94A3B8] mt-0.5">Penjual: {{ $tx->seller->name }}</p>
                                 </div>
-                                <x-status-badge :status="$tx->status" />
+                                <div data-sync-status-badge><x-status-badge :status="$tx->status" /></div>
                             </div>
 
                             <div class="space-y-1">

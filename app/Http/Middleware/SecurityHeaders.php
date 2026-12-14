@@ -116,6 +116,8 @@ class SecurityHeaders
             'font-src '.implode(' ', $fontSources),
             "img-src 'self' data: blob: https:",
             'connect-src '.implode(' ', $connectSources),
+            "worker-src 'self'",
+            "manifest-src 'self'",
             "frame-src 'self' https://app.sandbox.midtrans.com https://app.midtrans.com",
         ];
 

@@ -33,7 +33,9 @@
 
             @if($dispute->resolution_decision)
                 <div class="p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-sm space-y-2">
-                    <p class="font-bold text-emerald-300">Keputusan Admin ({{ $dispute->status->label() }})</p>
+                    <p class="font-bold text-emerald-300">
+                        Keputusan {{ $dispute->resolver?->isSeller() ? 'Penjual' : ($dispute->resolver?->isBuyer() ? 'Pembeli' : 'Admin') }} ({{ $dispute->status->label() }})
+                    </p>
                     @if($dispute->buyer_refund_amount !== null && $dispute->seller_payout_amount !== null)
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                             <div class="p-2.5 rounded-lg bg-slate-950/70 border border-cyan-500/25">
@@ -123,6 +125,41 @@
                                     </button>
                                 </form>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            @endcan
+
+            @can('acceptBySeller', $dispute)
+                <div x-data="{ acceptRefundOpen: false }" class="pt-4 border-t border-slate-800 space-y-2.5">
+                    <p class="text-xs text-slate-400">Sepakat mengembalikan dana ke Pembeli? Anda dapat menyetujui refund secara langsung tanpa menunggu mediasi Admin.</p>
+                    <button
+                        type="button"
+                        @click="acceptRefundOpen = true"
+                        class="w-full px-4 py-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 text-xs font-bold hover:bg-emerald-500/25 transition"
+                    >
+                        Setujui Refund Pembeli
+                    </button>
+
+                    <div x-show="acceptRefundOpen" x-cloak class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+                        <div class="hud-card hud-modal-panel max-w-md w-full p-6 space-y-4">
+                            <h4 class="text-base font-extrabold text-emerald-300">Setujui Pengajuan Refund?</h4>
+                            <p class="text-xs text-[#94A3B8] leading-relaxed">
+                                Dengan menyetujui, sengketa transaksi <strong class="font-mono text-[#00F0FF]">{{ $dispute->transaction->code }}</strong> akan selesai memihak Pembeli dan dana sebesar <strong class="text-white">{{ $dispute->transaction->formattedTotalAmount() }}</strong> otomatis masuk antrean pengembalian (refund).
+                            </p>
+                            <form method="POST" action="{{ route('seller.disputes.accept', $dispute) }}" class="space-y-3">
+                                @csrf
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-300 mb-1">Catatan Penjual (Opsional)</label>
+                                    <textarea name="seller_notes" rows="2" placeholder="Contoh: Mohon maaf atas ketidaknyamanannya, saya setuju refund penuh." class="w-full rounded-xl border border-slate-700 bg-[#090D16] text-slate-100 px-3 py-2 text-xs"></textarea>
+                                </div>
+                                <div class="flex justify-end gap-2 pt-1">
+                                    <button type="button" @click="acceptRefundOpen = false" class="px-4 py-2 rounded-xl border border-cyan-500/30 text-xs font-semibold text-[#94A3B8] hover:text-[#F8FAFC]">Batal</button>
+                                    <button type="submit" class="hud-btn px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold hover:brightness-110">
+                                        Ya, Setujui Refund
+                                    </button>
+                                </div>
+                            </form>
                         </div>
                     </div>
                 </div>

@@ -4,6 +4,8 @@
 @section('header', "Detail Transaksi {$transaction->code}")
 
 @section('content')
+<x-transaction-sync-guard :transaction="$transaction" />
+
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div class="lg:col-span-2 space-y-6">
         <div class="hud-card p-6 space-y-4">

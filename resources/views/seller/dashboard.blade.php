@@ -62,12 +62,12 @@
                 </thead>
                 <tbody class="divide-y divide-cyan-500/15">
                     @forelse($recentTransactions as $tx)
-                        <tr>
+                        <tr data-sync-tx-row="{{ $tx->id }}" data-sync-status="{{ $tx->status->value }}">
                             <td class="px-6 py-3.5 font-mono text-xs font-semibold text-[#00F0FF]">{{ $tx->code }}</td>
                             <td class="px-6 py-3.5 font-medium text-[#F8FAFC]">{{ $tx->title }}</td>
                             <td class="px-6 py-3.5 text-[#94A3B8]">{{ $tx->buyer_name }}</td>
                             <td class="px-6 py-3.5 font-semibold tabular-nums text-[#F8FAFC]">{{ $tx->formattedTotalAmount() }}</td>
-                            <td class="px-6 py-3.5"><x-status-badge :status="$tx->status" /></td>
+                            <td class="px-6 py-3.5"><div data-sync-status-badge><x-status-badge :status="$tx->status" /></div></td>
                             <td class="px-6 py-3.5 text-right">
                                 <a href="{{ route('seller.transactions.show', $tx) }}" class="hud-action-btn inline-flex items-center px-3 py-1 rounded-lg border border-cyan-500/35 bg-cyan-500/10 text-[#00F0FF] text-xs font-semibold transition">Detail</a>
                             </td>

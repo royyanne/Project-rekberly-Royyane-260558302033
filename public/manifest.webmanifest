@@ -1,0 +1,32 @@
+{
+    "name": "REKBERLY — Platform Rekening Bersama Aman",
+    "short_name": "REKBERLY",
+    "description": "Transaksi Nyaman, Semua Jadi Aman. Platform rekening bersama (escrow) terstruktur, transparan, dan terdokumentasi.",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#060B14",
+    "theme_color": "#060B14",
+    "lang": "id",
+    "categories": ["finance", "business"],
+    "icons": [
+        {
+            "src": "/apple-touch-icon.png",
+            "sizes": "180x180",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/images/rekberly-mark.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/favicon-32x32.png",
+            "sizes": "32x32",
+            "type": "image/png"
+        }
+    ]
+}

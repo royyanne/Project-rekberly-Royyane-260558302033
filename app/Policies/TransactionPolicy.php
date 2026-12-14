@@ -59,6 +59,21 @@ class TransactionPolicy
             && in_array($transaction->status, [TransactionStatus::Paid, TransactionStatus::Processing], true);
     }
 
+    public function rejectPaidOrder(User $user, Transaction $transaction): bool
+    {
+        return $user->isSeller()
+            && $transaction->seller_id === $user->id
+            && in_array($transaction->status, [TransactionStatus::Paid, TransactionStatus::Processing], true);
+    }
+
+    public function updateShipment(User $user, Transaction $transaction): bool
+    {
+        return $user->isSeller()
+            && $transaction->seller_id === $user->id
+            && $transaction->status === TransactionStatus::Shipped
+            && $transaction->shipment !== null;
+    }
+
     public function confirmReceipt(User $user, Transaction $transaction): bool
     {
         return $user->isBuyer()

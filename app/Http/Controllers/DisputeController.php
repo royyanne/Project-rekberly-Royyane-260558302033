@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\DisputeStatus;
+use App\Enums\PayoutType;
 use App\Enums\TransactionStatus;
 use App\Http\Requests\Dispute\StoreDisputeMessageRequest;
 use App\Http\Requests\Dispute\StoreDisputeRequest;
@@ -13,6 +14,7 @@ use App\Models\Transaction;
 use App\Models\TransactionMessage;
 use App\Models\User;
 use App\Services\NotificationService;
+use App\Services\PayoutService;
 use App\Services\TransactionStatusService;
 use DomainException;
 use Illuminate\Http\RedirectResponse;
@@ -30,6 +32,7 @@ class DisputeController extends Controller
     public function __construct(
         public TransactionStatusService $statusService,
         public NotificationService $notificationService,
+        public PayoutService $payoutService,
     ) {}
 
     public function index(Request $request): View
@@ -313,5 +316,101 @@ class DisputeController extends Controller
 
         return redirect()->route('buyer.transactions.show', $transaction)
             ->with('success', 'Pengajuan refund berhasil dibatalkan dan transaksi kembali dilanjutkan.');
+    }
+
+    public function acceptBySeller(Request $request, Dispute $dispute): RedirectResponse
+    {
+        Gate::authorize('acceptBySeller', $dispute);
+
+        $validated = $request->validate([
+            'seller_notes' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        $seller = $request->user();
+        $sellerNotes = trim((string) ($validated['seller_notes'] ?? ''));
+        $decisionText = $sellerNotes !== ''
+            ? "Pengajuan refund disetujui langsung oleh Penjual. Catatan penjual: {$sellerNotes}"
+            : 'Pengajuan refund disetujui langsung oleh Penjual.';
+
+        try {
+            $transaction = DB::transaction(function () use ($dispute, $seller, $decisionText): Transaction {
+                /** @var Dispute $lockedDispute */
+                $lockedDispute = Dispute::query()
+                    ->whereKey($dispute->id)
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                if ($lockedDispute->status->isResolved()) {
+                    throw new DomainException('Pengajuan refund ini sudah berstatus final dan tidak dapat diubah.');
+                }
+
+                /** @var Transaction $tx */
+                $tx = $lockedDispute->transaction()
+                    ->with(['buyer', 'seller'])
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                if ($tx->status !== TransactionStatus::Disputed) {
+                    throw new DomainException('Transaksi tidak dalam status sengketa/pengajuan refund.');
+                }
+
+                $lockedDispute->update([
+                    'status' => DisputeStatus::ResolvedBuyer,
+                    'resolution_decision' => $decisionText,
+                    'resolved_by' => $seller->id,
+                    'resolved_at' => now(),
+                ]);
+
+                $updatedTx = $this->statusService->transition(
+                    $tx,
+                    TransactionStatus::RefundPending,
+                    $seller,
+                    $decisionText,
+                    [],
+                    ['dispute_id' => $lockedDispute->id, 'accepted_by_seller' => true],
+                );
+
+                $this->payoutService->createForTransaction($updatedTx, PayoutType::Refund);
+
+                DisputeMessage::create([
+                    'dispute_id' => $lockedDispute->id,
+                    'user_id' => $seller->id,
+                    'message' => $decisionText,
+                ]);
+
+                TransactionMessage::create([
+                    'transaction_id' => $tx->id,
+                    'user_id' => $seller->id,
+                    'message' => $decisionText,
+                ]);
+
+                return $updatedTx->loadMissing(['buyer', 'seller']);
+            });
+        } catch (DomainException $exception) {
+            return back()->withErrors(['status' => $exception->getMessage()]);
+        }
+
+        $recipients = collect([$transaction->buyer])
+            ->merge(User::query()->where('role', 'admin')->get())
+            ->filter()
+            ->unique('id');
+
+        foreach ($recipients as $recipient) {
+            $url = $recipient->isAdmin()
+                ? route('admin.payouts.index')
+                : route('disputes.show', $dispute);
+
+            $this->notificationService->send(
+                $recipient,
+                'dispute_accepted_by_seller',
+                'Pengajuan Refund Disetujui Penjual',
+                "Penjual {$seller->name} menyetujui pengajuan refund pada transaksi {$transaction->code}. Dana kini masuk antrean pengembalian (REFUND_PENDING).",
+                $url,
+                ['dispute_id' => $dispute->id, 'transaction_id' => $transaction->id],
+            );
+        }
+
+        return redirect()->route('disputes.show', $dispute)
+            ->with('success', 'Pengajuan refund berhasil disetujui. Dana pembeli otomatis masuk antrean pengembalian (REFUND_PENDING).');
     }
 }

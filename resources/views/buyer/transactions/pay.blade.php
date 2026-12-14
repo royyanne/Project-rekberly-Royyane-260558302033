@@ -5,6 +5,8 @@
 
 @section('content')
 <div class="max-w-2xl mx-auto space-y-6">
+    <x-transaction-sync-guard :transaction="$transaction" />
+
     <!-- Digital Receipt HUD Card -->
     <div class="hud-card animate-hud-boot overflow-hidden">
         <div class="bg-gradient-to-r from-[#08152E] via-[#0E244D] to-[#08152E] border-b border-cyan-500/25 px-6 py-5 text-[#F8FAFC] flex items-center justify-between">

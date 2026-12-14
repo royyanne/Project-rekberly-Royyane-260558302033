@@ -112,12 +112,12 @@
                         <th class="px-6 py-3">Nominal</th>
                         <th class="px-6 py-3">Status</th>
                         <th class="px-6 py-3">Referensi &amp; Waktu</th>
-                        <th class="px-6 py-3 text-right">Bukti</th>
+                        <th class="px-6 py-3 text-right">Bukti &amp; Konfirmasi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-cyan-500/15">
                     @forelse($payouts as $payout)
-                        <tr class="hover:bg-emerald-500/10 transition-colors">
+                        <tr x-data="{ confirmOpen: false, reportOpen: false }" class="hover:bg-emerald-500/10 transition-colors">
                             <td class="px-6 py-3.5 font-mono text-xs font-semibold">
                                 <a href="{{ route('seller.transactions.show', $payout->transaction) }}" class="text-emerald-400 hover:underline">
                                     {{ $payout->transaction->code }}
@@ -133,21 +133,87 @@
                                 @endif
                             </td>
                             <td class="px-6 py-3.5 font-bold text-slate-100 tabular-nums">{{ $payout->formattedAmount() }}</td>
-                            <td class="px-6 py-3.5"><x-status-badge :status="$payout->status" /></td>
+                            <td class="px-6 py-3.5 space-y-1">
+                                <x-status-badge :status="$payout->status" />
+                                @if($payout->isConfirmedByRecipient())
+                                    <p class="text-[11px] font-semibold text-emerald-400">Dikonfirmasi Diterima</p>
+                                @elseif($payout->isReportedByRecipient())
+                                    <p class="text-[11px] font-semibold text-amber-400">Kendala Dilaporkan</p>
+                                @endif
+                            </td>
                             <td class="px-6 py-3.5 text-xs text-slate-300">
                                 @if($payout->reference)
                                     <p class="font-mono font-semibold text-slate-100">{{ $payout->reference }}</p>
                                 @endif
                                 <p>{{ $payout->processed_at ? $payout->processed_at->format('d M Y H:i') : '-' }}</p>
+                                @if($payout->isConfirmedByRecipient())
+                                    <p class="text-[11px] text-emerald-400/90">Diterima: {{ $payout->recipient_confirmed_at->format('d M Y H:i') }}</p>
+                                @elseif($payout->isReportedByRecipient())
+                                    <p class="text-[11px] text-amber-300/90 max-w-[200px] truncate" title="{{ $payout->recipient_report_reason }}">Lapor: {{ $payout->recipient_report_reason }}</p>
+                                @endif
                             </td>
                             <td class="px-6 py-3.5 text-right">
-                                @if($payout->proof_path)
-                                    <a href="{{ route('seller.payouts.proof', $payout) }}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold hover:bg-emerald-500/25">
-                                        Lihat Bukti
-                                    </a>
-                                @else
-                                    <span class="text-xs text-slate-400">Belum tersedia</span>
-                                @endif
+                                <div class="flex flex-wrap items-center justify-end gap-1.5">
+                                    @if($payout->proof_path)
+                                        <a href="{{ route('seller.payouts.proof', $payout) }}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-semibold hover:bg-cyan-500/25">
+                                            Bukti
+                                        </a>
+                                    @else
+                                        <span class="text-xs text-slate-400">Belum tersedia</span>
+                                    @endif
+
+                                    @can('confirmReceipt', $payout)
+                                        <button type="button" @click="confirmOpen = true" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-500 transition">
+                                            Konfirmasi Diterima
+                                        </button>
+                                    @endcan
+
+                                    @can('reportIssue', $payout)
+                                        <button type="button" @click="reportOpen = true" class="px-2.5 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-300 text-xs font-semibold hover:bg-amber-500/20 transition">
+                                            Lapor Kendala
+                                        </button>
+                                    @endcan
+                                </div>
+
+                                @can('confirmReceipt', $payout)
+                                    <div x-show="confirmOpen" x-cloak class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 text-left">
+                                        <div class="hud-card hud-modal-panel max-w-md w-full p-6 space-y-4">
+                                            <h4 class="text-base font-extrabold text-emerald-300">Konfirmasi Dana Diterima</h4>
+                                            <p class="text-xs text-slate-300">Konfirmasi bahwa dana sebesar <strong>{{ $payout->formattedAmount() }}</strong> ({{ $payout->transaction->code }}) sudah masuk ke rekening Anda.</p>
+                                            <form method="POST" action="{{ route('seller.payouts.confirm', $payout) }}" class="space-y-3">
+                                                @csrf
+                                                <div>
+                                                    <label class="block text-xs font-medium text-slate-300 mb-1">Catatan (Opsional)</label>
+                                                    <input name="notes" type="text" placeholder="Dana sudah masuk dengan sesuai" class="w-full rounded-xl border border-slate-700 bg-[#090D16] text-slate-100 px-3 py-2 text-xs">
+                                                </div>
+                                                <div class="flex justify-end gap-2">
+                                                    <button type="button" @click="confirmOpen = false" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300">Batal</button>
+                                                    <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-500">Ya, Dana Sudah Masuk</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                @endcan
+
+                                @can('reportIssue', $payout)
+                                    <div x-show="reportOpen" x-cloak class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 text-left">
+                                        <div class="hud-card hud-card-amber hud-modal-panel max-w-md w-full p-6 space-y-4">
+                                            <h4 class="text-base font-extrabold text-amber-300">Laporkan Kendala Pencairan</h4>
+                                            <p class="text-xs text-slate-300">Laporkan kepada Admin jika dana sebesar <strong>{{ $payout->formattedAmount() }}</strong> belum masuk atau tidak sesuai.</p>
+                                            <form method="POST" action="{{ route('seller.payouts.report', $payout) }}" class="space-y-3">
+                                                @csrf
+                                                <div>
+                                                    <label class="block text-xs font-medium text-slate-300 mb-1">Detail Kendala (Wajib, min 10 karakter)</label>
+                                                    <textarea name="reason" rows="3" required minlength="10" placeholder="Jelaskan kendala pencairan yang Anda alami..." class="w-full rounded-xl border border-slate-700 bg-[#090D16] text-slate-100 px-3 py-2 text-xs"></textarea>
+                                                </div>
+                                                <div class="flex justify-end gap-2">
+                                                    <button type="button" @click="reportOpen = false" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300">Batal</button>
+                                                    <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold hover:brightness-110">Kirim Laporan</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                @endcan
                             </td>
                         </tr>
                     @empty

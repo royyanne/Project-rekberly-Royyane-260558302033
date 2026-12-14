@@ -55,10 +55,20 @@
                                 @endif
                             </td>
                             <td class="px-5 py-3.5 font-bold text-slate-100 tabular-nums">{{ $payout->formattedAmount() }}</td>
-                            <td class="px-5 py-3.5">
+                            <td class="px-5 py-3.5 space-y-1">
                                 <x-status-badge :status="$payout->status" />
                                 @if($payout->reference)
                                     <p class="text-[11px] font-mono text-slate-400 mt-1">Ref: {{ $payout->reference }}</p>
+                                @endif
+                                @if($payout->isConfirmedByRecipient())
+                                    <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold">
+                                        Dikonfirmasi Penerima ({{ $payout->recipient_confirmed_at->format('d/m H:i') }})
+                                    </span>
+                                @elseif($payout->isReportedByRecipient())
+                                    <div class="p-1.5 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px]">
+                                        <p class="font-bold">Dilaporkan Belum Masuk</p>
+                                        <p class="text-amber-200/90 mt-0.5">{{ $payout->recipient_report_reason }}</p>
+                                    </div>
                                 @endif
                             </td>
                             <td class="px-5 py-3.5 text-right space-y-2">

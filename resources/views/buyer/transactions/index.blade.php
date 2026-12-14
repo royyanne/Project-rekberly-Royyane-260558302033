@@ -47,14 +47,14 @@
     @else
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             @foreach($transactions as $tx)
-                <div class="hud-card p-5 transition-all flex flex-col justify-between gap-4">
+                <div class="hud-card p-5 transition-all flex flex-col justify-between gap-4" data-sync-tx-row="{{ $tx->id }}" data-sync-status="{{ $tx->status->value }}">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <p class="font-mono text-xs font-semibold text-slate-400">{{ $tx->code }}</p>
                             <h3 class="font-bold text-slate-100 mt-0.5">{{ $tx->title }}</h3>
                             <p class="text-xs text-slate-400 mt-0.5">Penjual: {{ $tx->seller->name }}</p>
                         </div>
-                        <x-status-badge :status="$tx->status" />
+                        <div data-sync-status-badge><x-status-badge :status="$tx->status" /></div>
                     </div>
 
                     @if($tx->status->value === 'WAITING_BUYER')

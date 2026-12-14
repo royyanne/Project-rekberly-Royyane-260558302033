@@ -40,4 +40,16 @@ class DisputePolicy
             && $transaction->status === TransactionStatus::Disputed
             && ! $dispute->status->isResolved();
     }
+
+    public function acceptBySeller(User $user, Dispute $dispute): bool
+    {
+        $transaction = $dispute->transaction;
+
+        return $user->isSeller()
+            && $transaction->seller_id === $user->id
+            && $transaction->buyer_id !== null
+            && $dispute->opened_by !== $user->id
+            && $transaction->status === TransactionStatus::Disputed
+            && ! $dispute->status->isResolved();
+    }
 }
