@@ -79,7 +79,7 @@
                                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
                                 </div>
                                 <p class="font-bold text-[#F8FAFC]">Belum ada transaksi penjualan</p>
-                                <p class="text-xs text-[#94A3B8] mt-1">Mulai buat transaksi rekber pertama Anda untuk dikirimkan ke Pembeli.</p>
+                                <p class="text-xs text-[#94A3B8] mt-1">Mulai buat transaksi CrisPay pertama Anda untuk dikirimkan ke Pembeli.</p>
                             </td>
                         </tr>
                     @endforelse

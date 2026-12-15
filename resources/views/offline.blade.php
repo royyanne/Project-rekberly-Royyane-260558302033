@@ -46,7 +46,7 @@
             <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-4 text-xs text-amber-200 space-y-1.5">
                 <p class="font-bold text-amber-300">Proteksi Keamanan Transaksi Aktif</p>
                 <p class="leading-relaxed">
-                    Demi keamanan dana rekber Anda, data transaksi pribadi tidak disimpan di cache offline dan seluruh tindakan pembayaran atau perubahan status diblokir sampai koneksi terverifikasi kembali oleh server.
+                    Demi keamanan dana CrisPay Anda, data transaksi pribadi tidak disimpan di cache offline dan seluruh tindakan pembayaran atau perubahan status diblokir sampai koneksi terverifikasi kembali oleh server.
                 </p>
             </div>
 

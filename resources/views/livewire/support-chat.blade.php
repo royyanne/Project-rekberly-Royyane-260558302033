@@ -54,7 +54,7 @@
                         <span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-extrabold uppercase">ADMIN</span>
                         <span class="text-[11px] font-semibold text-indigo-300">CrisPay Support</span>
                     </div>
-                    <p>Halo {{ $user->name }}! Ada yang bisa kami bantu terkait transaksi rekber, pembayaran QRIS, atau pencairan dana Anda? Silakan tuliskan pesan di bawah ini.</p>
+                    <p>Halo {{ $user->name }}! Ada yang bisa kami bantu terkait transaksi CrisPay, pembayaran QRIS, atau pencairan dana Anda? Silakan tuliskan pesan di bawah ini.</p>
                 </div>
             </div>
         @endforelse

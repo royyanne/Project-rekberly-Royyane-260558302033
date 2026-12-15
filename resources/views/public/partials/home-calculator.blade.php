@@ -9,7 +9,7 @@
                     Transparansi Biaya
                 </span>
                 <h2 class="font-jakarta text-2xl sm:text-3xl font-extrabold text-white">
-                    Kalkulator Biaya Admin Rekber
+                    Kalkulator Biaya Admin CrisPay
                 </h2>
                 <p class="text-sm text-slate-400 leading-relaxed">
                     Hitung biaya admin CrisPay, total pembayaran pembeli, serta dana bersih yang diterima penjual secara real-time.

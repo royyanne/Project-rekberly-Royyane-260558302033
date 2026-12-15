@@ -42,7 +42,7 @@
                     @php
                         $rawBuyerPhone = preg_replace('/\D+/', '', (string) ($transaction->buyer_phone ?? ''));
                         $waBuyerPhone = str_starts_with($rawBuyerPhone, '0') ? '62'.substr($rawBuyerPhone, 1) : $rawBuyerPhone;
-                        $waInviteText = urlencode("Halo {$transaction->buyer_name}, berikut undangan transaksi rekber CrisPay ({$transaction->code}) untuk {$transaction->title} senilai {$transaction->formattedTotalAmount()}. Silakan tinjau & setujui melalui link berikut: {$transaction->invitationUrl()}");
+                        $waInviteText = urlencode("Halo {$transaction->buyer_name}, berikut undangan transaksi CrisPay ({$transaction->code}) untuk {$transaction->title} senilai {$transaction->formattedTotalAmount()}. Silakan tinjau & setujui melalui link berikut: {$transaction->invitationUrl()}");
                         $waInviteUrl = $waBuyerPhone !== '' ? "https://wa.me/{$waBuyerPhone}?text={$waInviteText}" : "https://wa.me/?text={$waInviteText}";
                     @endphp
                     <a href="{{ $waInviteUrl }}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#10B981] text-slate-950 text-xs font-bold hover:brightness-110 text-center transition">

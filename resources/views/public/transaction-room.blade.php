@@ -121,7 +121,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
                             <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/>
                         </svg>
-                        Diawasi Sistem Rekber
+                        Diawasi Sistem CrisPay
                     </span>
                 </div>
 
@@ -141,7 +141,7 @@
                     <div class="flex flex-col items-start">
                         <div class="max-w-[85%] rounded-2xl rounded-bl-xs px-4 py-2.5 text-sm bg-[#111827] border border-slate-800 text-slate-100">
                             <p class="text-[11px] font-semibold text-cyan-400">@digital_store (Penjual)</p>
-                            <p>Ready kak! Silakan bayar via QRIS dulu, setelah dana ditahan rekber saya langsung kirim data login + email bawaan.</p>
+                            <p>Ready kak! Silakan bayar via QRIS dulu, setelah dana ditahan CrisPay saya langsung kirim data login + email bawaan.</p>
                         </div>
                         <span class="text-[10px] text-slate-400 mt-1 px-1">09:14</span>
                     </div>
@@ -155,7 +155,7 @@
                     <div class="flex flex-col items-start">
                         <div class="max-w-[85%] rounded-2xl rounded-bl-xs px-4 py-2.5 text-sm bg-[#111827] border border-slate-800 text-slate-100">
                             <p class="text-[11px] font-semibold text-cyan-400">@digital_store (Penjual)</p>
-                            <p>Sip, dana sudah masuk rekber. Saya siapkan data akun sekarang ya kak, 5 menit lagi saya kirim di sini.</p>
+                            <p>Sip, dana sudah masuk CrisPay. Saya siapkan data akun sekarang ya kak, 5 menit lagi saya kirim di sini.</p>
                         </div>
                         <span class="text-[10px] text-slate-400 mt-1 px-1">09:21</span>
                     </div>

@@ -163,7 +163,7 @@
                         </h1>
 
                         <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl">
-                            Platform Rekber terpercaya untuk jual beli akun game, item, jasa digital, dan elektronik. Dana pembeli ditahan aman, verifikasi QRIS instan, pencairan cepat.
+                            Platform CrisPay terpercaya untuk jual beli akun game, item, jasa digital, dan elektronik. Dana pembeli ditahan aman, verifikasi QRIS instan, pencairan cepat.
                         </p>
 
                         <!-- Grup Tombol CTA -->
@@ -284,7 +284,7 @@
                                         </svg>
                                     </div>
                                     <div class="flex-1 flex items-center justify-between gap-2">
-                                        <span class="font-bold text-white">3. Dana Ditahan Rekber</span>
+                                        <span class="font-bold text-white">3. Dana Ditahan CrisPay</span>
                                         <span class="text-[11px] font-bold text-[#10B981]">Aktif</span>
                                     </div>
                                 </div>
