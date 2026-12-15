@@ -18,7 +18,6 @@
     <link rel="stylesheet" href="{{ asset('css/mecha-hud.css') }}?v={{ filemtime(public_path('css/mecha-hud.css')) }}">
     <script defer src="{{ asset('js/mecha-hud.js') }}?v={{ filemtime(public_path('js/mecha-hud.js')) }}"></script>
     <script defer src="{{ asset('js/connection-manager.js') }}?v={{ filemtime(public_path('js/connection-manager.js')) }}"></script>
-    @livewireStyles
 </head>
 @php
     $user = auth()->user();
@@ -273,6 +272,5 @@
             });
         });
     </script>
-    @livewireScripts
 </body>
 </html>

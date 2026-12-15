@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'rekberly-v1';
+const CACHE_VERSION = 'rekberly-v2';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PUBLIC_PAGE_CACHE = `${CACHE_VERSION}-public-pages`;
 

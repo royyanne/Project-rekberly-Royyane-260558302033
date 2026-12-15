@@ -50,6 +50,18 @@
                 </p>
             </div>
 
+            <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <p class="text-[11px] font-mono uppercase tracking-wider text-emerald-300">Kontak Darurat Admin</p>
+                    <p class="text-sm font-extrabold text-white tracking-wide mt-0.5">+62 858-9245-6669</p>
+                    <p class="text-xs text-slate-300 mt-0.5">Bisa dihubungi lewat Telepon atau SMS meski tanpa internet.</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="tel:+6285892456669" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold hover:bg-emerald-500/30 transition">Telepon</a>
+                    <a href="sms:+6285892456669" class="px-3.5 py-2 rounded-xl bg-slate-800/90 border border-slate-600/60 text-slate-200 text-xs font-bold hover:bg-slate-700/90 transition">SMS</a>
+                </div>
+            </div>
+
             <div class="flex flex-col sm:flex-row gap-3">
                 <button
                     type="button"

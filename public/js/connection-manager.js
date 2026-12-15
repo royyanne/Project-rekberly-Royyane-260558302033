@@ -17,6 +17,8 @@
     const PING_TIMEOUT_MS = 6000;
     const HEARTBEAT_INTERVAL_MS = 45000;
     const RETRY_DELAYS_MS = [3000, 5000, 8000, 15000];
+    const EMERGENCY_CONTACT_DISPLAY = '+62 858-9245-6669';
+    const EMERGENCY_CONTACT_TEL = '+6285892456669';
 
     const state = {
         status: navigator.onLine ? 'online' : 'offline', // 'online' | 'offline' | 'server_error' | 'reconnecting'
@@ -254,6 +256,19 @@
             );
         }
 
+        const emergencyHtml = opts.showEmergencyContact
+            ? '<div class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="min-w-0">' +
+                    '<p class="text-[10px] font-mono uppercase tracking-wider text-emerald-300">Kontak Darurat Admin</p>' +
+                    '<p class="text-xs font-bold text-white tracking-wide">' + EMERGENCY_CONTACT_DISPLAY + '</p>' +
+                '</div>' +
+                '<div class="flex items-center gap-1.5 shrink-0">' +
+                    '<a href="tel:' + EMERGENCY_CONTACT_TEL + '" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold hover:bg-emerald-500/30 transition">Telepon</a>' +
+                    '<a href="sms:' + EMERGENCY_CONTACT_TEL + '" class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-600/60 text-slate-200 text-[11px] font-bold hover:bg-slate-700/90 transition">SMS</a>' +
+                '</div>' +
+              '</div>'
+            : '';
+
         banner.innerHTML =
             '<div class="rounded-2xl border backdrop-blur-xl p-4 space-y-2.5 ' + styles.wrap + '">' +
                 '<div class="flex items-start justify-between gap-3">' +
@@ -266,6 +281,7 @@
                         : '') +
                 '</div>' +
                 '<p class="text-xs text-slate-300 leading-relaxed" data-banner-msg></p>' +
+                emergencyHtml +
                 (actionsHtml.length > 0 ? '<div class="flex flex-wrap items-center gap-2 pt-0.5">' + actionsHtml.join('') + '</div>' : '') +
             '</div>';
 
@@ -462,7 +478,7 @@
                 'offline',
                 'Koneksi Internet Terputus',
                 'Mode offline aktif. Tindakan transaksi dan pembayaran dikunci sementara untuk melindungi dana Anda. Sistem akan menyambung otomatis saat internet kembali.',
-                { showRetry: true, dismissible: false }
+                { showRetry: true, showEmergencyContact: true, dismissible: false }
             );
             scheduleRetry();
         } else if (nextStatus === 'server_error') {
@@ -472,7 +488,7 @@
                 'server_error',
                 'Server REKBERLY Tidak Dapat Diakses',
                 'Koneksi internet Anda aktif, namun server sedang mengalami gangguan sementara. Status transaksi tidak diubah secara offline dan akan disinkronkan otomatis saat server pulih.',
-                { showRetry: true, showServerPage: true, dismissible: false }
+                { showRetry: true, showServerPage: true, showEmergencyContact: true, dismissible: false }
             );
             scheduleRetry();
         } else if (nextStatus === 'reconnecting') {
