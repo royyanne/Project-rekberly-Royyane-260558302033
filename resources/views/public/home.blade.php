@@ -22,9 +22,9 @@
     <meta name="twitter:description" content="Platform rekening bersama (escrow) terpercaya untuk jual-beli akun game, item digital, dan jasa freelance dengan proteksi dana aman dan verifikasi QRIS.">
     <meta name="twitter:image" content="{{ asset('images/crispay-logo.png') }}?v=5">
     <meta name="robots" content="index, follow">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=5">
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=5">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=5">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=6">
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=6">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=6">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Rajdhani:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -58,7 +58,7 @@
             <div class="flex items-center justify-between h-18 py-3">
                 <!-- Left: Logo -->
                 <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0">
-                    <img src="{{ asset('images/crispay-mark.png') }}?v=5" alt="Logo CrisPay" class="w-10 h-10 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-4px_rgba(6,182,212,0.65)] group-hover:scale-105 transition-transform duration-300">
+                    <img src="{{ asset('images/crispay-mark.png') }}?v=6" alt="Logo CrisPay" class="w-10 h-10 object-contain group-hover:scale-105 transition-transform duration-300">
                     <div>
                         <span class="font-jakarta text-lg font-extrabold tracking-tight text-white block leading-none">CrisPay</span>
                         <span class="hidden sm:block text-[11px] text-slate-400 mt-1 leading-none">Transaksi Nyaman, Semua Jadi Aman.</span>
@@ -426,7 +426,7 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
                 <div class="md:col-span-5 space-y-3">
                     <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
-                        <img src="{{ asset('images/crispay-mark.png') }}?v=5" alt="Logo CrisPay" class="w-8 h-8 rounded-xl object-cover border border-cyan-500/40">
+                        <img src="{{ asset('images/crispay-mark.png') }}?v=6" alt="Logo CrisPay" class="w-8 h-8 object-contain">
                         <span class="font-jakarta text-base font-extrabold text-white tracking-tight">CrisPay</span>
                     </a>
                     <p class="text-xs text-slate-400 leading-relaxed max-w-sm">

@@ -20,9 +20,9 @@
     <meta name="twitter:title" content="@yield('title', 'Dashboard — CrisPay')">
     <meta name="twitter:description" content="@yield('meta_description', 'CrisPay — Platform rekening bersama (escrow) terpercaya untuk transaksi game, produk, dan jasa digital dengan proteksi dana aman dan transparan.')">
     <meta name="twitter:image" content="{{ asset('images/crispay-logo.png') }}?v=5">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=5">
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=5">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=5">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=6">
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=6">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=6">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Rajdhani:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -108,7 +108,7 @@
         <aside class="hidden lg:flex lg:flex-col lg:w-72 bg-[#070D19]/92 backdrop-blur-xl text-[#F8FAFC] border-r border-cyan-500/20 shrink-0 shadow-[4px_0_30px_-10px_rgba(0,240,255,0.18)]">
             <div class="h-16 flex items-center justify-between px-6 border-b border-cyan-500/20">
                 <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                    <img src="{{ asset('images/crispay-mark.png') }}?v=5" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-2px_rgba(0,240,255,0.65)] group-hover:scale-105 transition-transform duration-200">
+                    <img src="{{ asset('images/crispay-mark.png') }}?v=6" alt="Logo CrisPay" class="w-9 h-9 object-contain group-hover:scale-105 transition-transform duration-200">
                     <div>
                         <span class="text-lg font-extrabold tracking-wider text-[#F8FAFC]">CrisPay</span>
                         <span class="block text-[10px] font-mono uppercase tracking-[0.16em] text-[#00F0FF] leading-none">{{ $roleSubLabel }}</span>

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'crispay-v9';
+const CACHE_VERSION = 'crispay-v10';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PUBLIC_PAGE_CACHE = `${CACHE_VERSION}-public-pages`;
 

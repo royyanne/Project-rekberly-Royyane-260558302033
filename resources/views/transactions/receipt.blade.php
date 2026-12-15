@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Struk Transaksi {{ $transaction->code }} — CrisPay</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=5">
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=5">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=5">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=6">
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=6">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=6">
     @vite(['resources/css/app.css'])
     <style>
         @media print {
