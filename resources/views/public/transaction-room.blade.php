@@ -6,7 +6,20 @@
     <title>Ruang Transaksi #RB-20489 — CrisPay</title>
     <meta name="description" content="Pratinjau interaktif Ruang Transaksi Escrow CrisPay dengan pelacakan status, verifikasi pembayaran QRIS, dan obrolan bukti transaksi.">
     <meta name="theme-color" content="#060B14">
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <link rel="canonical" href="{{ url()->current() }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CrisPay">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="Ruang Transaksi #RB-20489 — CrisPay">
+    <meta property="og:description" content="Pratinjau interaktif Ruang Transaksi Escrow CrisPay dengan pelacakan status, verifikasi pembayaran QRIS, dan obrolan bukti transaksi.">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('images/crispay-logo.png') }}?v=4">
+    <meta property="og:image:alt" content="Ruang Transaksi Escrow CrisPay">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ruang Transaksi #RB-20489 — CrisPay">
+    <meta name="twitter:description" content="Pratinjau interaktif Ruang Transaksi Escrow CrisPay dengan pelacakan status, verifikasi pembayaran QRIS, dan obrolan bukti transaksi.">
+    <meta name="twitter:image" content="{{ asset('images/crispay-logo.png') }}?v=4">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=3">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=3">

@@ -5,8 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Dashboard — CrisPay')</title>
+    <meta name="description" content="@yield('meta_description', 'CrisPay — Platform rekening bersama (escrow) terpercaya untuk transaksi game, produk, dan jasa digital dengan proteksi dana aman dan transparan.')">
     <meta name="theme-color" content="#060B14">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CrisPay">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="@yield('title', 'Dashboard — CrisPay')">
+    <meta property="og:description" content="@yield('meta_description', 'CrisPay — Platform rekening bersama (escrow) terpercaya untuk transaksi game, produk, dan jasa digital dengan proteksi dana aman dan transparan.')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('images/crispay-logo.png') }}?v=4">
+    <meta property="og:image:alt" content="CrisPay — Platform Rekening Bersama & Escrow Aman">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title', 'Dashboard — CrisPay')">
+    <meta name="twitter:description" content="@yield('meta_description', 'CrisPay — Platform rekening bersama (escrow) terpercaya untuk transaksi game, produk, dan jasa digital dengan proteksi dana aman dan transparan.')">
+    <meta name="twitter:image" content="{{ asset('images/crispay-logo.png') }}?v=4">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=3">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=3">
@@ -27,7 +40,7 @@
     $verifyingPaymentsCount = $layoutVerifyingPaymentsCount ?? 0;
     $initials = $user
         ? collect(explode(' ', trim($user->name)))->filter()->map(fn ($part) => strtoupper(mb_substr($part, 0, 1)))->take(2)->implode('')
-        : 'R';
+        : 'C';
 
     $searchRoute = match ($user?->role?->value) {
         'admin' => route('admin.transactions.index'),

@@ -4,17 +4,23 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'CrisPay — Transaksi Nyaman, Semua Jadi Aman.')</title>
+    <title>@yield('title', 'CrisPay — Transaksi Game & Jasa Digital, Dijamin 100% Aman')</title>
     <meta name="description" content="@yield('meta_description', 'CrisPay — Platform rekening bersama (escrow) terpercaya untuk transaksi game, produk, dan jasa digital dengan proteksi dana aman dan transparan.')">
     <meta name="theme-color" content="#060B14">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="@yield('title', 'CrisPay — Transaksi Nyaman, Semua Jadi Aman.')">
-    <meta property="og:description" content="@yield('meta_description', 'CrisPay — Platform rekening bersama (escrow) terpercaya untuk transaksi game, produk, dan jasa digital.')">
+    <meta property="og:site_name" content="CrisPay">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="@yield('title', 'CrisPay — Transaksi Game & Jasa Digital, Dijamin 100% Aman')">
+    <meta property="og:description" content="@yield('meta_description', 'CrisPay — Platform rekening bersama (escrow) terpercaya untuk transaksi game, produk, dan jasa digital dengan proteksi dana aman dan transparan.')">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset('images/crispay-logo.png') }}?v=3">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="{{ asset('images/crispay-logo.png') }}?v=4">
+    <meta property="og:image:alt" content="CrisPay — Platform Rekening Bersama & Escrow Aman">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title', 'CrisPay — Transaksi Game & Jasa Digital, Dijamin 100% Aman')">
+    <meta name="twitter:description" content="@yield('meta_description', 'CrisPay — Platform rekening bersama (escrow) terpercaya untuk transaksi game, produk, dan jasa digital dengan proteksi dana aman dan transparan.')">
+    <meta name="twitter:image" content="{{ asset('images/crispay-logo.png') }}?v=4">
     <meta name="robots" content="index, follow">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=3">

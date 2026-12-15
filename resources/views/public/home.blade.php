@@ -5,16 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>CrisPay — Transaksi Game & Jasa Digital, Dijamin 100% Aman</title>
-    <meta name="description" content="CrisPay adalah platform rekening bersama (escrow) untuk transaksi game dan jasa digital. Transaksi nyaman, dana aman ditahan, verifikasi QRIS, dan mediasi sengketa transparan.">
+    <meta name="description" content="CrisPay adalah platform rekening bersama (escrow) terpercaya untuk transaksi game, akun, item, dan jasa digital. Dana ditahan aman, verifikasi QRIS instan, dan mediasi sengketa transparan.">
     <meta name="theme-color" content="#060B14">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CrisPay">
+    <meta property="og:locale" content="id_ID">
     <meta property="og:title" content="CrisPay — Transaksi Game & Jasa Digital, Dijamin 100% Aman">
-    <meta property="og:description" content="Platform rekening bersama (escrow) terpercaya untuk jual-beli akun game, item digital, dan jasa freelance.">
+    <meta property="og:description" content="Platform rekening bersama (escrow) terpercaya untuk jual-beli akun game, item digital, dan jasa freelance dengan proteksi dana aman dan verifikasi QRIS.">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset('images/crispay-logo.png') }}?v=3">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="{{ asset('images/crispay-logo.png') }}?v=4">
+    <meta property="og:image:alt" content="CrisPay — Transaksi Game & Jasa Digital, Dijamin 100% Aman">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CrisPay — Transaksi Game & Jasa Digital, Dijamin 100% Aman">
+    <meta name="twitter:description" content="Platform rekening bersama (escrow) terpercaya untuk jual-beli akun game, item digital, dan jasa freelance dengan proteksi dana aman dan verifikasi QRIS.">
+    <meta name="twitter:image" content="{{ asset('images/crispay-logo.png') }}?v=4">
     <meta name="robots" content="index, follow">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=3">
