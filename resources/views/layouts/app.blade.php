@@ -105,10 +105,10 @@
 
     <div class="min-h-screen flex relative z-10">
         <!-- Sidebar Desktop -->
-        <aside class="hidden lg:flex lg:flex-col lg:w-72 bg-[#070D19]/92 backdrop-blur-xl text-[#F8FAFC] border-r border-cyan-500/20 shrink-0 shadow-[4px_0_30px_-10px_rgba(0,240,255,0.18)]">
+        <aside class="hidden lg:flex lg:flex-col lg:w-72 bg-[#080F1A] text-[#F8FAFC] border-r border-slate-800/80 shrink-0">
             <div class="h-16 flex items-center justify-between px-6 border-b border-cyan-500/20">
                 <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                    <img src="{{ asset('images/crispay-mark.png') }}?v=5" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-2px_rgba(0,240,255,0.65)] group-hover:scale-105 transition-transform duration-200">
+                    <img src="{{ asset('images/crispay-mark.png') }}?v=5" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-slate-700/80 group-hover:scale-105 transition-transform duration-200">
                     <div>
                         <span class="text-lg font-extrabold tracking-wider text-[#F8FAFC]">CrisPay</span>
                         <span class="block text-[10px] font-mono uppercase tracking-[0.16em] text-[#00F0FF] leading-none">{{ $roleSubLabel }}</span>
@@ -116,7 +116,7 @@
                 </a>
                 <span class="relative flex h-2.5 w-2.5" title="Terhubung ke server CrisPay" data-connection-indicator data-indicator-variant="dot">
                     <span data-connection-ping class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
-                    <span data-connection-dot class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#10B981] shadow-[0_0_8px_#10B981]"></span>
+                    <span data-connection-dot class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#10B981]"></span>
                 </span>
             </div>
 
@@ -156,7 +156,7 @@
 
         <!-- Main Content -->
         <div class="flex-1 flex flex-col min-w-0">
-            <header class="sticky top-0 z-30 h-16 bg-[#060B14]/88 backdrop-blur-xl border-b border-cyan-500/20 flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+            <header class="sticky top-0 z-30 h-16 bg-[#060B12]/95 backdrop-blur-md border-b border-slate-800/80 flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center gap-3 min-w-0">
                     <button type="button" onclick="toggleMobileDrawer()" class="lg:hidden p-2 rounded-xl border border-cyan-500/30 bg-[#0B1324]/80 text-[#00F0FF] hover:bg-cyan-500/10 active:scale-95 transition" aria-label="Menu">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -182,7 +182,7 @@
                     >
                         <span class="relative flex h-2 w-2 shrink-0">
                             <span data-connection-ping class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
-                            <span data-connection-dot class="relative inline-flex rounded-full h-2 w-2 bg-[#10B981] shadow-[0_0_8px_#10B981]"></span>
+                            <span data-connection-dot class="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]"></span>
                         </span>
                         <span data-connection-label class="hidden xs:inline sm:inline">Online</span>
                     </button>
@@ -206,7 +206,7 @@
                     <livewire:notification-bell />
 
                     <a href="{{ route('profile.edit') }}" class="flex items-center gap-2.5 pl-3 border-l border-cyan-500/20 group">
-                        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#00F0FF] text-slate-950 text-xs font-extrabold flex items-center justify-center shadow-[0_0_12px_rgba(0,240,255,0.45)] group-hover:scale-105 transition-transform">
+                        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0284C7] to-[#22D3EE] text-slate-950 text-xs font-extrabold flex items-center justify-center group-hover:scale-105 transition-transform">
                             {{ $initials }}
                         </div>
                         <span class="text-sm font-semibold text-[#F8FAFC] group-hover:text-[#00F0FF] hidden sm:inline transition">
