@@ -49,9 +49,9 @@
     };
 
     $roleSubLabel = match ($user?->role?->value) {
-        'admin' => 'Command Core // Admin',
-        'seller' => 'Merchant Unit // Penjual',
-        default => 'Escrow Unit // Pembeli',
+        'admin' => 'Admin Panel • CrisPay',
+        'seller' => 'Portal Penjual • CrisPay',
+        default => 'Portal Pembeli • CrisPay',
     };
 
     $primaryNavItems = [];

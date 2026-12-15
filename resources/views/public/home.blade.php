@@ -147,41 +147,41 @@
 
                     <!-- Kolom Kiri: Value Proposition -->
                     <div class="lg:col-span-6 space-y-6 animate-hud-boot">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#00F0FF]/10 border border-[#00F0FF]/45 text-[#00F0FF] text-xs font-mono font-bold tracking-wider uppercase shadow-[0_0_18px_-6px_rgba(0,240,255,0.55)]">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-400/10 border border-sky-300/30 text-sky-200 text-xs font-semibold tracking-wide backdrop-blur-md shadow-[0_4px_20px_-6px_rgba(56,189,248,0.35)]">
                             <span class="relative flex h-2 w-2 shrink-0">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]"></span>
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2DD4BF] opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#2DD4BF]"></span>
                             </span>
-                            <span>[ ESCROW COMMAND ] &bull; Rekening Bersama Terverifikasi &amp; Aman</span>
+                            <span>LIVE ESCROW &bull; Rekening Bersama Terverifikasi &amp; Aman</span>
                         </div>
 
-                        <h1 class="hud-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-[#F8FAFC] leading-[1.08]">
+                        <h1 class="hud-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-[#F8FAFC] leading-[1.1]">
                             Transaksi Game &amp; Jasa Digital,
-                            <span class="bg-gradient-to-r from-[#00F0FF] via-[#2563EB] to-cyan-300 bg-clip-text text-transparent">
+                            <span class="bg-gradient-to-r from-[#E0F2FE] via-[#67E8F9] to-[#38BDF8] bg-clip-text text-transparent">
                                 Dijamin 100% Aman.
                             </span>
                         </h1>
 
-                        <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl">
+                        <p class="text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-xl">
                             Platform CrisPay terpercaya untuk jual beli akun game, item, jasa digital, dan elektronik. Dana pembeli ditahan aman, verifikasi QRIS instan, pencairan cepat.
                         </p>
 
                         <!-- Grup Tombol CTA -->
                         <div class="flex flex-wrap items-center gap-3.5 pt-1">
                             <a href="{{ auth()->check() ? route('dashboard') : route('register') }}"
-                               class="hud-btn inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 font-extrabold text-sm shadow-[0_0_30px_-4px_rgba(0,240,255,0.75)] hover:brightness-110 hover:-translate-y-0.5 transition-all duration-300">
+                               class="hud-btn inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#38BDF8] text-slate-950 font-extrabold text-sm shadow-[0_12px_32px_-8px_rgba(56,189,248,0.55)] hover:brightness-110 hover:-translate-y-0.5 transition-all duration-300">
                                 <span>Mulai Transaksi Sekarang</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/>
                                 </svg>
                             </a>
                             <a href="#cara-kerja"
-                               class="hud-btn inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0B1324]/85 border border-cyan-500/30 text-[#F8FAFC] font-semibold text-sm hover:border-[#00F0FF] hover:-translate-y-0.5 transition-all duration-300">
+                               class="hud-btn inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/65 backdrop-blur-md border border-sky-200/20 text-[#F8FAFC] font-semibold text-sm hover:border-sky-300/50 hover:-translate-y-0.5 transition-all duration-300">
                                 <span>Pelajari Cara Kerja</span>
                             </a>
                             <a href="{{ route('transaction-room.preview') }}"
-                               class="hud-btn inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-[#00F0FF]/10 border border-[#00F0FF]/35 text-[#00F0FF] font-semibold text-sm hover:bg-[#00F0FF]/15 hover:-translate-y-0.5 transition-all duration-300">
-                                <svg class="w-4 h-4 text-[#00F0FF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                               class="hud-btn inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-sky-400/10 backdrop-blur-md border border-sky-300/30 text-sky-200 font-semibold text-sm hover:bg-sky-400/15 hover:-translate-y-0.5 transition-all duration-300">
+                                <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                                 </svg>
                                 <span>Lihat Demo Ruang Transaksi</span>
