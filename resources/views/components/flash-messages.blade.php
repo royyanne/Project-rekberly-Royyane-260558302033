@@ -1,5 +1,5 @@
 @if(session('success'))
-    <div id="rekberly-toast" role="status" class="fixed top-20 right-5 z-50 max-w-sm w-[calc(100%-2.5rem)] hud-card hud-card-emerald hud-modal-panel overflow-hidden translate-x-full opacity-0 transition-all duration-300 ease-out">
+    <div id="crispay-toast" role="status" class="fixed top-20 right-5 z-50 max-w-sm w-[calc(100%-2.5rem)] hud-card hud-card-emerald hud-modal-panel overflow-hidden translate-x-full opacity-0 transition-all duration-300 ease-out">
         <div class="p-4 flex items-start gap-3">
             <div class="w-8 h-8 rounded-xl bg-[#10B981]/20 border border-[#10B981]/40 text-[#10B981] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(16,185,129,0.4)]">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -10,7 +10,7 @@
                 <p class="text-[10px] font-mono uppercase tracking-widest text-[#10B981] mb-0.5">System OK</p>
                 {{ session('success') }}
             </div>
-            <button type="button" onclick="dismissRekberlyToast()" class="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-[#94A3B8] hover:text-[#00F0FF] text-lg leading-none active:scale-95 transition" aria-label="Tutup">
+            <button type="button" onclick="dismissCrisPayToast()" class="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-[#94A3B8] hover:text-[#00F0FF] text-lg leading-none active:scale-95 transition" aria-label="Tutup">
                 &times;
             </button>
         </div>
@@ -21,22 +21,22 @@
 
     <script>
         requestAnimationFrame(() => {
-            const toast = document.getElementById('rekberly-toast');
+            const toast = document.getElementById('crispay-toast');
             if (toast) {
                 toast.classList.remove('translate-x-full', 'opacity-0');
                 toast.classList.add('translate-x-0', 'opacity-100');
             }
         });
 
-        function dismissRekberlyToast() {
-            const toast = document.getElementById('rekberly-toast');
+        function dismissCrisPayToast() {
+            const toast = document.getElementById('crispay-toast');
             if (!toast) return;
             toast.classList.remove('translate-x-0', 'opacity-100');
             toast.classList.add('translate-x-full', 'opacity-0');
             setTimeout(() => toast.remove(), 300);
         }
 
-        setTimeout(dismissRekberlyToast, 4000);
+        setTimeout(dismissCrisPayToast, 4000);
     </script>
 @endif
 

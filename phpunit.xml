@@ -29,10 +29,10 @@
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
-        <env name="REKBERLY_PAYMENT_GATEWAY" value="sandbox"/>
-        <env name="REKBERLY_PAYMENT_SIMULATION" value="true"/>
+        <env name="CRISPAY_PAYMENT_GATEWAY" value="sandbox"/>
+        <env name="CRISPAY_PAYMENT_SIMULATION" value="true"/>
         <env name="WHATSAPP_DRIVER" value="log"/>
-        <env name="REKBERLY_EMAIL_NOTIFICATIONS" value="true"/>
+        <env name="CRISPAY_EMAIL_NOTIFICATIONS" value="true"/>
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>

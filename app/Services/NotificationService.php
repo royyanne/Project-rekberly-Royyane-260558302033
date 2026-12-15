@@ -79,7 +79,7 @@ class NotificationService
             ? Transaction::query()->find($data['transaction_id'])
             : null;
 
-        if ((bool) config('rekberly.email_notifications_enabled', true) && $buyer->email) {
+        if ((bool) config('crispay.email_notifications_enabled', true) && $buyer->email) {
             try {
                 Mail::to($buyer->email)->send(
                     new BuyerTransactionNotificationMail($title, $message, $actionUrl, $transaction),

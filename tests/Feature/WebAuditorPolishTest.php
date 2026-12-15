@@ -49,16 +49,16 @@ test('SEC-01 & Auth Hardening: registration, password reset, webhook, and invita
 });
 
 test('SEC-01: ForceHttps middleware redirects HTTP to HTTPS when enabled and passes through when secure or disabled', function () {
-    config()->set('rekberly.security.force_https', false);
-    $this->get('http://rekberly.test/')->assertOk();
+    config()->set('crispay.security.force_https', false);
+    $this->get('http://crispay.test/')->assertOk();
 
-    config()->set('rekberly.security.force_https', true);
+    config()->set('crispay.security.force_https', true);
 
-    $this->get('http://rekberly.test/tentang')
+    $this->get('http://crispay.test/tentang')
         ->assertStatus(301)
-        ->assertRedirect('https://rekberly.test/tentang');
+        ->assertRedirect('https://crispay.test/tentang');
 
-    $this->get('https://rekberly.test/tentang')
+    $this->get('https://crispay.test/tentang')
         ->assertOk();
 });
 

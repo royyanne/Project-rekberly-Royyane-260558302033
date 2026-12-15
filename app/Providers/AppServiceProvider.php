@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(PaymentGatewayInterface::class, function (Application $app): PaymentGatewayInterface {
-            return match (config('rekberly.payment_gateway', 'sandbox')) {
+            return match (config('crispay.payment_gateway', 'sandbox')) {
                 'midtrans' => $app->make(MidtransPaymentGateway::class),
                 default => $app->make(SandboxPaymentGateway::class),
             };

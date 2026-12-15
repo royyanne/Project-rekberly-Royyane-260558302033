@@ -15,7 +15,7 @@ class ForceHttps
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (! config('rekberly.security.force_https', false) || $request->isSecure()) {
+        if (! config('crispay.security.force_https', false) || $request->isSecure()) {
             return $next($request);
         }
 

@@ -13,7 +13,7 @@ class TrustProxies extends Middleware
      */
     protected function proxies(): array|string|null
     {
-        $configured = config('rekberly.security.trusted_proxies');
+        $configured = config('crispay.security.trusted_proxies');
 
         if (is_array($configured)) {
             $filtered = array_values(array_filter(array_map('trim', $configured)));

@@ -16,7 +16,7 @@
                 </p>
 
                 @php
-                    $activeFeePercentage = max(0.0, (float) ($feePercentage ?? config('rekberly.default_fee_percentage', 0)));
+                    $activeFeePercentage = max(0.0, (float) ($feePercentage ?? config('crispay.default_fee_percentage', 0)));
                     $defaultCalcAmount = 250000;
                     $defaultCalcFee = $activeFeePercentage > 0 ? round($defaultCalcAmount * ($activeFeePercentage / 100)) : 0;
                     $defaultCalcBuyerTotal = $defaultCalcAmount + $defaultCalcFee;

@@ -26,7 +26,7 @@ class SandboxPaymentGateway implements PaymentGatewayInterface
             'payment_reference' => $payment->payment_reference,
             'transaction_code' => $transaction->code,
             'amount' => (float) $transaction->total_amount,
-            'currency' => config('rekberly.currency', 'IDR'),
+            'currency' => config('crispay.currency', 'IDR'),
             'scenario' => $options['scenario'] ?? 'success',
             'simulated_at' => now()->toIso8601String(),
             'trace_id' => (string) Str::uuid(),
@@ -38,13 +38,13 @@ class SandboxPaymentGateway implements PaymentGatewayInterface
      */
     public function verifyWebhookSignature(string $rawPayload, array $headers): bool
     {
-        $secret = (string) config('rekberly.webhook_secret', '');
+        $secret = (string) config('crispay.webhook_secret', '');
 
         if ($secret === '') {
             return false;
         }
 
-        $providedSignature = (string) ($headers['x-rekberly-signature'][0] ?? $headers['X-Rekberly-Signature'][0] ?? '');
+        $providedSignature = (string) ($headers['x-crispay-signature'][0] ?? $headers['X-CrisPay-Signature'][0] ?? '');
 
         if ($providedSignature === '') {
             return false;
@@ -75,7 +75,7 @@ class SandboxPaymentGateway implements PaymentGatewayInterface
 
         $currency = array_key_exists('currency', $payload)
             ? (is_scalar($payload['currency']) ? strtoupper(trim((string) $payload['currency'])) : '')
-            : strtoupper((string) config('rekberly.currency', 'IDR'));
+            : strtoupper((string) config('crispay.currency', 'IDR'));
 
         return [
             'event_id' => $str('event_id'),

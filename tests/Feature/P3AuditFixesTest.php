@@ -31,8 +31,8 @@ test('SEC-05: app layout loads pinned Alpine.js with SRI integrity hash and cros
 });
 
 test('SEC-06: WebhookService redacts sensitive headers before persisting payment_webhooks', function () {
-    config()->set('rekberly.payment_gateway', 'sandbox');
-    config()->set('rekberly.webhook_secret', 'sec06-secret');
+    config()->set('crispay.payment_gateway', 'sandbox');
+    config()->set('crispay.webhook_secret', 'sec06-secret');
 
     $seller = User::factory()->create(['role' => UserRole::Seller]);
     $buyer = User::factory()->create(['role' => UserRole::Buyer]);
@@ -71,22 +71,22 @@ test('SEC-06: WebhookService redacts sensitive headers before persisting payment
     $signature = hash_hmac('sha256', $rawPayload, 'sec06-secret');
 
     $headers = [
-        'x-rekberly-signature' => [$signature],
+        'x-crispay-signature' => [$signature],
         'authorization' => ['Bearer super-secret-token'],
         'cookie' => ['laravel_session=secret-cookie'],
         'x-api-key' => ['key-12345'],
-        'user-agent' => ['RekberlyWebhookBot/1.0'],
+        'user-agent' => ['CrisPayWebhookBot/1.0'],
     ];
 
     $webhook = app(WebhookService::class)->handle('sandbox', $rawPayload, $payload, $headers);
 
     expect($webhook->signature_valid)->toBeTrue()
         ->and($webhook->status)->toBe('PROCESSED')
-        ->and($webhook->headers['x-rekberly-signature'])->toBe(['[REDACTED]'])
+        ->and($webhook->headers['x-crispay-signature'])->toBe(['[REDACTED]'])
         ->and($webhook->headers['authorization'])->toBe(['[REDACTED]'])
         ->and($webhook->headers['cookie'])->toBe(['[REDACTED]'])
         ->and($webhook->headers['x-api-key'])->toBe(['[REDACTED]'])
-        ->and($webhook->headers['user-agent'])->toBe(['RekberlyWebhookBot/1.0']);
+        ->and($webhook->headers['user-agent'])->toBe(['CrisPayWebhookBot/1.0']);
 });
 
 test('SEC-07: guest invitation page masks buyer email address', function () {

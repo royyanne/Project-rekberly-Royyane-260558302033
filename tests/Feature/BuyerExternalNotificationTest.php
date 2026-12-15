@@ -41,7 +41,7 @@ test('buyer receives email and whatsapp notifications on transaction creation, p
     config([
         'services.whatsapp.driver' => 'fonnte',
         'services.whatsapp.fonnte_token' => 'test-fonnte-token',
-        'rekberly.email_notifications_enabled' => true,
+        'crispay.email_notifications_enabled' => true,
     ]);
 
     $admin = User::factory()->admin()->create();

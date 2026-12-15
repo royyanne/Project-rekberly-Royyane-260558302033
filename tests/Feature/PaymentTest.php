@@ -95,16 +95,16 @@ test('webhook verifies signature, prevents duplicate event processing, and verif
 
     // Invalid signature rejected
     $this->postJson(route('webhooks.payment', 'sandbox'), $payload, [
-        'X-Rekberly-Signature' => 'invalid-signature',
+        'X-CrisPay-Signature' => 'invalid-signature',
     ])->assertStatus(401);
     expect($tx->fresh()->status)->toBe(TransactionStatus::WaitingPayment);
 
     // Valid signature processed
-    config(['rekberly.webhook_secret' => 'test-webhook-secret']);
+    config(['crispay.webhook_secret' => 'test-webhook-secret']);
     $validSig = hash_hmac('sha256', $raw, 'test-webhook-secret');
 
     $this->postJson(route('webhooks.payment', 'sandbox'), $payload, [
-        'X-Rekberly-Signature' => $validSig,
+        'X-CrisPay-Signature' => $validSig,
     ])->assertOk();
 
     expect($tx->fresh()->status)->toBe(TransactionStatus::Paid);
@@ -112,7 +112,7 @@ test('webhook verifies signature, prevents duplicate event processing, and verif
 
     // Duplicate webhook is idempotent
     $this->postJson(route('webhooks.payment', 'sandbox'), $payload, [
-        'X-Rekberly-Signature' => $validSig,
+        'X-CrisPay-Signature' => $validSig,
     ])->assertOk();
 
     expect(PaymentWebhook::where('event_id', 'evt_123456')->count())->toBe(1);

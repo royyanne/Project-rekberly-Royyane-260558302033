@@ -31,7 +31,7 @@
             </div>
             <button
                 type="button"
-                onclick="window.RekberlyConnection?.checkNow()"
+                onclick="window.CrisPayConnection?.checkNow()"
                 class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold hover:bg-amber-400 transition shrink-0"
             >
                 Periksa Koneksi

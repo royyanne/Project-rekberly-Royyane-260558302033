@@ -68,7 +68,7 @@ class TransactionController extends Controller
     {
         $feePercentage = (float) PlatformSetting::getValue(
             'default_fee_percentage',
-            config('rekberly.default_fee_percentage', 0),
+            config('crispay.default_fee_percentage', 0),
         );
 
         $prefill = [
@@ -89,7 +89,7 @@ class TransactionController extends Controller
         $amount = (float) $validated['amount'];
         $feePercentage = (float) PlatformSetting::getValue(
             'default_fee_percentage',
-            config('rekberly.default_fee_percentage', 0),
+            config('crispay.default_fee_percentage', 0),
         );
         $feeAmount = round($amount * ($feePercentage / 100), 2);
         $feeBearer = $validated['fee_bearer'] ?? 'buyer';

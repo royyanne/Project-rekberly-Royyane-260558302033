@@ -9,7 +9,7 @@
 (function () {
     'use strict';
 
-    if (window.RekberlyConnection) {
+    if (window.CrisPayConnection) {
         return;
     }
 
@@ -192,10 +192,10 @@
 
     function showBanner(type, title, message, options) {
         const opts = options || {};
-        let banner = document.getElementById('rekberly-connection-banner');
+        let banner = document.getElementById('crispay-connection-banner');
         if (!banner) {
             banner = document.createElement('div');
-            banner.id = 'rekberly-connection-banner';
+            banner.id = 'crispay-connection-banner';
             banner.setAttribute('role', 'status');
             banner.setAttribute('aria-live', 'polite');
             banner.className = 'fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-md z-[90] transition-all duration-300';
@@ -317,7 +317,7 @@
     }
 
     function hideBanner() {
-        const banner = document.getElementById('rekberly-connection-banner');
+        const banner = document.getElementById('crispay-connection-banner');
         if (banner) {
             banner.classList.add('opacity-0', 'translate-y-2');
             setTimeout(function () {
@@ -543,7 +543,7 @@
             }
         }
 
-        window.dispatchEvent(new CustomEvent('rekberly:connection-change', {
+        window.dispatchEvent(new CustomEvent('crispay:connection-change', {
             detail: { status: nextStatus, previous: prevStatus },
         }));
     }
@@ -698,7 +698,7 @@
         }, HEARTBEAT_INTERVAL_MS);
     }
 
-    window.RekberlyConnection = {
+    window.CrisPayConnection = {
         getStatus: function () { return state.status; },
         checkNow: function () { return checkConnection({ manual: true }); },
         syncNow: function () { return syncTransactionsFromServer(); },

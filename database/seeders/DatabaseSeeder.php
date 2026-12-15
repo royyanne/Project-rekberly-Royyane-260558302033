@@ -26,11 +26,11 @@ class DatabaseSeeder extends Seeder
             return;
         }
 
-        $admin = User::query()->where('email', 'admin@rekberly.local')->first();
+        $admin = User::query()->where('email', 'admin@crispay.local')->first();
         if (! $admin) {
             $admin = (new User)->forceFill([
                 'name' => 'Admin CrisPay',
-                'email' => 'admin@rekberly.local',
+                'email' => 'admin@crispay.local',
                 'phone' => '6281100000001',
                 'role' => UserRole::Admin,
                 'is_active' => true,
@@ -40,11 +40,11 @@ class DatabaseSeeder extends Seeder
             $admin->save();
         }
 
-        $seller = User::query()->where('email', 'penjual@rekberly.local')->first();
+        $seller = User::query()->where('email', 'penjual@crispay.local')->first();
         if (! $seller) {
             $seller = (new User)->forceFill([
                 'name' => 'Budi Santoso (Penjual)',
-                'email' => 'penjual@rekberly.local',
+                'email' => 'penjual@crispay.local',
                 'phone' => '6281200000002',
                 'role' => UserRole::Seller,
                 'is_active' => true,
@@ -54,11 +54,11 @@ class DatabaseSeeder extends Seeder
             $seller->save();
         }
 
-        $buyer = User::query()->where('email', 'pembeli@rekberly.local')->first();
+        $buyer = User::query()->where('email', 'pembeli@crispay.local')->first();
         if (! $buyer) {
             $buyer = (new User)->forceFill([
                 'name' => 'Siti Aminah (Pembeli)',
-                'email' => 'pembeli@rekberly.local',
+                'email' => 'pembeli@crispay.local',
                 'phone' => '6281300000003',
                 'role' => UserRole::Buyer,
                 'is_active' => true,
@@ -71,9 +71,9 @@ class DatabaseSeeder extends Seeder
         $settings = [
             ['key' => 'platform_name', 'value' => 'CrisPay', 'type' => 'string', 'description' => 'Nama resmi platform'],
             ['key' => 'platform_tagline', 'value' => 'Transaksi Nyaman, Semua Jadi Aman.', 'type' => 'string', 'description' => 'Tagline resmi platform'],
-            ['key' => 'support_email', 'value' => 'support@rekberly.local', 'type' => 'string', 'description' => 'Email layanan bantuan'],
+            ['key' => 'support_email', 'value' => 'support@crispay.local', 'type' => 'string', 'description' => 'Email layanan bantuan'],
             ['key' => 'payment_mode', 'value' => 'sandbox_simulation', 'type' => 'string', 'description' => 'Mode pembayaran aktif saat ini'],
-            ['key' => 'default_fee_percentage', 'value' => (string) config('rekberly.default_fee_percentage', 0), 'type' => 'string', 'description' => 'Persentase biaya layanan platform default (%) untuk transaksi baru.'],
+            ['key' => 'default_fee_percentage', 'value' => (string) config('crispay.default_fee_percentage', 0), 'type' => 'string', 'description' => 'Persentase biaya layanan platform default (%) untuk transaksi baru.'],
             ['key' => 'auto_complete_hours', 'value' => '48', 'type' => 'integer', 'description' => 'Batas waktu (jam) konfirmasi penerimaan barang oleh pembeli sebelum transaksi otomatis selesai.'],
         ];
 

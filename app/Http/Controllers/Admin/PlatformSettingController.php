@@ -116,7 +116,7 @@ class PlatformSettingController extends Controller
     {
         return [
             'default_fee_percentage' => [
-                'value' => (string) config('rekberly.default_fee_percentage', 0),
+                'value' => (string) config('crispay.default_fee_percentage', 0),
                 'type' => 'string',
                 'description' => 'Persentase biaya layanan platform default (%) untuk transaksi baru.',
             ],
@@ -126,22 +126,22 @@ class PlatformSettingController extends Controller
                 'description' => 'Batas waktu (jam) konfirmasi penerimaan barang oleh pembeli sebelum transaksi otomatis selesai.',
             ],
             'support_email' => [
-                'value' => (string) config('rekberly.support.email', ''),
+                'value' => (string) config('crispay.support.email', ''),
                 'type' => 'string',
                 'description' => 'Alamat email resmi dukungan pelanggan CrisPay yang ditampilkan di halaman Kontak.',
             ],
             'support_whatsapp' => [
-                'value' => (string) config('rekberly.support.whatsapp', ''),
+                'value' => (string) config('crispay.support.whatsapp', ''),
                 'type' => 'string',
                 'description' => 'Nomor WhatsApp resmi dukungan pelanggan (format internasional tanpa spasi, mis. 6281234567890). Kosongkan jika tidak ditampilkan.',
             ],
             'support_telegram' => [
-                'value' => (string) config('rekberly.support.telegram', ''),
+                'value' => (string) config('crispay.support.telegram', ''),
                 'type' => 'string',
-                'description' => 'Username Telegram resmi dukungan pelanggan (tanpa https://t.me/, mis. rekberly_official). Kosongkan jika tidak ditampilkan.',
+                'description' => 'Username Telegram resmi dukungan pelanggan (tanpa https://t.me/, mis. crispay_official). Kosongkan jika tidak ditampilkan.',
             ],
             'support_hours' => [
-                'value' => (string) config('rekberly.support.hours', 'Setiap Hari, 08.00 - 22.00 WIB'),
+                'value' => (string) config('crispay.support.hours', 'Setiap Hari, 08.00 - 22.00 WIB'),
                 'type' => 'string',
                 'description' => 'Jam operasional layanan bantuan pelanggan CrisPay.',
             ],

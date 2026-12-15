@@ -13,7 +13,7 @@
     <meta property="og:title" content="@yield('title', 'CrisPay — Transaksi Nyaman, Semua Jadi Aman.')">
     <meta property="og:description" content="@yield('meta_description', 'CrisPay — Platform rekening bersama (escrow) terpercaya untuk transaksi game, produk, dan jasa digital.')">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset('images/rekberly-logo.png') }}?v=3">
+    <meta property="og:image" content="{{ asset('images/crispay-logo.png') }}?v=3">
     <meta name="twitter:card" content="summary">
     <meta name="robots" content="index, follow">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
@@ -37,7 +37,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 group">
-                    <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-2px_rgba(0,240,255,0.65)] group-hover:scale-105 transition">
+                    <img src="{{ asset('images/crispay-mark.png') }}?v=3" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-2px_rgba(0,240,255,0.65)] group-hover:scale-105 transition">
                     <div>
                         <span class="text-lg font-extrabold tracking-wider text-[#F8FAFC]">CrisPay</span>
                         <span class="hidden sm:block text-[11px] text-[#00F0FF]/80 leading-none font-mono">Transaksi Nyaman, Semua Jadi Aman.</span>
@@ -55,7 +55,7 @@
                 <div class="hidden md:flex items-center gap-3">
                     <button
                         type="button"
-                        onclick="window.RekberlyConnection?.checkNow()"
+                        onclick="window.CrisPayConnection?.checkNow()"
                         data-connection-indicator
                         data-indicator-variant="pill"
                         class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 transition-colors"
@@ -122,7 +122,7 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div class="md:col-span-2">
                     <div class="flex items-center gap-2.5 mb-3">
-                        <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo CrisPay" class="w-8 h-8 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_16px_-2px_rgba(0,240,255,0.55)]">
+                        <img src="{{ asset('images/crispay-mark.png') }}?v=3" alt="Logo CrisPay" class="w-8 h-8 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_16px_-2px_rgba(0,240,255,0.55)]">
                         <span class="text-lg font-extrabold text-[#F8FAFC] tracking-wider">CrisPay</span>
                     </div>
                     <p class="text-sm text-[#94A3B8] max-w-md leading-relaxed">

@@ -1,11 +1,11 @@
-# REKBERLY
+# CrisPay
 
 > **"Transaksi Nyaman, Semua Jadi Aman."**
 
-REKBERLY adalah platform rekening bersama (rekber) berbasis web yang dibangun dengan Laravel untuk membantu penjual dan pembeli bertransaksi secara terstruktur, transparan, dan terdokumentasi.
+CrisPay adalah platform rekening bersama (rekber) berbasis web yang dibangun dengan Laravel untuk membantu penjual dan pembeli bertransaksi secara terstruktur, transparan, dan terdokumentasi.
 
 > **Peringatan Penting (Versi 1.0):**
-> Versi pertama REKBERLY berjalan pada **mode development dan simulasi pembayaran (sandbox)**. Aplikasi ini **belum** mengaktifkan penerimaan uang sungguhan, QRIS nyata, ataupun pencairan dana otomatis. Integrasi pembayaran nyata hanya boleh diaktifkan setelah memperoleh persetujuan tertulis dari penyedia payment gateway terkait dan memenuhi ketentuan hukum yang berlaku.
+> Versi pertama CrisPay berjalan pada **mode development dan simulasi pembayaran (sandbox)**. Aplikasi ini **belum** mengaktifkan penerimaan uang sungguhan, QRIS nyata, ataupun pencairan dana otomatis. Integrasi pembayaran nyata hanya boleh diaktifkan setelah memperoleh persetujuan tertulis dari penyedia payment gateway terkait dan memenuhi ketentuan hukum yang berlaku.
 
 ---
 
@@ -13,7 +13,7 @@ REKBERLY adalah platform rekening bersama (rekber) berbasis web yang dibangun de
 
 - **PHP**: `^8.3` (diuji pada PHP 8.5.11)
 - **Laravel Framework**: `^13.17`
-- **Database**: MySQL (`rekberly`) — pengujian otomatis menggunakan SQLite `:memory:`
+- **Database**: MySQL (`crispay`) — pengujian otomatis menggunakan SQLite `:memory:`
 - **Frontend**: Laravel Blade + Tailwind CSS v4 + Vite 8
 - **Testing**: Pest PHP v5 (`pestphp/pest`, `pestphp/pest-plugin-laravel`)
 - **Code Style**: Laravel Pint
@@ -28,15 +28,15 @@ REKBERLY adalah platform rekening bersama (rekber) berbasis web yang dibangun de
    npm install
    ```
 
-2. **Buat database MySQL `rekberly`**
+2. **Buat database MySQL `crispay`**
    ```sql
-   CREATE DATABASE rekberly CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE DATABASE crispay CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    ```
 
 3. **Salin dan sesuaikan file `.env`**
    Pastikan konfigurasi berikut sesuai dengan environment lokal Anda (jangan pernah menyimpan secret asli di repository):
    ```env
-   APP_NAME=REKBERLY
+   APP_NAME=CrisPay
    APP_ENV=local
    APP_DEBUG=true
    APP_URL=http://localhost:8000
@@ -44,13 +44,13 @@ REKBERLY adalah platform rekening bersama (rekber) berbasis web yang dibangun de
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
    DB_PORT=3306
-   DB_DATABASE=rekberly
+   DB_DATABASE=crispay
    DB_USERNAME=root
    DB_PASSWORD=your_mysql_password
 
-   REKBERLY_PAYMENT_GATEWAY=sandbox
-   REKBERLY_PAYMENT_SIMULATION=true
-   REKBERLY_WEBHOOK_SECRET=change-this-webhook-secret
+   CRISPAY_PAYMENT_GATEWAY=sandbox
+   CRISPAY_PAYMENT_SIMULATION=true
+   CRISPAY_WEBHOOK_SECRET=change-this-webhook-secret
    ```
 
 4. **Generate key, buat symlink storage publik, jalankan migration & seeder, lalu build aset frontend**
@@ -76,9 +76,9 @@ REKBERLY adalah platform rekening bersama (rekber) berbasis web yang dibangun de
 
 | Role | Email | Kata Sandi |
 | :--- | :--- | :--- |
-| **Admin** | `admin@rekberly.local` | `Password123!` |
-| **Penjual** | `penjual@rekberly.local` | `Password123!` |
-| **Pembeli** | `pembeli@rekberly.local` | `Password123!` |
+| **Admin** | `admin@crispay.local` | `Password123!` |
+| **Penjual** | `penjual@crispay.local` | `Password123!` |
+| **Pembeli** | `pembeli@crispay.local` | `Password123!` |
 
 ---
 
@@ -93,10 +93,10 @@ php artisan test --compact
 
 ## 5. Mode Simulasi & Arsitektur Payment Gateway
 
-- Mode simulasi hanya aktif jika `APP_ENV` bernilai `local` atau `testing` **dan** `REKBERLY_PAYMENT_SIMULATION=true`.
+- Mode simulasi hanya aktif jika `APP_ENV` bernilai `local` atau `testing` **dan** `CRISPAY_PAYMENT_SIMULATION=true`.
 - Pada environment `production`, endpoint simulasi otomatis ditolak oleh backend (`403 Forbidden`).
 - Arsitektur pembayaran menggunakan kontrak `App\Contracts\PaymentGatewayInterface` dengan implementasi saat ini `App\Services\Payment\SandboxPaymentGateway`.
-- Endpoint webhook (`/webhooks/payment/{provider}`) dilengkapi verifikasi HMAC SHA-256 (`X-Rekberly-Signature`), validasi nominal & mata uang, serta penanganan idempotent berdasarkan `(provider, event_id)`.
+- Endpoint webhook (`/webhooks/payment/{provider}`) dilengkapi verifikasi HMAC SHA-256 (`X-CrisPay-Signature`), validasi nominal & mata uang, serta penanganan idempotent berdasarkan `(provider, event_id)`.
 
 ### Kebutuhan Integrasi Payment Gateway Nyata (Masa Depan)
 1. Implementasikan `PaymentGatewayInterface` untuk penyedia pembayaran berlisensi (misalnya QRIS).
@@ -107,17 +107,17 @@ php artisan test --compact
 
 ## 6. Konfigurasi & Hardening Production
 
-Sebelum men-deploy REKBERLY ke environment produksi, pastikan hal-hal berikut telah diterapkan:
+Sebelum men-deploy CrisPay ke environment produksi, pastikan hal-hal berikut telah diterapkan:
 
 1. **Environment & Debug**
    - Atur `APP_ENV=production` dan `APP_DEBUG=false` (serta `LOG_LEVEL=warning`) agar stack trace dan informasi sensitif tidak pernah bocor ke pengguna.
    - Pastikan `expose_php = Off` pada konfigurasi `php.ini` (dan header `X-Powered-By` dinonaktifkan di Nginx/Apache).
 2. **Keamanan Sesi, HTTPS & HTTP Security Headers**
    - Jalankan di balik HTTPS dan atur `SESSION_SECURE_COOKIE=true`, `SESSION_HTTP_ONLY=true`, serta `SESSION_ENCRYPT=true`.
-   - Middleware `App\Http\Middleware\SecurityHeaders` secara otomatis menambahkan `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `Content-Security-Policy` (dapat dikonfigurasi via `REKBERLY_CSP_ENABLED`), serta `Strict-Transport-Security` pada request HTTPS production (`REKBERLY_HSTS_ENABLED`).
+   - Middleware `App\Http\Middleware\SecurityHeaders` secara otomatis menambahkan `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `Content-Security-Policy` (dapat dikonfigurasi via `CRISPAY_CSP_ENABLED`), serta `Strict-Transport-Security` pada request HTTPS production (`CRISPAY_HSTS_ENABLED`).
 3. **Storage, Gateway, Email & WhatsApp Production**
    - Jalankan `php artisan storage:link` di server target agar file publik di `storage/app/public` dapat diakses.
-   - Gunakan driver produksi: `MAIL_MAILER=smtp` (dengan kredensial SMTP valid), `WHATSAPP_DRIVER=fonnte` (dengan `FONNTE_TOKEN`), `REKBERLY_PAYMENT_GATEWAY=midtrans`, `MIDTRANS_IS_PRODUCTION=true`, dan `REKBERLY_PAYMENT_SIMULATION=false`.
+   - Gunakan driver produksi: `MAIL_MAILER=smtp` (dengan kredensial SMTP valid), `WHATSAPP_DRIVER=fonnte` (dengan `FONNTE_TOKEN`), `CRISPAY_PAYMENT_GATEWAY=midtrans`, `MIDTRANS_IS_PRODUCTION=true`, dan `CRISPAY_PAYMENT_SIMULATION=false`.
    - Jalankan optimasi cache Laravel setelah konfigurasi `.env` produksi:
      ```bash
      php artisan config:cache
@@ -134,6 +134,6 @@ Sebelum men-deploy REKBERLY ke environment produksi, pastikan hal-hal berikut te
 - `app/Services/` — `TransactionStatusService`, `NotificationService`, `AuditLogService`, dan `Payment/*`
 - `app/Policies/` — `TransactionPolicy`, `DisputePolicy`, `AppNotificationPolicy`
 - `app/Http/Controllers/` — Controller Public, Auth, Seller, Buyer, Admin, Dispute, Notification, Profile, Webhook
-- `database/migrations/` — 15 tabel inti REKBERLY
+- `database/migrations/` — 15 tabel inti CrisPay
 - `resources/views/` — Layout, komponen, dan halaman Blade responsif
 - `tests/Feature/` — Pengujian alur transaksi, pembayaran, pengiriman, konfirmasi, sengketa, dan keamanan

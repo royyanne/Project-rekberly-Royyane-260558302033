@@ -32,7 +32,7 @@ class PaymentService
     public function isSimulationAllowed(): bool
     {
         return app()->environment(['local', 'testing'])
-            && (bool) config('rekberly.payment_simulation_enabled', false);
+            && (bool) config('crispay.payment_simulation_enabled', false);
     }
 
     public function createGatewayPayment(Transaction $transaction, User $buyer): Payment
@@ -62,7 +62,7 @@ class PaymentService
                 'gateway' => $this->gateway->gatewayName(),
                 'method' => $this->gateway->gatewayName().'_snap',
                 'amount' => $lockedTransaction->total_amount,
-                'currency' => config('rekberly.currency', 'IDR'),
+                'currency' => config('crispay.currency', 'IDR'),
                 'status' => PaymentStatus::Pending,
             ]);
 
@@ -141,7 +141,7 @@ class PaymentService
                         'gateway' => 'manual_qris',
                         'method' => 'qris_manual',
                         'amount' => $lockedTransaction->total_amount,
-                        'currency' => config('rekberly.currency', 'IDR'),
+                        'currency' => config('crispay.currency', 'IDR'),
                         'status' => PaymentStatus::Verifying,
                         'proof_path' => $proofPath,
                         'sender_notes' => $senderNotes,
@@ -300,7 +300,7 @@ class PaymentService
                 'gateway' => $this->gateway->gatewayName(),
                 'method' => 'sandbox_simulation',
                 'amount' => $lockedTransaction->total_amount,
-                'currency' => config('rekberly.currency', 'IDR'),
+                'currency' => config('crispay.currency', 'IDR'),
                 'status' => PaymentStatus::Pending,
                 'simulation_scenario' => $scenario,
             ]);

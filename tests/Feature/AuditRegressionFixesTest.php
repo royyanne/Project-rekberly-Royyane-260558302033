@@ -275,11 +275,11 @@ test('late webhook on expired transaction marks webhook failed without 500 and p
         'status' => 'PAID',
     ];
 
-    config(['rekberly.webhook_secret' => 'test-webhook-secret']);
+    config(['crispay.webhook_secret' => 'test-webhook-secret']);
     $validSig = hash_hmac('sha256', (string) json_encode($payload), 'test-webhook-secret');
 
     $this->postJson(route('webhooks.payment', 'sandbox'), $payload, [
-        'X-Rekberly-Signature' => $validSig,
+        'X-CrisPay-Signature' => $validSig,
     ])->assertOk()
         ->assertJsonPath('status', 'FAILED');
 

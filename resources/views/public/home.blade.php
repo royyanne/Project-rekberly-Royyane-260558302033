@@ -13,7 +13,7 @@
     <meta property="og:title" content="CrisPay — Transaksi Game & Jasa Digital, Dijamin 100% Aman">
     <meta property="og:description" content="Platform rekening bersama (escrow) terpercaya untuk jual-beli akun game, item digital, dan jasa freelance.">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset('images/rekberly-logo.png') }}?v=3">
+    <meta property="og:image" content="{{ asset('images/crispay-logo.png') }}?v=3">
     <meta name="twitter:card" content="summary">
     <meta name="robots" content="index, follow">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
@@ -52,7 +52,7 @@
             <div class="flex items-center justify-between h-18 py-3">
                 <!-- Left: Logo -->
                 <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0">
-                    <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo CrisPay" class="w-10 h-10 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-4px_rgba(6,182,212,0.65)] group-hover:scale-105 transition-transform duration-300">
+                    <img src="{{ asset('images/crispay-mark.png') }}?v=3" alt="Logo CrisPay" class="w-10 h-10 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-4px_rgba(6,182,212,0.65)] group-hover:scale-105 transition-transform duration-300">
                     <div>
                         <span class="font-jakarta text-lg font-extrabold tracking-tight text-white block leading-none">CrisPay</span>
                         <span class="hidden sm:block text-[11px] text-slate-400 mt-1 leading-none">Transaksi Nyaman, Semua Jadi Aman.</span>
@@ -72,7 +72,7 @@
                 <div class="hidden md:flex items-center gap-3 shrink-0">
                     <button
                         type="button"
-                        onclick="window.RekberlyConnection?.checkNow()"
+                        onclick="window.CrisPayConnection?.checkNow()"
                         data-connection-indicator
                         data-indicator-variant="pill"
                         class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 transition-colors"
@@ -420,7 +420,7 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
                 <div class="md:col-span-5 space-y-3">
                     <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
-                        <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo CrisPay" class="w-8 h-8 rounded-xl object-cover border border-cyan-500/40">
+                        <img src="{{ asset('images/crispay-mark.png') }}?v=3" alt="Logo CrisPay" class="w-8 h-8 rounded-xl object-cover border border-cyan-500/40">
                         <span class="font-jakarta text-base font-extrabold text-white tracking-tight">CrisPay</span>
                     </a>
                     <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
@@ -473,7 +473,7 @@
     </footer>
 
     <script>
-        const PLATFORM_FEE_PERCENT = {{ (float) ($feePercentage ?? config('rekberly.default_fee_percentage', 0)) }};
+        const PLATFORM_FEE_PERCENT = {{ (float) ($feePercentage ?? config('crispay.default_fee_percentage', 0)) }};
     </script>
     <script defer src="{{ asset('js/home-landing.js') }}?v={{ filemtime(public_path('js/home-landing.js')) }}"></script>
 </body>

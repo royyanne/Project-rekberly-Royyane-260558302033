@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'crispay-v3';
+const CACHE_VERSION = 'crispay-v4';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PUBLIC_PAGE_CACHE = `${CACHE_VERSION}-public-pages`;
 
@@ -23,7 +23,7 @@ const SAFE_STATIC_ASSETS = [
     '/css/mecha-hud.css',
     '/js/mecha-hud.js',
     '/js/connection-manager.js',
-    '/images/rekberly-mark.png',
+    '/images/crispay-mark.png',
     '/favicon-32x32.png',
     '/apple-touch-icon.png',
     '/manifest.webmanifest',

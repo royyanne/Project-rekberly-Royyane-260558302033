@@ -37,14 +37,14 @@ class SecurityHeaders
             }
         }
 
-        $permissionsPolicy = config('rekberly.security.permissions_policy');
+        $permissionsPolicy = config('crispay.security.permissions_policy');
 
         if (is_string($permissionsPolicy) && $permissionsPolicy !== '' && ! $response->headers->has('Permissions-Policy')) {
             $response->headers->set('Permissions-Policy', $permissionsPolicy);
         }
 
         if (
-            config('rekberly.security.hsts_enabled', true)
+            config('crispay.security.hsts_enabled', true)
             && $request->isSecure()
             && ! $response->headers->has('Strict-Transport-Security')
         ) {
@@ -52,7 +52,7 @@ class SecurityHeaders
         }
 
         if (
-            config('rekberly.security.csp_enabled', true)
+            config('crispay.security.csp_enabled', true)
             && ! $response->headers->has('Content-Security-Policy')
         ) {
             $response->headers->set('Content-Security-Policy', $this->buildContentSecurityPolicy($response));

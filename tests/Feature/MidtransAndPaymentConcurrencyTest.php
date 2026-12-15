@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Storage;
 uses(RefreshDatabase::class);
 
 test('SEC-01: Midtrans webhook rejects forged, empty, malformed, array-injected, and unknown-provider requests', function () {
-    config()->set('rekberly.payment_gateway', 'midtrans');
+    config()->set('crispay.payment_gateway', 'midtrans');
     config()->set('services.midtrans.server_key', 'SB-Mid-server-secret-test-key');
 
     $seller = User::factory()->create(['role' => UserRole::Seller]);
@@ -177,7 +177,7 @@ test('BUG-01: PaymentService prevents double-pay across multiple payments and su
 });
 
 test('BUG-01: Midtrans webhook rejects underpayment, overpayment, and tampered gateway_payload gross_amount via normalized bccomp', function () {
-    config()->set('rekberly.payment_gateway', 'midtrans');
+    config()->set('crispay.payment_gateway', 'midtrans');
     config()->set('services.midtrans.server_key', 'SB-Mid-server-bccomp-key');
 
     $seller = User::factory()->create(['role' => UserRole::Seller]);
@@ -264,8 +264,8 @@ test('BUG-01: PaymentStatus::tryFromNormalized handles lowercase/mixed-case webh
         ->and(PaymentStatus::tryFromNormalized('unknown_status'))->toBeNull()
         ->and(PaymentStatus::tryFromNormalized(null))->toBeNull();
 
-    config()->set('rekberly.payment_gateway', 'sandbox');
-    config()->set('rekberly.webhook_secret', 'case-norm-secret');
+    config()->set('crispay.payment_gateway', 'sandbox');
+    config()->set('crispay.webhook_secret', 'case-norm-secret');
 
     $seller = User::factory()->create(['role' => UserRole::Seller]);
     $buyer = User::factory()->create(['role' => UserRole::Buyer]);
@@ -304,7 +304,7 @@ test('BUG-01: PaymentStatus::tryFromNormalized handles lowercase/mixed-case webh
     $raw = json_encode($payload, JSON_THROW_ON_ERROR);
     $sig = hash_hmac('sha256', $raw, 'case-norm-secret');
 
-    $this->withHeaders(['X-Rekberly-Signature' => $sig])
+    $this->withHeaders(['X-CrisPay-Signature' => $sig])
         ->postJson('/webhooks/payment/sandbox', $payload)
         ->assertOk()
         ->assertJson(['status' => 'PROCESSED']);
@@ -322,7 +322,7 @@ test('BUG-01: PaymentStatus::tryFromNormalized handles lowercase/mixed-case webh
     $badRaw = json_encode($badPayload, JSON_THROW_ON_ERROR);
     $badSig = hash_hmac('sha256', $badRaw, 'case-norm-secret');
 
-    $this->withHeaders(['X-Rekberly-Signature' => $badSig])
+    $this->withHeaders(['X-CrisPay-Signature' => $badSig])
         ->postJson('/webhooks/payment/sandbox', $badPayload)
         ->assertOk()
         ->assertJson(['status' => 'FAILED']);
@@ -374,9 +374,9 @@ test('SEC-01 & SEC-02: guests and unauthorized users are blocked from protected 
 });
 
 test('BUG-01: webhook processing strictly validates currency against system and payment currency before amount verification', function () {
-    config()->set('rekberly.payment_gateway', 'sandbox');
-    config()->set('rekberly.webhook_secret', 'currency-check-secret');
-    config()->set('rekberly.currency', 'IDR');
+    config()->set('crispay.payment_gateway', 'sandbox');
+    config()->set('crispay.webhook_secret', 'currency-check-secret');
+    config()->set('crispay.currency', 'IDR');
 
     $seller = User::factory()->create(['role' => UserRole::Seller]);
     $buyer = User::factory()->create(['role' => UserRole::Buyer]);
@@ -414,7 +414,7 @@ test('BUG-01: webhook processing strictly validates currency against system and 
     $usdRaw = json_encode($usdPayload, JSON_THROW_ON_ERROR);
     $usdSig = hash_hmac('sha256', $usdRaw, 'currency-check-secret');
 
-    $this->withHeaders(['X-Rekberly-Signature' => $usdSig])
+    $this->withHeaders(['X-CrisPay-Signature' => $usdSig])
         ->postJson('/webhooks/payment/sandbox', $usdPayload)
         ->assertOk()
         ->assertJson(['status' => 'FAILED']);
@@ -431,7 +431,7 @@ test('BUG-01: webhook processing strictly validates currency against system and 
     $emptyRaw = json_encode($emptyCurrPayload, JSON_THROW_ON_ERROR);
     $emptySig = hash_hmac('sha256', $emptyRaw, 'currency-check-secret');
 
-    $this->withHeaders(['X-Rekberly-Signature' => $emptySig])
+    $this->withHeaders(['X-CrisPay-Signature' => $emptySig])
         ->postJson('/webhooks/payment/sandbox', $emptyCurrPayload)
         ->assertOk()
         ->assertJson(['status' => 'FAILED']);
@@ -450,7 +450,7 @@ test('BUG-01: webhook processing strictly validates currency against system and 
     $idrRaw = json_encode($idrPayload, JSON_THROW_ON_ERROR);
     $idrSig = hash_hmac('sha256', $idrRaw, 'currency-check-secret');
 
-    $this->withHeaders(['X-Rekberly-Signature' => $idrSig])
+    $this->withHeaders(['X-CrisPay-Signature' => $idrSig])
         ->postJson('/webhooks/payment/sandbox', $idrPayload)
         ->assertOk()
         ->assertJson(['status' => 'FAILED']);

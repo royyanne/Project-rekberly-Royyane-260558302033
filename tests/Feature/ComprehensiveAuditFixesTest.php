@@ -41,7 +41,7 @@ test('midtrans webhook accepts rounded integer gross_amount for decimal total an
     $serverKey = 'SB-Mid-server-decimal-key';
 
     config([
-        'rekberly.payment_gateway' => 'midtrans',
+        'crispay.payment_gateway' => 'midtrans',
         'services.midtrans.server_key' => $serverKey,
         'services.midtrans.client_key' => 'SB-Mid-client-decimal-key',
     ]);
@@ -147,8 +147,8 @@ test('midtrans webhook accepts rounded integer gross_amount for decimal total an
 
 test('oversized webhook fields truncate safely and do not return 500', function (): void {
     config([
-        'rekberly.payment_gateway' => 'sandbox',
-        'rekberly.webhook_secret' => 'test-secret',
+        'crispay.payment_gateway' => 'sandbox',
+        'crispay.webhook_secret' => 'test-secret',
     ]);
 
     $oversized = str_repeat('X', 220);
@@ -215,7 +215,7 @@ test('stale expire and failed webhooks do not overwrite paid payments or expire 
     $serverKey = 'SB-Mid-server-stale-key';
 
     config([
-        'rekberly.payment_gateway' => 'midtrans',
+        'crispay.payment_gateway' => 'midtrans',
         'services.midtrans.server_key' => $serverKey,
     ]);
 
@@ -715,7 +715,7 @@ test('unapproved email matched buyer does not see chat form and soft deleted use
 test('pay page hides midtrans snap while manual qris is verifying and receipt stamp matches transaction status', function (): void {
     Http::fake();
     config([
-        'rekberly.payment_gateway' => 'midtrans',
+        'crispay.payment_gateway' => 'midtrans',
         'services.midtrans.server_key' => 'SB-Mid-server-test-key',
         'services.midtrans.client_key' => 'SB-Mid-client-test-key',
     ]);

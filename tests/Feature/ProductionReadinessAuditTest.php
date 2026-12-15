@@ -13,19 +13,19 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 uses(RefreshDatabase::class);
 
 test('TrustProxies reads trusted proxies from config and honors X-Forwarded-Proto only when configured', function () {
-    config()->set('rekberly.security.force_https', true);
-    config()->set('rekberly.security.trusted_proxies', null);
+    config()->set('crispay.security.force_https', true);
+    config()->set('crispay.security.trusted_proxies', null);
 
     $this->withServerVariables(['REMOTE_ADDR' => '10.0.0.5'])
         ->withHeader('X-Forwarded-Proto', 'https')
-        ->get('http://rekberly.test/tentang')
+        ->get('http://crispay.test/tentang')
         ->assertStatus(301);
 
-    config()->set('rekberly.security.trusted_proxies', '10.0.0.5');
+    config()->set('crispay.security.trusted_proxies', '10.0.0.5');
 
     $this->withServerVariables(['REMOTE_ADDR' => '10.0.0.5'])
         ->withHeader('X-Forwarded-Proto', 'https')
-        ->get('http://rekberly.test/tentang')
+        ->get('http://crispay.test/tentang')
         ->assertOk();
 });
 
@@ -41,35 +41,35 @@ test('scheduled transaction maintenance commands enforce withoutOverlapping', fu
 });
 
 test('public home and contact pages do not expose dummy contacts and render configured official support channels', function () {
-    config()->set('rekberly.support.email', '');
-    config()->set('rekberly.support.whatsapp', '');
-    config()->set('rekberly.support.telegram', '');
+    config()->set('crispay.support.email', '');
+    config()->set('crispay.support.whatsapp', '');
+    config()->set('crispay.support.telegram', '');
 
     $this->get(route('home'))
         ->assertOk()
         ->assertDontSee('628110000001')
-        ->assertDontSee('rekberly_support');
+        ->assertDontSee('crispay_support');
 
     $this->get(route('contact'))
         ->assertOk()
-        ->assertDontSee('support@rekberly.local')
+        ->assertDontSee('support@crispay.local')
         ->assertSee('Live Chat Dukungan');
 
-    PlatformSetting::query()->create(['key' => 'support_email', 'value' => 'cs@rekberly.id', 'type' => 'string']);
+    PlatformSetting::query()->create(['key' => 'support_email', 'value' => 'cs@crispay.id', 'type' => 'string']);
     PlatformSetting::query()->create(['key' => 'support_whatsapp', 'value' => '+62 812-3456-7890', 'type' => 'string']);
-    PlatformSetting::query()->create(['key' => 'support_telegram', 'value' => '@rekberly_official', 'type' => 'string']);
+    PlatformSetting::query()->create(['key' => 'support_telegram', 'value' => '@crispay_official', 'type' => 'string']);
     PlatformSetting::query()->create(['key' => 'support_hours', 'value' => 'Senin - Minggu, 08.00 - 22.00 WIB', 'type' => 'string']);
 
     $this->get(route('home'))
         ->assertOk()
         ->assertSee('https://wa.me/6281234567890', false)
-        ->assertSee('https://t.me/rekberly_official', false);
+        ->assertSee('https://t.me/crispay_official', false);
 
     $this->get(route('contact'))
         ->assertOk()
-        ->assertSee('cs@rekberly.id')
+        ->assertSee('cs@crispay.id')
         ->assertSee('+62 812-3456-7890')
-        ->assertSee('@rekberly_official')
+        ->assertSee('@crispay_official')
         ->assertSee('Senin - Minggu, 08.00 - 22.00 WIB');
 });
 
@@ -88,9 +88,9 @@ test('admin can update official support contacts via platform settings with vali
     $this->actingAs($admin)
         ->put(route('admin.settings.update'), [
             'settings' => [
-                'support_email' => 'support@rekberly.id',
+                'support_email' => 'support@crispay.id',
                 'support_whatsapp' => '6281299998888',
-                'support_telegram' => 'rekberly_cs',
+                'support_telegram' => 'crispay_cs',
                 'support_hours' => '24 Jam / 7 Hari',
             ],
             'reason' => 'Memperbarui kontak resmi dukungan pelanggan.',
@@ -98,9 +98,9 @@ test('admin can update official support contacts via platform settings with vali
         ->assertRedirect()
         ->assertSessionHas('success');
 
-    expect(PlatformSetting::getValue('support_email'))->toBe('support@rekberly.id')
+    expect(PlatformSetting::getValue('support_email'))->toBe('support@crispay.id')
         ->and(PlatformSetting::getValue('support_whatsapp'))->toBe('6281299998888')
-        ->and(PlatformSetting::getValue('support_telegram'))->toBe('rekberly_cs')
+        ->and(PlatformSetting::getValue('support_telegram'))->toBe('crispay_cs')
         ->and(PlatformSetting::getValue('support_hours'))->toBe('24 Jam / 7 Hari');
 });
 

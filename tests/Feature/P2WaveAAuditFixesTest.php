@@ -279,8 +279,8 @@ test('BUG-08: GET /admin/settings is strictly read-only while still rendering de
 });
 
 test('PBUG-01: WebhookService handles duplicate event_id idempotently without duplicate records or re-processing', function () {
-    config()->set('rekberly.payment_gateway', 'sandbox');
-    config()->set('rekberly.webhook_secret', 'test-webhook-secret');
+    config()->set('crispay.payment_gateway', 'sandbox');
+    config()->set('crispay.webhook_secret', 'test-webhook-secret');
 
     $seller = User::factory()->create(['role' => UserRole::Seller]);
     $buyer = User::factory()->create(['role' => UserRole::Buyer]);
@@ -317,7 +317,7 @@ test('PBUG-01: WebhookService handles duplicate event_id idempotently without du
     ];
     $rawPayload = json_encode($payload, JSON_THROW_ON_ERROR);
     $signature = hash_hmac('sha256', $rawPayload, 'test-webhook-secret');
-    $headers = ['x-rekberly-signature' => [$signature]];
+    $headers = ['x-crispay-signature' => [$signature]];
 
     $webhookService = app(WebhookService::class);
 

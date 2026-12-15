@@ -173,7 +173,7 @@ class MidtransPaymentGateway implements PaymentGatewayInterface
         $rawGrossAmount = $payload['gross_amount'] ?? 0;
         $rawCurrency = array_key_exists('currency', $payload)
             ? $payload['currency']
-            : (string) config('rekberly.currency', 'IDR');
+            : (string) config('crispay.currency', 'IDR');
         $currency = is_scalar($rawCurrency) ? strtoupper(trim((string) $rawCurrency)) : '';
 
         $transactionStatus = is_scalar($rawTxStatus) ? strtolower((string) $rawTxStatus) : '';

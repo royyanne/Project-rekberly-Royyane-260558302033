@@ -17,16 +17,16 @@ use Illuminate\Support\Facades\Http;
 uses(RefreshDatabase::class);
 
 test('payment gateway interface binds dynamically based on config', function (): void {
-    config(['rekberly.payment_gateway' => 'sandbox']);
+    config(['crispay.payment_gateway' => 'sandbox']);
     expect(app(PaymentGatewayInterface::class))->toBeInstanceOf(SandboxPaymentGateway::class);
 
-    config(['rekberly.payment_gateway' => 'midtrans']);
+    config(['crispay.payment_gateway' => 'midtrans']);
     expect(app(PaymentGatewayInterface::class))->toBeInstanceOf(MidtransPaymentGateway::class);
 });
 
 test('buyer payment page creates midtrans snap token with server-locked total amount', function (): void {
     config([
-        'rekberly.payment_gateway' => 'midtrans',
+        'crispay.payment_gateway' => 'midtrans',
         'services.midtrans.server_key' => 'SB-Mid-server-test-key',
         'services.midtrans.client_key' => 'SB-Mid-client-test-key',
         'services.midtrans.is_production' => false,
@@ -76,7 +76,7 @@ test('midtrans webhook verifies sha512 signature, maps statuses, and handles ide
     $serverKey = 'SB-Mid-server-test-key';
 
     config([
-        'rekberly.payment_gateway' => 'midtrans',
+        'crispay.payment_gateway' => 'midtrans',
         'services.midtrans.server_key' => $serverKey,
         'services.midtrans.client_key' => 'SB-Mid-client-test-key',
     ]);

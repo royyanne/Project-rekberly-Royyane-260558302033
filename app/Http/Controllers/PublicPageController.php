@@ -10,7 +10,7 @@ class PublicPageController extends Controller
 {
     public function home(): View
     {
-        $defaultFee = (float) config('rekberly.default_fee_percentage', 0);
+        $defaultFee = (float) config('crispay.default_fee_percentage', 0);
 
         try {
             $rawFee = PlatformSetting::getValue('default_fee_percentage', $defaultFee);
@@ -68,10 +68,10 @@ class PublicPageController extends Controller
      */
     private function resolveSupportContacts(): array
     {
-        $defaultEmail = trim((string) config('rekberly.support.email', ''));
-        $defaultWhatsapp = trim((string) config('rekberly.support.whatsapp', ''));
-        $defaultTelegram = trim((string) config('rekberly.support.telegram', ''));
-        $defaultHours = trim((string) config('rekberly.support.hours', 'Setiap Hari, 08.00 - 22.00 WIB'));
+        $defaultEmail = trim((string) config('crispay.support.email', ''));
+        $defaultWhatsapp = trim((string) config('crispay.support.whatsapp', ''));
+        $defaultTelegram = trim((string) config('crispay.support.telegram', ''));
+        $defaultHours = trim((string) config('crispay.support.hours', 'Setiap Hari, 08.00 - 22.00 WIB'));
 
         try {
             $email = trim((string) PlatformSetting::getValue('support_email', $defaultEmail));

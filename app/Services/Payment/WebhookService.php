@@ -34,7 +34,7 @@ class WebhookService
         $parsedEventType = is_scalar($parsed['event_type'] ?? null) ? trim((string) $parsed['event_type']) : 'payment.status';
         $parsedPaymentRef = is_scalar($parsed['payment_reference'] ?? null) ? trim((string) $parsed['payment_reference']) : '';
         $parsedTxCode = is_scalar($parsed['transaction_code'] ?? null) ? trim((string) $parsed['transaction_code']) : '';
-        $expectedSystemCurrency = strtoupper(trim((string) config('rekberly.currency', 'IDR')));
+        $expectedSystemCurrency = strtoupper(trim((string) config('crispay.currency', 'IDR')));
         $parsedCurrency = is_scalar($parsed['currency'] ?? null)
             ? strtoupper(trim((string) $parsed['currency']))
             : '';
@@ -263,7 +263,7 @@ class WebhookService
             'set-cookie',
             'x-api-key',
             'x-auth-token',
-            'x-rekberly-signature',
+            'x-crispay-signature',
             'x-signature',
             'x-webhook-secret',
             'x-csrf-token',

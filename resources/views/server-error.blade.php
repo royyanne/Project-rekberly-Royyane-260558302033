@@ -19,7 +19,7 @@
         <div class="hud-card p-6 sm:p-8 space-y-6 border border-amber-500/40 shadow-[0_0_40px_-15px_rgba(245,158,11,0.45)]">
             <div class="flex items-center justify-between gap-3">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                    <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40">
+                    <img src="{{ asset('images/crispay-mark.png') }}?v=3" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40">
                     <div>
                         <span class="text-base font-extrabold tracking-wider text-[#F8FAFC]">CrisPay</span>
                         <span class="block text-[10px] font-mono uppercase tracking-[0.16em] text-[#00F0FF]">System Status</span>
