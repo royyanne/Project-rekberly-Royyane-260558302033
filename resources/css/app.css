@@ -129,42 +129,42 @@
     }
 }
 
-/* CrisPay Clean Deep Obsidian Dark Theme for Authenticated & Public Layouts */
+/* CrisPay Crystal Glass Dark Theme for Authenticated & Public Layouts */
 body.dark-app {
-    background-color: #060B12;
+    background-color: #050B14;
     color: #F8FAFC;
 }
 
 body.dark-app main .bg-white:not(.qris-qr-frame) {
-    background-color: rgba(13, 22, 35, 0.92);
-    border-color: rgba(148, 163, 184, 0.16);
+    background-color: rgba(15, 25, 38, 0.74);
+    border-color: rgba(148, 210, 235, 0.22);
     color: #F8FAFC;
 }
 
 body.dark-app main .bg-slate-50,
 body.dark-app main .bg-slate-100 {
-    background-color: #09111C;
-    border-color: rgba(148, 163, 184, 0.14);
+    background-color: rgba(11, 20, 32, 0.72);
+    border-color: rgba(148, 210, 235, 0.18);
 }
 
 body.dark-app main thead {
-    background-color: #09111C;
-    color: #94A3B8;
+    background-color: rgba(9, 16, 28, 0.85);
+    color: #7DD3FC;
 }
 
 body.dark-app main tbody {
-    border-color: rgba(148, 163, 184, 0.12);
+    border-color: rgba(148, 210, 235, 0.12);
 }
 
 body.dark-app main tr:hover {
-    background-color: rgba(148, 163, 184, 0.06);
+    background-color: rgba(125, 211, 252, 0.06);
 }
 
 body.dark-app main .divide-slate-100 > :not(:last-child),
 body.dark-app main .border-slate-100,
 body.dark-app main .border-slate-200,
 body.dark-app main .border-slate-200\/80 {
-    border-color: rgba(148, 163, 184, 0.14);
+    border-color: rgba(148, 210, 235, 0.16);
 }
 
 body.dark-app main .text-slate-900,
@@ -184,14 +184,14 @@ body.dark-app main .text-slate-500 {
 body.dark-app main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
 body.dark-app main select,
 body.dark-app main textarea {
-    background-color: #09111C;
-    border-color: rgba(148, 163, 184, 0.2);
+    background-color: rgba(9, 16, 28, 0.82);
+    border-color: rgba(148, 210, 235, 0.22);
     color: #F8FAFC;
 }
 
 body.dark-app main input[type="file"] {
-    background-color: #09111C;
-    border-color: rgba(148, 163, 184, 0.2);
+    background-color: rgba(9, 16, 28, 0.82);
+    border-color: rgba(148, 210, 235, 0.22);
     color: #CBD5E1;
 }
 

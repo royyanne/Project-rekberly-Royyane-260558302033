@@ -38,10 +38,10 @@
     <div class="cyber-ambient-glow" aria-hidden="true"></div>
 
     <!-- Top Bar -->
-    <header class="sticky top-0 z-40 bg-[#060B12]/95 backdrop-blur-md border-b border-slate-800/80">
+    <header class="sticky top-0 z-40 bg-[#060B14]/88 backdrop-blur-xl border-b border-cyan-500/20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <a href="{{ route('home') }}" class="flex items-center gap-3 shrink-0">
-                <img src="{{ asset('images/crispay-mark.png') }}?v=5" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-slate-700/80">
+                <img src="{{ asset('images/crispay-mark.png') }}?v=5" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-4px_rgba(6,182,212,0.65)]">
                 <span class="font-jakarta text-lg font-extrabold tracking-tight text-white">CrisPay</span>
             </a>
             <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold">
@@ -83,7 +83,7 @@
                     ] as [$stepId, $stepTitle, $isDone, $isCurrent])
                         <div class="flex items-center {{ $stepId < 4 ? 'flex-1' : '' }}">
                             <div class="flex items-center gap-2.5 shrink-0">
-                                <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold {{ $isDone ? 'bg-[#10B981] text-slate-950' : ($isCurrent ? 'bg-gradient-to-br from-[#3B82F6] to-[#06B6D4] text-white ring-4 ring-cyan-500/20' : 'bg-[#090D16] border border-slate-700 text-slate-400') }}">
+                                <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold {{ $isDone ? 'bg-[#10B981] text-slate-950 shadow-[0_0_16px_-2px_rgba(16,185,129,0.75)]' : ($isCurrent ? 'bg-gradient-to-br from-[#3B82F6] to-[#06B6D4] text-white ring-4 ring-cyan-500/20 shadow-[0_0_20px_-2px_rgba(6,182,212,0.75)]' : 'bg-[#090D16] border border-slate-700 text-slate-400') }}">
                                     {{ $isDone ? '✓' : $stepId }}
                                 </div>
                                 <span class="text-xs font-bold {{ $isCurrent ? 'text-white' : ($isDone ? 'text-[#10B981]' : 'text-slate-400') }}">{{ $stepTitle }}</span>
@@ -180,7 +180,7 @@
                         </button>
                         <input id="chat-input" type="text" placeholder="Tulis pesan atau kirim bukti screenshot..."
                                class="flex-1 rounded-xl border border-slate-700/80 bg-[#111827] text-slate-100 px-3.5 py-2.5 text-sm focus:border-[#06B6D4] focus:ring-4 focus:ring-[#06B6D4]/20 outline-none transition">
-                        <button type="submit" class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#06B6D4] text-white text-sm font-semibold hover:brightness-110 active:scale-95 transition shrink-0">
+                        <button type="submit" class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#06B6D4] text-white text-sm font-semibold hover:brightness-110 shadow-[0_0_20px_-5px_rgba(6,182,212,0.6)] active:scale-95 transition shrink-0">
                             <span class="hidden sm:inline">Kirim</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m22 2-7 20-4-9-9-4Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 2 11 13"/></svg>
                         </button>
@@ -225,7 +225,7 @@
                     <div id="panel-buyer" class="role-panel space-y-3">
                         <p class="text-xs text-slate-400 leading-relaxed">Cek akun yang dikirim penjual (login, ganti password &amp; email). Jika sudah sesuai, cairkan dana ke penjual.</p>
                         <button id="btn-confirm" type="button" onclick="openModal('confirm-modal')"
-                                class="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#10B981] to-emerald-500 text-slate-950 text-sm font-extrabold hover:brightness-110 active:scale-95 transition">
+                                class="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#10B981] to-emerald-500 text-slate-950 text-sm font-extrabold hover:brightness-110 shadow-[0_0_24px_-4px_rgba(16,185,129,0.65)] active:scale-95 transition">
                             Konfirmasi Pesanan Sesuai &amp; Cairkan Dana
                         </button>
                         <button id="btn-dispute" type="button" onclick="openModal('dispute-modal')"
@@ -243,7 +243,7 @@
                         </div>
                         <input id="handover-note" type="text" placeholder="Catatan: data login dikirim via chat" class="w-full rounded-xl border border-slate-700 bg-[#090D16] text-slate-100 px-3 py-2 text-xs">
                         <button id="btn-shipped" type="button" onclick="markShipped()"
-                                class="w-full px-5 py-3 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#06B6D4] text-white text-sm font-extrabold hover:brightness-110 transition">
+                                class="w-full px-5 py-3 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#06B6D4] text-white text-sm font-extrabold hover:brightness-110 shadow-[0_0_20px_-4px_rgba(59,130,246,0.6)] transition">
                             Tandai Pesanan Sudah Dikirim
                         </button>
                     </div>

@@ -39,11 +39,11 @@
     <div class="cyber-grid-layer" aria-hidden="true"></div>
     <div class="cyber-ambient-glow" aria-hidden="true"></div>
 
-    <header class="bg-[#060B12]/95 backdrop-blur-md border-b border-slate-800/80 sticky top-0 z-40">
+    <header class="bg-[#060B14]/88 backdrop-blur-xl border-b border-cyan-500/20 sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 group">
-                    <img src="{{ asset('images/crispay-mark.png') }}?v=5" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-slate-700/80 group-hover:scale-105 transition">
+                    <img src="{{ asset('images/crispay-mark.png') }}?v=5" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-2px_rgba(0,240,255,0.65)] group-hover:scale-105 transition">
                     <div>
                         <span class="text-lg font-extrabold tracking-wider text-[#F8FAFC]">CrisPay</span>
                         <span class="hidden sm:block text-[11px] text-[#00F0FF]/80 leading-none font-mono">Transaksi Nyaman, Semua Jadi Aman.</span>
@@ -69,19 +69,19 @@
                     >
                         <span class="relative flex h-2 w-2 shrink-0">
                             <span data-connection-ping class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
-                            <span data-connection-dot class="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]"></span>
+                            <span data-connection-dot class="relative inline-flex rounded-full h-2 w-2 bg-[#10B981] shadow-[0_0_8px_#10B981]"></span>
                         </span>
                         <span data-connection-label>Online</span>
                     </button>
                     @auth
-                        <a href="{{ route('dashboard') }}" class="hud-btn inline-flex items-center px-4 py-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#22D3EE] text-slate-950 text-sm font-bold transition">
+                        <a href="{{ route('dashboard') }}" class="hud-btn inline-flex items-center px-4 py-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 text-sm font-bold shadow-[0_0_18px_-4px_rgba(0,240,255,0.65)] transition">
                             Dashboard
                         </a>
                     @else
                         <a href="{{ route('login') }}" class="hud-btn px-4 py-2 rounded-xl border border-cyan-500/30 text-sm font-semibold text-[#F8FAFC] hover:bg-cyan-500/10 transition">
                             Masuk
                         </a>
-                        <a href="{{ route('register') }}" class="hud-btn px-4 py-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#22D3EE] text-slate-950 text-sm font-bold transition">
+                        <a href="{{ route('register') }}" class="hud-btn px-4 py-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 text-sm font-bold shadow-[0_0_18px_-4px_rgba(0,240,255,0.65)] transition">
                             Daftar Akun
                         </a>
                     @endauth
@@ -95,7 +95,7 @@
             </div>
         </div>
 
-        <div id="mobile-nav" class="hidden md:hidden border-t border-slate-800/80 bg-[#060B12] px-4 py-4 space-y-2">
+        <div id="mobile-nav" class="hidden md:hidden border-t border-cyan-500/20 bg-[#060B14]/95 px-4 py-4 space-y-2">
             <a href="{{ route('home') }}" class="block px-3 py-2 rounded-xl text-sm font-medium text-[#94A3B8] hover:text-[#00F0FF] hover:bg-cyan-500/10">Beranda</a>
             <a href="{{ route('how-it-works') }}" class="block px-3 py-2 rounded-xl text-sm font-medium text-[#94A3B8] hover:text-[#00F0FF] hover:bg-cyan-500/10">Cara Kerja</a>
             <a href="{{ route('about') }}" class="block px-3 py-2 rounded-xl text-sm font-medium text-[#94A3B8] hover:text-[#00F0FF] hover:bg-cyan-500/10">Tentang</a>
@@ -103,10 +103,10 @@
             <a href="{{ route('contact') }}" class="block px-3 py-2 rounded-xl text-sm font-medium text-[#94A3B8] hover:text-[#00F0FF] hover:bg-cyan-500/10">Kontak</a>
             <div class="pt-2 border-t border-cyan-500/20 flex flex-col gap-2">
                 @auth
-                    <a href="{{ route('dashboard') }}" class="hud-btn w-full text-center px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#22D3EE] text-slate-950 text-sm font-bold">Dashboard</a>
+                    <a href="{{ route('dashboard') }}" class="hud-btn w-full text-center px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 text-sm font-bold">Dashboard</a>
                 @else
                     <a href="{{ route('login') }}" class="hud-btn w-full text-center px-4 py-2.5 rounded-xl border border-cyan-500/30 text-sm font-semibold text-[#F8FAFC]">Masuk</a>
-                    <a href="{{ route('register') }}" class="hud-btn w-full text-center px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#22D3EE] text-slate-950 text-sm font-bold">Daftar Akun</a>
+                    <a href="{{ route('register') }}" class="hud-btn w-full text-center px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 text-sm font-bold">Daftar Akun</a>
                 @endauth
             </div>
         </div>
@@ -123,12 +123,12 @@
         @yield('content')
     </main>
 
-    <footer class="relative z-10 bg-[#060B12] border-t border-slate-800/80 text-[#94A3B8] mt-16">
+    <footer class="relative z-10 bg-[#060B14]/90 border-t border-cyan-500/20 text-[#94A3B8] mt-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div class="md:col-span-2">
                     <div class="flex items-center gap-2.5 mb-3">
-                        <img src="{{ asset('images/crispay-mark.png') }}?v=5" alt="Logo CrisPay" class="w-8 h-8 rounded-xl object-cover border border-slate-700/80">
+                        <img src="{{ asset('images/crispay-mark.png') }}?v=5" alt="Logo CrisPay" class="w-8 h-8 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_16px_-2px_rgba(0,240,255,0.55)]">
                         <span class="text-lg font-extrabold text-[#F8FAFC] tracking-wider">CrisPay</span>
                     </div>
                     <p class="text-sm text-[#94A3B8] max-w-md leading-relaxed">
