@@ -7,7 +7,7 @@
 <div class="space-y-8">
     <!-- Antrean Verifikasi Pembayaran Manual QRIS -->
     <div class="hud-card overflow-hidden">
-        <div class="px-6 py-4 border-b border-cyan-500/20 flex items-center justify-between">
+        <div class="px-6 py-4 border-b border-slate-800/80 flex items-center justify-between">
             <div>
                 <h2 class="font-bold text-slate-100">Antrean Verifikasi Pembayaran (QRIS Manual)</h2>
                 <p class="text-xs text-slate-400">Periksa kesesuaian nominal dan bukti transfer sebelum mengonfirmasi lunas.</p>
@@ -84,7 +84,7 @@
 
     <!-- Riwayat Semua Pembayaran -->
     <div class="hud-card overflow-hidden">
-        <div class="px-6 py-4 border-b border-cyan-500/20">
+        <div class="px-6 py-4 border-b border-slate-800/80">
             <h2 class="font-bold text-slate-100">Riwayat Pembayaran</h2>
         </div>
         <div class="overflow-x-auto">
@@ -115,12 +115,12 @@
                 </tbody>
             </table>
         </div>
-        <div class="p-4 border-t border-cyan-500/15">{{ $payments->links() }}</div>
+        <div class="p-4 border-t border-slate-800/80">{{ $payments->links() }}</div>
     </div>
 
     <!-- Log Webhook -->
     <div class="hud-card overflow-hidden">
-        <div class="px-6 py-4 border-b border-cyan-500/20">
+        <div class="px-6 py-4 border-b border-slate-800/80">
             <h2 class="font-bold text-slate-100">Log Webhook Pembayaran</h2>
         </div>
         <div class="overflow-x-auto">
@@ -151,7 +151,7 @@
                 </tbody>
             </table>
         </div>
-        <div class="p-4 border-t border-cyan-500/15">{{ $webhooks->links() }}</div>
+        <div class="p-4 border-t border-slate-800/80">{{ $webhooks->links() }}</div>
     </div>
 </div>
 @endsection

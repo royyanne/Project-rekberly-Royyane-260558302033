@@ -1,7 +1,6 @@
 <section id="kalkulator" class="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="hud-card animate-hud-boot overflow-hidden p-6 sm:p-10 hover:-translate-y-1">
-        <div class="pointer-events-none absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[#06B6D4]/10 blur-3xl" aria-hidden="true"></div>
-
+        
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative">
             <!-- Kiri: Info & Skema Tarif -->
             <div class="lg:col-span-5 space-y-4">

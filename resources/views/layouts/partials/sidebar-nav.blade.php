@@ -24,7 +24,7 @@
     </a>
 @endforeach
 
-<div class="pt-3 mt-3 border-t border-cyan-500/15 space-y-1.5">
+<div class="pt-3 mt-3 border-t border-slate-800/80 space-y-1.5">
     @foreach($utilityNavItems as $item)
         @php
             $badge = (int) ($item['badge'] ?? 0);

@@ -12,7 +12,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div class="lg:col-span-7 space-y-3">
                 <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-[#00F0FF]/15 border border-[#00F0FF]/40 text-[#00F0FF] flex items-center justify-center animate-float-slow shrink-0 shadow-[0_0_18px_-3px_rgba(0,240,255,0.5)]">
+                    <div class="w-11 h-11 rounded-2xl bg-[#00F0FF]/15 border border-[#00F0FF]/40 text-[#00F0FF] flex items-center justify-center animate-float-slow shrink-0">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                         </svg>
@@ -31,7 +31,7 @@
                 </p>
 
                 <div class="flex flex-wrap gap-2.5 pt-1">
-                    <a href="{{ route('buyer.invitations.index') }}" class="hud-btn px-4 py-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 text-xs sm:text-sm font-extrabold shadow-[0_0_18px_-4px_rgba(0,240,255,0.6)] active:scale-95 transition">
+                    <a href="{{ route('buyer.invitations.index') }}" class="hud-btn px-4 py-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 text-xs sm:text-sm font-extrabold active:scale-95 transition">
                         Undangan ({{ $stats['invitations'] }})
                     </a>
                     <a href="{{ route('buyer.transactions.index') }}" class="hud-action-btn px-4 py-2 rounded-xl bg-[#080E1A] border border-cyan-500/35 text-[#00F0FF] text-xs sm:text-sm font-semibold active:scale-95 transition">
@@ -132,7 +132,7 @@
                             </div>
                         </div>
 
-                        <div class="flex items-center justify-between pt-3 border-t border-cyan-500/15">
+                        <div class="flex items-center justify-between pt-3 border-t border-slate-800/80">
                             <p class="text-sm font-extrabold text-[#F8FAFC] tabular-nums">{{ $tx->formattedTotalAmount() }}</p>
                             <div class="flex items-center gap-2">
                                 @can('pay', $tx)

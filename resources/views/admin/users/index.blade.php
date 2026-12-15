@@ -96,7 +96,7 @@
                 </tbody>
             </table>
         </div>
-        <div class="p-4 border-t border-cyan-500/20">{{ $users->links() }}</div>
+        <div class="p-4 border-t border-slate-800/80">{{ $users->links() }}</div>
     </div>
 </div>
 @endsection

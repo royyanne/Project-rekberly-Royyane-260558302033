@@ -105,8 +105,8 @@
 
     <div class="min-h-screen flex relative z-10">
         <!-- Sidebar Desktop -->
-        <aside class="hidden lg:flex lg:flex-col lg:w-72 bg-[#070D19]/92 backdrop-blur-xl text-[#F8FAFC] border-r border-cyan-500/20 shrink-0 shadow-[4px_0_30px_-10px_rgba(0,240,255,0.18)]">
-            <div class="h-16 flex items-center justify-between px-6 border-b border-cyan-500/20">
+        <aside class="hidden lg:flex lg:flex-col lg:w-72 bg-[#080F1A] text-[#F8FAFC] border-r border-slate-800/80 shrink-0">
+            <div class="h-16 flex items-center justify-between px-6 border-b border-slate-800/80">
                 <a href="{{ route('home') }}" class="flex items-center gap-3 group">
                     <img src="{{ asset('images/crispay-mark.png') }}?v=6" alt="Logo CrisPay" class="w-9 h-9 object-contain group-hover:scale-105 transition-transform duration-200">
                     <div>
@@ -116,11 +116,11 @@
                 </a>
                 <span class="relative flex h-2.5 w-2.5" title="Terhubung ke server CrisPay" data-connection-indicator data-indicator-variant="dot">
                     <span data-connection-ping class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
-                    <span data-connection-dot class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#10B981] shadow-[0_0_8px_#10B981]"></span>
+                    <span data-connection-dot class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#10B981]"></span>
                 </span>
             </div>
 
-            <div class="p-4 border-b border-cyan-500/15">
+            <div class="p-4 border-b border-slate-800/80">
                 <div class="hud-card p-3.5 flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2563EB]/30 to-[#00F0FF]/25 border border-[#00F0FF]/40 text-[#00F0FF] font-extrabold text-sm flex items-center justify-center shrink-0">
                         {{ $initials }}
@@ -144,7 +144,7 @@
                 ])
             </nav>
 
-            <div class="p-4 border-t border-cyan-500/15">
+            <div class="p-4 border-t border-slate-800/80">
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="hud-btn w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold text-rose-300 border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-left active:scale-95 transition">
@@ -156,17 +156,15 @@
 
         <!-- Main Content -->
         <div class="flex-1 flex flex-col min-w-0">
-            <header class="sticky top-0 z-30 h-16 bg-[#060B14]/88 backdrop-blur-xl border-b border-cyan-500/20 flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+            <header class="sticky top-0 z-30 h-16 bg-[#060B12]/95 backdrop-blur-md border-b border-slate-800/80 flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center gap-3 min-w-0">
                     <button type="button" onclick="toggleMobileDrawer()" class="lg:hidden p-2 rounded-xl border border-cyan-500/30 bg-[#0B1324]/80 text-[#00F0FF] hover:bg-cyan-500/10 active:scale-95 transition" aria-label="Menu">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
                     </button>
-                    <h1 class="text-sm sm:text-base font-extrabold tracking-wide text-[#F8FAFC] truncate flex items-center gap-1.5">
-                        <span class="text-[#00F0FF] font-mono">[</span>
-                        <span class="truncate">@yield('header', 'Dashboard')</span>
-                        <span class="text-[#00F0FF] font-mono">]</span>
+                    <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-[#F8FAFC] truncate">
+                        @yield('header', 'Dashboard')
                     </h1>
                 </div>
 
@@ -182,7 +180,7 @@
                     >
                         <span class="relative flex h-2 w-2 shrink-0">
                             <span data-connection-ping class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
-                            <span data-connection-dot class="relative inline-flex rounded-full h-2 w-2 bg-[#10B981] shadow-[0_0_8px_#10B981]"></span>
+                            <span data-connection-dot class="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]"></span>
                         </span>
                         <span data-connection-label class="hidden xs:inline sm:inline">Online</span>
                     </button>
@@ -206,7 +204,7 @@
                     <livewire:notification-bell />
 
                     <a href="{{ route('profile.edit') }}" class="flex items-center gap-2.5 pl-3 border-l border-cyan-500/20 group">
-                        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#00F0FF] text-slate-950 text-xs font-extrabold flex items-center justify-center shadow-[0_0_12px_rgba(0,240,255,0.45)] group-hover:scale-105 transition-transform">
+                        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#00F0FF] text-slate-950 text-xs font-extrabold flex items-center justify-center group-hover:scale-105 transition-transform">
                             {{ $initials }}
                         </div>
                         <span class="text-sm font-semibold text-[#F8FAFC] group-hover:text-[#00F0FF] hidden sm:inline transition">
@@ -218,10 +216,13 @@
 
             <!-- Mobile Sidebar Drawer Overlay -->
             <div id="mobile-sidebar-backdrop" onclick="toggleMobileDrawer()" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-xs lg:hidden transition-opacity duration-200"></div>
-            <div id="mobile-sidebar" class="hidden fixed inset-y-0 left-0 z-50 w-72 bg-[#070D19]/95 backdrop-blur-xl text-[#F8FAFC] border-r border-cyan-500/25 shadow-2xl lg:hidden flex flex-col -translate-x-full transition-transform duration-200 ease-out">
-                <div class="h-16 flex items-center justify-between px-5 border-b border-cyan-500/20">
-                    <span class="text-lg font-extrabold tracking-wider text-[#F8FAFC]">CrisPay <span class="text-[#00F0FF] text-xs font-mono">HUD</span></span>
-                    <button type="button" onclick="toggleMobileDrawer()" class="p-2 rounded-xl text-[#94A3B8] hover:text-[#00F0FF]" aria-label="Tutup Menu">&times;</button>
+            <div id="mobile-sidebar" class="hidden fixed inset-y-0 left-0 z-50 w-72 bg-[#080F1A] text-[#F8FAFC] border-r border-slate-800/80 shadow-2xl lg:hidden flex flex-col -translate-x-full transition-transform duration-200 ease-out">
+                <div class="h-16 flex items-center justify-between px-5 border-b border-slate-800/80">
+                    <a href="{{ route('home') }}" class="flex items-center gap-2.5">
+                        <img src="{{ asset('images/crispay-mark.png') }}?v=6" alt="Logo CrisPay" class="w-8 h-8 object-contain">
+                        <span class="text-lg font-extrabold tracking-wider text-[#F8FAFC]">CrisPay</span>
+                    </a>
+                    <button type="button" onclick="toggleMobileDrawer()" class="p-2 rounded-xl text-[#94A3B8] hover:text-[#38BDF8]" aria-label="Tutup Menu">&times;</button>
                 </div>
                 <nav class="flex-1 overflow-y-auto p-4 space-y-1.5 text-sm font-medium">
                     @include('layouts.partials.sidebar-nav', [
@@ -230,7 +231,7 @@
                         'variant' => 'mobile',
                     ])
                 </nav>
-                <form method="POST" action="{{ route('logout') }}" class="p-4 border-t border-cyan-500/20">
+                <form method="POST" action="{{ route('logout') }}" class="p-4 border-t border-slate-800/80">
                     @csrf
                     <button type="submit" class="hud-btn w-full text-left px-3.5 py-2.5 rounded-xl text-rose-300 border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 font-semibold transition">Keluar</button>
                 </form>

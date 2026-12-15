@@ -14,7 +14,7 @@
                 Total <strong class="text-[#00F0FF] tabular-nums" data-hud-counter>{{ $stats['total_transactions'] }}</strong> transaksi tercatat dan <strong class="text-[#F59E0B] tabular-nums" data-hud-counter>{{ $stats['disputed'] }}</strong> pengajuan refund aktif perlu pengawasan.
             </p>
         </div>
-        <a href="{{ route('admin.payments.index') }}" class="hud-btn inline-flex items-center justify-center px-5 py-3 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 text-sm font-extrabold shadow-[0_0_24px_-4px_rgba(0,240,255,0.65)] active:scale-95 transition shrink-0">
+        <a href="{{ route('admin.payments.index') }}" class="hud-btn inline-flex items-center justify-center px-5 py-3 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 text-sm font-extrabold active:scale-95 transition shrink-0">
             Verifikasi Pembayaran QRIS
         </a>
     </div>
@@ -102,7 +102,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 hud-card animate-hud-boot overflow-hidden">
-            <div class="px-6 py-4 border-b border-cyan-500/20 flex items-center justify-between">
+            <div class="px-6 py-4 border-b border-slate-800/80 flex items-center justify-between">
                 <h2 class="font-extrabold text-[#F8FAFC]">Transaksi Terbaru</h2>
                 <a href="{{ route('admin.transactions.index') }}" class="text-xs font-semibold text-[#00F0FF] hover:underline">Lihat Semua</a>
             </div>

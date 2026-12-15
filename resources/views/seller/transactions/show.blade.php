@@ -278,7 +278,7 @@
                         <label class="block text-xs font-medium text-slate-300 mb-1">Unggah Bukti Serah Terima / Resi (JPG, PNG, WEBP, PDF maks 2MB)</label>
                         <input name="proof" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" class="w-full rounded-xl border border-slate-700 bg-[#090D16] text-slate-200 px-3 py-2 text-xs">
                     </div>
-                    <button type="submit" class="w-full px-4 py-3 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#06B6D4] text-white text-xs font-extrabold hover:brightness-110 shadow-[0_0_20px_-4px_rgba(59,130,246,0.6)] transition">
+                    <button type="submit" class="w-full px-4 py-3 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#06B6D4] text-white text-xs font-extrabold hover:brightness-110 transition">
                         Konfirmasi &amp; Tandai Pesanan Sudah Dikirim
                     </button>
                 </form>

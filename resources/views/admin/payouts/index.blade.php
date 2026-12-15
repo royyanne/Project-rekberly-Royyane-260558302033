@@ -129,7 +129,7 @@
                 </tbody>
             </table>
         </div>
-        <div class="p-4 border-t border-cyan-500/15">{{ $payouts->links() }}</div>
+        <div class="p-4 border-t border-slate-800/80">{{ $payouts->links() }}</div>
     </div>
 </div>
 @endsection

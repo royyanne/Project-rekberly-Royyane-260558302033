@@ -35,6 +35,6 @@
             </tbody>
         </table>
     </div>
-    <div class="p-4 border-t border-cyan-500/15">{{ $disputes->links() }}</div>
+    <div class="p-4 border-t border-slate-800/80">{{ $disputes->links() }}</div>
 </div>
 @endsection

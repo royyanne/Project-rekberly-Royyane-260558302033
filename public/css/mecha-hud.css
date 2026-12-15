@@ -1,65 +1,37 @@
 :root {
-    --hud-bg: #050B14;
-    --hud-surface: rgba(15, 25, 38, 0.72);
-    --hud-surface-strong: rgba(12, 21, 34, 0.88);
-    --hud-input: rgba(9, 16, 28, 0.82);
-    --hud-cyan: #67E8F9;
-    --hud-ice: #7DD3FC;
+    --hud-bg: #060B12;
+    --hud-sidebar: #080F1A;
+    --hud-surface: #0D1623;
+    --hud-surface-soft: rgba(13, 22, 35, 0.92);
+    --hud-input: #09111C;
+    --hud-cyan: #22D3EE;
+    --hud-ice: #38BDF8;
     --hud-blue: #0EA5E9;
-    --hud-emerald: #2DD4BF;
+    --hud-emerald: #22C55E;
     --hud-amber: #F59E0B;
-    --hud-rose: #FB7185;
-    --hud-border: rgba(148, 210, 235, 0.22);
-    --hud-border-hover: rgba(125, 211, 252, 0.45);
+    --hud-rose: #F87171;
+    --hud-border: rgba(148, 163, 184, 0.16);
+    --hud-border-hover: rgba(56, 189, 248, 0.36);
     --hud-text: #F8FAFC;
+    --hud-secondary: #CBD5E1;
     --hud-muted: #94A3B8;
 }
 
 /* =========================================================
-   1. Deep Midnight Abyss & Glacial Crystal Aurora Background
+   1. Clean Solid Deep Obsidian Background (All Roles & Public)
    ========================================================= */
 .cyber-grid-bg {
-    background-color: #050B14 !important;
-    background-image:
-        radial-gradient(ellipse 80% 55% at 50% -10%, rgba(14, 165, 233, 0.14), transparent 70%),
-        radial-gradient(ellipse 55% 45% at 85% 25%, rgba(45, 212, 191, 0.08), transparent 70%),
-        radial-gradient(ellipse 50% 45% at 15% 65%, rgba(56, 189, 248, 0.07), transparent 70%);
+    background-color: #060B12 !important;
+    background-image: none !important;
     color: #F8FAFC;
 }
 
-.cyber-grid-layer {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background-image:
-        radial-gradient(circle at 22% 28%, rgba(103, 232, 249, 0.08) 0%, transparent 42%),
-        radial-gradient(circle at 78% 22%, rgba(56, 189, 248, 0.09) 0%, transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.06) 0%, transparent 50%);
-    opacity: 0.9;
-}
-
+.cyber-grid-layer,
 .cyber-ambient-glow {
-    position: fixed;
-    top: -180px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 1080px;
-    height: 500px;
-    pointer-events: none;
-    z-index: 0;
-    border-radius: 9999px;
-    filter: blur(95px);
-    opacity: 0.42;
-    background: radial-gradient(
-        circle,
-        rgba(103, 232, 249, 0.24) 0%,
-        rgba(14, 165, 233, 0.18) 45%,
-        rgba(5, 11, 20, 0) 76%
-    );
+    display: none !important;
 }
 
-/* Clean Modern Fintech Typography */
+/* Clean Modern Sans-Serif Typography */
 .hud-display,
 body.hud-command h1,
 body.hud-command h2,
@@ -70,42 +42,27 @@ body.hud-public h2 {
 }
 
 /* =========================================================
-   2. Frosted Crystal Glass Cards
+   2. Clean Dark Slate Cards (Subtle 1px Border, Zero Clutter)
    ========================================================= */
 .hud-card,
 body.hud-command main .bg-white:not(.qris-qr-frame),
 body.hud-public main .bg-white:not(.qris-qr-frame) {
     position: relative;
-    background: linear-gradient(155deg, rgba(18, 30, 46, 0.76) 0%, rgba(11, 20, 32, 0.72) 100%) !important;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(148, 210, 235, 0.22) !important;
+    background: rgba(13, 22, 35, 0.92) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(148, 163, 184, 0.16) !important;
     border-radius: 16px !important;
     color: #F8FAFC;
     clip-path: none !important;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.09),
-        inset 0 -1px 0 rgba(125, 211, 252, 0.06),
-        0 18px 44px -18px rgba(0, 0, 0, 0.78);
-    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+    box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.55);
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
-/* Subtle Crystal Top-Edge Specular Sheen */
 .hud-card::before,
 body.hud-command main .bg-white:not(.qris-qr-frame)::before,
 body.hud-public main .bg-white:not(.qris-qr-frame)::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    z-index: 1;
-    background: linear-gradient(
-        180deg,
-        rgba(186, 230, 253, 0.07) 0%,
-        rgba(186, 230, 253, 0.01) 24%,
-        transparent 55%
-    );
+    content: none;
 }
 
 .hud-card > * {
@@ -115,62 +72,41 @@ body.hud-public main .bg-white:not(.qris-qr-frame)::before {
 
 .hud-card:hover,
 body.hud-command main .bg-white:not(.qris-qr-frame):hover {
-    border-color: rgba(125, 211, 252, 0.42) !important;
-    box-shadow:
-        inset 0 1px 0 rgba(224, 242, 254, 0.16),
-        0 20px 48px -18px rgba(2, 132, 199, 0.24),
-        0 16px 36px -16px rgba(0, 0, 0, 0.85);
+    border-color: rgba(56, 189, 248, 0.34) !important;
+    box-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.65);
 }
 
 .hud-card-emerald {
-    border-color: rgba(45, 212, 191, 0.38) !important;
-    box-shadow:
-        inset 0 1px 0 rgba(94, 234, 212, 0.18),
-        0 18px 40px -18px rgba(20, 184, 166, 0.28);
-}
-
-.hud-card-emerald::before {
-    background: linear-gradient(180deg, rgba(45, 212, 191, 0.09) 0%, transparent 45%);
+    border-color: rgba(34, 197, 94, 0.36) !important;
+    box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.55);
 }
 
 .hud-card-rose {
-    border-color: rgba(251, 113, 133, 0.42) !important;
-    box-shadow:
-        inset 0 1px 0 rgba(253, 164, 175, 0.16),
-        0 18px 40px -18px rgba(244, 63, 94, 0.25);
-}
-
-.hud-card-rose::before {
-    background: linear-gradient(180deg, rgba(251, 113, 133, 0.09) 0%, transparent 45%);
+    border-color: rgba(248, 113, 113, 0.38) !important;
+    box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.55);
 }
 
 .hud-card-amber {
-    border-color: rgba(251, 191, 36, 0.38) !important;
-    box-shadow:
-        inset 0 1px 0 rgba(253, 224, 71, 0.14),
-        0 18px 40px -18px rgba(245, 158, 11, 0.22);
-}
-
-.hud-card-amber::before {
-    background: linear-gradient(180deg, rgba(251, 191, 36, 0.08) 0%, transparent 45%);
+    border-color: rgba(245, 158, 11, 0.38) !important;
+    box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.55);
 }
 
 /* =========================================================
-   3. Smooth Glass Motion & Micro-Interactions
+   3. Clean Motion, Buttons & Hero CTA System
    ========================================================= */
 @keyframes hudBootUp {
-    0% {
+    from {
         opacity: 0;
-        transform: translateY(10px) scale(0.99);
+        transform: translateY(8px);
     }
-    100% {
+    to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
     }
 }
 
 .animate-hud-boot {
-    animation: hudBootUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: hudBootUp 0.28s ease-out both;
 }
 
 .hud-scanline-card {
@@ -184,29 +120,27 @@ body.hud-command main .bg-white:not(.qris-qr-frame):hover {
 @keyframes hudModalIn {
     from {
         opacity: 0;
-        transform: scale(0.95) translateY(6px);
+        transform: scale(0.96);
     }
     to {
         opacity: 1;
-        transform: scale(1) translateY(0);
+        transform: scale(1);
     }
 }
 
 .hud-modal-panel {
-    animation: hudModalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: hudModalIn 0.18s ease-out both;
 }
 
-/* Smooth Crystal Bar Chart Fill */
 .hud-bar-track {
-    background: rgba(9, 16, 28, 0.82);
-    border: 1px solid rgba(148, 210, 235, 0.2);
+    background: #09111C;
+    border: 1px solid rgba(148, 163, 184, 0.16);
     border-radius: 10px;
 }
 
 .hud-bar-fill {
     position: relative;
-    background: linear-gradient(180deg, #67E8F9 0%, #0284C7 100%);
-    box-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
+    background: linear-gradient(180deg, #22D3EE 0%, #0EA5E9 100%);
     border-radius: 8px;
     overflow: hidden;
 }
@@ -215,7 +149,6 @@ body.hud-command main .bg-white:not(.qris-qr-frame):hover {
     content: none;
 }
 
-/* Sleek Rounded Crystal Buttons */
 .hud-btn,
 .hud-action-btn,
 body.hud-command main button[type="submit"],
@@ -224,36 +157,20 @@ body.hud-public main button[type="submit"] {
     overflow: hidden;
     border-radius: 12px !important;
     clip-path: none !important;
-    transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease, filter 0.2s ease;
+    transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease, filter 0.18s ease;
 }
 
 .hud-btn::after,
 .hud-action-btn::after,
 body.hud-command main button[type="submit"]::after,
 body.hud-public main button[type="submit"]::after {
-    content: '';
-    position: absolute;
-    top: -30%;
-    left: -130%;
-    width: 55%;
-    height: 160%;
-    transform: skewX(-22deg);
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
-    pointer-events: none;
-    transition: left 0.55s ease;
-}
-
-.hud-btn:hover::after,
-.hud-action-btn:hover::after,
-body.hud-command main button[type="submit"]:hover::after,
-body.hud-public main button[type="submit"]:hover::after {
-    left: 150%;
+    content: none;
 }
 
 .hud-btn:hover,
 .hud-action-btn:hover {
-    border-color: rgba(125, 211, 252, 0.65) !important;
-    box-shadow: 0 8px 24px -6px rgba(56, 189, 248, 0.35);
+    border-color: rgba(56, 189, 248, 0.5) !important;
+    box-shadow: none;
 }
 
 /* Hero Badge, Highlight & High-Contrast CTA Button System */
@@ -263,12 +180,9 @@ body.hud-public main button[type="submit"]:hover::after {
     gap: 0.5rem;
     padding: 0.4rem 1rem;
     border-radius: 9999px;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(125, 211, 252, 0.32);
+    background: rgba(14, 165, 233, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
     color: #BAE6FD;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 4px 20px -6px rgba(56, 189, 248, 0.32);
 }
 
 .crispay-hero-highlight {
@@ -291,17 +205,14 @@ body.hud-public main button[type="submit"]:hover::after {
     font-size: 0.875rem;
     line-height: 1.25rem;
     text-decoration: none;
-    transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, filter 0.2s ease;
+    transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease, filter 0.18s ease;
 }
 
 .crispay-cta-primary {
     background: linear-gradient(135deg, #0EA5E9 0%, #38BDF8 52%, #67E8F9 100%) !important;
-    border: 1px solid rgba(186, 230, 253, 0.65) !important;
+    border: 1px solid rgba(186, 230, 253, 0.6) !important;
     color: #04101F !important;
     font-weight: 800;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.45),
-        0 10px 28px -8px rgba(56, 189, 248, 0.6);
 }
 
 .crispay-cta-primary svg {
@@ -310,64 +221,57 @@ body.hud-public main button[type="submit"]:hover::after {
 }
 
 .crispay-cta-primary:hover {
-    filter: brightness(1.08);
-    transform: translateY(-2px);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.55),
-        0 14px 34px -6px rgba(56, 189, 248, 0.72);
+    filter: brightness(1.07);
+    transform: translateY(-1px);
 }
 
 .crispay-cta-secondary {
-    background: rgba(15, 25, 38, 0.78) !important;
-    border: 1px solid rgba(148, 210, 235, 0.28) !important;
+    background: rgba(13, 22, 35, 0.92) !important;
+    border: 1px solid rgba(148, 163, 184, 0.22) !important;
     color: #F8FAFC !important;
     font-weight: 600;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
 }
 
 .crispay-cta-secondary:hover {
-    background: rgba(22, 36, 54, 0.88) !important;
-    border-color: rgba(125, 211, 252, 0.55) !important;
-    transform: translateY(-2px);
+    background: #132033 !important;
+    border-color: rgba(56, 189, 248, 0.45) !important;
+    transform: translateY(-1px);
 }
 
 .crispay-cta-accent {
-    background: rgba(56, 189, 248, 0.12) !important;
-    border: 1px solid rgba(103, 232, 249, 0.36) !important;
+    background: rgba(14, 165, 233, 0.12) !important;
+    border: 1px solid rgba(56, 189, 248, 0.34) !important;
     color: #BAE6FD !important;
     font-weight: 600;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
 }
 
 .crispay-cta-accent svg {
-    color: #67E8F9;
+    color: #38BDF8;
 }
 
 .crispay-cta-accent:hover {
-    background: rgba(56, 189, 248, 0.2) !important;
-    border-color: rgba(103, 232, 249, 0.65) !important;
+    background: rgba(14, 165, 233, 0.2) !important;
+    border-color: rgba(103, 232, 249, 0.55) !important;
     color: #F0F9FF !important;
-    transform: translateY(-2px);
+    transform: translateY(-1px);
 }
 
 .crispay-cta-primary:focus-visible,
 .crispay-cta-secondary:focus-visible,
 .crispay-cta-accent:focus-visible {
-    outline: 2px solid #67E8F9;
+    outline: 2px solid #38BDF8;
     outline-offset: 2px;
 }
 
-/* Sidebar Active & Idle Navigation Pills */
+/* Sidebar Active & Idle Navigation Pills (Admin / Seller / Buyer) */
 .hud-nav-active {
     position: relative;
     border-radius: 12px !important;
     clip-path: none !important;
-    background: linear-gradient(90deg, rgba(56, 189, 248, 0.16) 0%, rgba(14, 165, 233, 0.08) 100%);
-    border: 1px solid rgba(125, 211, 252, 0.34);
+    background: rgba(14, 165, 233, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.32);
     color: #F8FAFC;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 18px -8px rgba(56, 189, 248, 0.35);
+    box-shadow: none;
 }
 
 .hud-nav-idle {
@@ -377,61 +281,59 @@ body.hud-public main button[type="submit"]:hover::after {
 }
 
 .hud-nav-idle:hover {
-    background: rgba(125, 211, 252, 0.08);
-    border-color: rgba(148, 210, 235, 0.2);
+    background: rgba(148, 163, 184, 0.08);
+    border-color: rgba(148, 163, 184, 0.16);
     color: #F8FAFC;
 }
 
 /* =========================================================
-   4. Frosted Glass Surfaces, Tables, & Inputs
+   4. Surfaces, Tables, & Form Inputs (All Roles)
    ========================================================= */
 body.hud-command main .bg-slate-50,
 body.hud-command main .bg-slate-100,
 body.hud-public main .bg-slate-50,
 body.hud-public main .bg-slate-100 {
-    background-color: rgba(11, 20, 32, 0.72) !important;
-    border-color: rgba(148, 210, 235, 0.18) !important;
+    background-color: #09111C !important;
+    border-color: rgba(148, 163, 184, 0.14) !important;
 }
 
 body.hud-command main .bg-blue-50,
 body.hud-public main .bg-blue-50 {
-    background-color: rgba(14, 165, 233, 0.12) !important;
-    border-color: rgba(125, 211, 252, 0.3) !important;
+    background-color: rgba(14, 165, 233, 0.1) !important;
+    border-color: rgba(56, 189, 248, 0.24) !important;
     color: #E0F2FE !important;
 }
 
-/* Tables: Clean Glass Headers & Soft Hover */
 body.hud-command table thead,
 body.hud-public table thead {
-    background: rgba(9, 16, 28, 0.85) !important;
-    border-bottom: 1px solid rgba(148, 210, 235, 0.2);
+    background: #09111C !important;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
 }
 
 body.hud-command table thead th,
 body.hud-public table thead th {
-    color: #7DD3FC !important;
+    color: #94A3B8 !important;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     font-weight: 700;
 }
 
 body.hud-command table tbody,
 body.hud-public table tbody {
-    border-color: rgba(148, 210, 235, 0.12);
+    border-color: rgba(148, 163, 184, 0.12);
 }
 
 body.hud-command table tbody tr,
 body.hud-public table tbody tr {
-    transition: background-color 0.18s ease;
+    transition: background-color 0.15s ease;
 }
 
 body.hud-command table tbody tr:hover,
 body.hud-public table tbody tr:hover {
-    background-color: rgba(125, 211, 252, 0.06) !important;
+    background-color: rgba(148, 163, 184, 0.06) !important;
     box-shadow: none;
 }
 
-/* Text & Border Harmony */
 body.hud-command main .divide-slate-100 > :not(:last-child),
 body.hud-command main .divide-slate-200 > :not(:last-child),
 body.hud-command main .border-slate-100,
@@ -441,7 +343,7 @@ body.hud-public main .divide-slate-100 > :not(:last-child),
 body.hud-public main .border-slate-100,
 body.hud-public main .border-slate-200,
 body.hud-public main .border-slate-200\/80 {
-    border-color: rgba(148, 210, 235, 0.16) !important;
+    border-color: rgba(148, 163, 184, 0.14) !important;
 }
 
 body.hud-command main .text-slate-900,
@@ -467,18 +369,17 @@ body.hud-command main .text-blue-700,
 body.hud-command main .text-blue-600,
 body.hud-public main .text-blue-700,
 body.hud-public main .text-blue-600 {
-    color: #7DD3FC;
+    color: #38BDF8;
 }
 
-/* Inputs, Selects, Textareas */
 body.hud-command input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
 body.hud-command select,
 body.hud-command textarea,
 body.hud-public input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
 body.hud-public select,
 body.hud-public textarea {
-    background-color: rgba(9, 16, 28, 0.82) !important;
-    border: 1px solid rgba(148, 210, 235, 0.22) !important;
+    background-color: #09111C !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
     border-radius: 12px !important;
     color: #F8FAFC !important;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -490,15 +391,15 @@ body.hud-command textarea:focus,
 body.hud-public input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
 body.hud-public select:focus,
 body.hud-public textarea:focus {
-    border-color: rgba(103, 232, 249, 0.72) !important;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18) !important;
+    border-color: #38BDF8 !important;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16) !important;
     outline: none !important;
 }
 
 body.hud-command input[type="file"],
 body.hud-public input[type="file"] {
-    background-color: rgba(9, 16, 28, 0.82) !important;
-    border: 1px solid rgba(148, 210, 235, 0.22) !important;
+    background-color: #09111C !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
     border-radius: 12px !important;
     color: #CBD5E1 !important;
 }
@@ -518,7 +419,6 @@ body.hud-public input[type="date"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .cyber-grid-layer,
     .animate-hud-boot,
     .hud-modal-panel {
         animation: none !important;

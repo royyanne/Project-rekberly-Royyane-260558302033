@@ -86,7 +86,7 @@
                     <div class="flex flex-col items-center">
                         <div class="qris-qr-frame relative p-3 rounded-xl bg-white border-2 border-dashed border-blue-400 shadow-md overflow-hidden">
                             <img src="{{ $qrisImageUrl }}" alt="QRIS {{ $qrisMerchantName }}" class="w-56 h-56 object-contain">
-                            <div class="pointer-events-none absolute left-3 right-3 h-0.5 bg-gradient-to-r from-blue-500 via-emerald-400 to-blue-500 shadow-[0_0_8px_rgba(16,185,129,0.8)] animate-scan-line"></div>
+                            <div class="pointer-events-none absolute left-3 right-3 h-0.5 bg-gradient-to-r from-blue-500 via-emerald-400 to-blue-500 animate-scan-line"></div>
                         </div>
                         <span class="text-[11px] text-slate-400 mt-2">Scan menggunakan Mobile Banking atau E-Wallet</span>
                     </div>

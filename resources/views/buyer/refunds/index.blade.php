@@ -97,7 +97,7 @@
 
     <!-- Riwayat Pengembalian Dana -->
     <div class="hud-card overflow-hidden">
-        <div class="px-6 py-4 border-b border-cyan-500/15">
+        <div class="px-6 py-4 border-b border-slate-800/80">
             <h2 class="font-bold text-slate-100">Riwayat Pengembalian Dana</h2>
         </div>
         <div class="overflow-x-auto">
@@ -156,7 +156,7 @@
                 </tbody>
             </table>
         </div>
-        <div class="p-4 border-t border-cyan-500/15">{{ $payouts->links() }}</div>
+        <div class="p-4 border-t border-slate-800/80">{{ $payouts->links() }}</div>
     </div>
 </div>
 @endsection

@@ -216,7 +216,7 @@
         @endcan
 
         @can('pay', $transaction)
-            <div class="bg-[#111827]/90 border border-[#06B6D4]/40 rounded-2xl p-5 space-y-4 shadow-[0_0_24px_-8px_rgba(6,182,212,0.45)]">
+            <div class="bg-[#111827]/90 border border-[#06B6D4]/40 rounded-2xl p-5 space-y-4">
                 <div class="flex items-center justify-between gap-2">
                     <div>
                         <p class="text-[11px] font-bold uppercase tracking-wider text-[#06B6D4]">Menunggu Pembayaran QRIS</p>
@@ -229,7 +229,7 @@
                     @endif
                 </div>
                 <x-deadline-countdown :deadline="$transaction->payment_deadline" label="Sisa Waktu Bayar" />
-                <a href="{{ route('buyer.transactions.pay', $transaction) }}" class="block w-full text-center px-4 py-3 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#06B6D4] text-white text-xs font-bold hover:brightness-110 shadow-[0_0_20px_-4px_rgba(6,182,212,0.6)] transition">
+                <a href="{{ route('buyer.transactions.pay', $transaction) }}" class="block w-full text-center px-4 py-3 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#06B6D4] text-white text-xs font-bold hover:brightness-110 transition">
                     Lanjut ke Pembayaran QRIS
                 </a>
             </div>
@@ -249,7 +249,7 @@
                 <h3 class="font-bold text-[#10B981] text-sm">Aksi Konfirmasi Penerimaan</h3>
                 <p class="text-xs text-[#94A3B8] leading-relaxed">Pastikan akun/produk sudah Anda cek dan sesuai deskripsi sebelum mencairkan dana ke Penjual.</p>
                 <button type="button" onclick="document.getElementById('confirm-receipt-modal').classList.remove('hidden')"
-                        class="hud-btn w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#10B981] to-emerald-500 text-slate-950 text-sm font-extrabold hover:brightness-110 shadow-[0_0_24px_-4px_rgba(16,185,129,0.65)] active:scale-95 transition">
+                        class="hud-btn w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#10B981] to-emerald-500 text-slate-950 text-sm font-extrabold hover:brightness-110 active:scale-95 transition">
                     Konfirmasi Pesanan Sesuai &amp; Cairkan Dana
                 </button>
             </div>

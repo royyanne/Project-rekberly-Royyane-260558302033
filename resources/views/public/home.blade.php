@@ -53,7 +53,7 @@
     <div class="cyber-ambient-glow" aria-hidden="true"></div>
 
     <!-- 1. Navbar (Sticky Glassmorphism) -->
-    <header class="sticky top-0 z-50 bg-[#060B14]/88 backdrop-blur-xl border-b border-cyan-500/20">
+    <header class="sticky top-0 z-50 bg-[#060B12]/95 backdrop-blur-md border-b border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-18 py-3">
                 <!-- Left: Logo -->
@@ -86,19 +86,19 @@
                     >
                         <span class="relative flex h-2 w-2 shrink-0">
                             <span data-connection-ping class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
-                            <span data-connection-dot class="relative inline-flex rounded-full h-2 w-2 bg-[#10B981] shadow-[0_0_8px_#10B981]"></span>
+                            <span data-connection-dot class="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]"></span>
                         </span>
                         <span data-connection-label>Online</span>
                     </button>
                     @auth
-                        <a href="{{ route('dashboard') }}" class="hud-btn px-5 py-2.5 bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 text-sm font-extrabold shadow-[0_0_24px_-4px_rgba(0,240,255,0.65)] hover:brightness-110 transition-all">
+                        <a href="{{ route('dashboard') }}" class="hud-btn px-5 py-2.5 bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 text-sm font-extrabold hover:brightness-110 transition-all">
                             Dashboard
                         </a>
                     @else
                         <a href="{{ route('login') }}" class="hud-btn px-4 py-2.5 border border-cyan-500/35 bg-[#080E1A] text-sm font-semibold text-[#F8FAFC] hover:border-[#00F0FF] transition-all">
                             Masuk
                         </a>
-                        <a href="{{ route('register') }}" class="hud-btn px-5 py-2.5 bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 text-sm font-extrabold shadow-[0_0_24px_-4px_rgba(0,240,255,0.65)] hover:brightness-110 transition-all">
+                        <a href="{{ route('register') }}" class="hud-btn px-5 py-2.5 bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 text-sm font-extrabold hover:brightness-110 transition-all">
                             Daftar Akun
                         </a>
                     @endauth
@@ -136,12 +136,7 @@
 
         <!-- 2. Hero Section -->
         <section id="beranda" class="relative pt-14 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
-            <!-- Soft Radial Cyan Glow -->
-            <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[820px] h-[480px] rounded-full opacity-40 blur-3xl"
-                 style="background: radial-gradient(circle, rgba(6, 182, 212, 0.36) 0%, rgba(59, 130, 246, 0.22) 45%, rgba(9, 13, 22, 0) 75%);"
-                 aria-hidden="true">
-            </div>
-
+            
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
 
@@ -213,8 +208,7 @@
 
                     <!-- Kolom Kanan: Interactive UI Mockup Cards -->
                     <div class="lg:col-span-6 relative lg:pb-10 lg:pr-6">
-                        <div class="pointer-events-none absolute -inset-4 bg-gradient-to-tr from-[#3B82F6]/20 via-[#06B6D4]/15 to-[#10B981]/15 rounded-3xl blur-2xl" aria-hidden="true"></div>
-
+                        
                         <!-- Kartu Utama: Status Transaksi -->
                         <div class="hud-card animate-hud-boot p-5 sm:p-6 hover:-translate-y-1">
                             <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800/80">
@@ -277,7 +271,7 @@
 
                                 <!-- 3. Aktif (ikon gembok hijau menyala) -->
                                 <div class="flex items-center gap-3 p-2.5 -mx-2.5 rounded-xl bg-[#10B981]/10 border border-[#10B981]/30">
-                                    <div class="w-7 h-7 rounded-lg bg-[#10B981]/20 border border-[#10B981]/50 text-[#10B981] flex items-center justify-center shrink-0 shadow-[0_0_14px_rgba(16,185,129,0.5)]">
+                                    <div class="w-7 h-7 rounded-lg bg-[#10B981]/20 border border-[#10B981]/50 text-[#10B981] flex items-center justify-center shrink-0">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                             <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
                                             <path d="M7 11V7a5 5 0 0 1 10 0v4"/>

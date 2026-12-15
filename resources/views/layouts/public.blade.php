@@ -39,7 +39,7 @@
     <div class="cyber-grid-layer" aria-hidden="true"></div>
     <div class="cyber-ambient-glow" aria-hidden="true"></div>
 
-    <header class="bg-[#060B14]/88 backdrop-blur-xl border-b border-cyan-500/20 sticky top-0 z-40">
+    <header class="bg-[#060B12]/95 backdrop-blur-md border-b border-slate-800/80 sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 group">
@@ -69,19 +69,19 @@
                     >
                         <span class="relative flex h-2 w-2 shrink-0">
                             <span data-connection-ping class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
-                            <span data-connection-dot class="relative inline-flex rounded-full h-2 w-2 bg-[#10B981] shadow-[0_0_8px_#10B981]"></span>
+                            <span data-connection-dot class="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]"></span>
                         </span>
                         <span data-connection-label>Online</span>
                     </button>
                     @auth
-                        <a href="{{ route('dashboard') }}" class="hud-btn inline-flex items-center px-4 py-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 text-sm font-bold shadow-[0_0_18px_-4px_rgba(0,240,255,0.65)] transition">
+                        <a href="{{ route('dashboard') }}" class="hud-btn inline-flex items-center px-4 py-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 text-sm font-bold transition">
                             Dashboard
                         </a>
                     @else
                         <a href="{{ route('login') }}" class="hud-btn px-4 py-2 rounded-xl border border-cyan-500/30 text-sm font-semibold text-[#F8FAFC] hover:bg-cyan-500/10 transition">
                             Masuk
                         </a>
-                        <a href="{{ route('register') }}" class="hud-btn px-4 py-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 text-sm font-bold shadow-[0_0_18px_-4px_rgba(0,240,255,0.65)] transition">
+                        <a href="{{ route('register') }}" class="hud-btn px-4 py-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 text-sm font-bold transition">
                             Daftar Akun
                         </a>
                     @endauth
@@ -95,13 +95,13 @@
             </div>
         </div>
 
-        <div id="mobile-nav" class="hidden md:hidden border-t border-cyan-500/20 bg-[#060B14]/95 px-4 py-4 space-y-2">
+        <div id="mobile-nav" class="hidden md:hidden border-t border-slate-800/80 bg-[#060B12] px-4 py-4 space-y-2">
             <a href="{{ route('home') }}" class="block px-3 py-2 rounded-xl text-sm font-medium text-[#94A3B8] hover:text-[#00F0FF] hover:bg-cyan-500/10">Beranda</a>
             <a href="{{ route('how-it-works') }}" class="block px-3 py-2 rounded-xl text-sm font-medium text-[#94A3B8] hover:text-[#00F0FF] hover:bg-cyan-500/10">Cara Kerja</a>
             <a href="{{ route('about') }}" class="block px-3 py-2 rounded-xl text-sm font-medium text-[#94A3B8] hover:text-[#00F0FF] hover:bg-cyan-500/10">Tentang</a>
             <a href="{{ route('faq') }}" class="block px-3 py-2 rounded-xl text-sm font-medium text-[#94A3B8] hover:text-[#00F0FF] hover:bg-cyan-500/10">FAQ</a>
             <a href="{{ route('contact') }}" class="block px-3 py-2 rounded-xl text-sm font-medium text-[#94A3B8] hover:text-[#00F0FF] hover:bg-cyan-500/10">Kontak</a>
-            <div class="pt-2 border-t border-cyan-500/20 flex flex-col gap-2">
+            <div class="pt-2 border-t border-slate-800/80 flex flex-col gap-2">
                 @auth
                     <a href="{{ route('dashboard') }}" class="hud-btn w-full text-center px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00F0FF] text-slate-950 text-sm font-bold">Dashboard</a>
                 @else
@@ -123,7 +123,7 @@
         @yield('content')
     </main>
 
-    <footer class="relative z-10 bg-[#060B14]/90 border-t border-cyan-500/20 text-[#94A3B8] mt-16">
+    <footer class="relative z-10 bg-[#060B12] border-t border-slate-800/80 text-[#94A3B8] mt-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div class="md:col-span-2">
@@ -152,7 +152,7 @@
                     </ul>
                 </div>
             </div>
-            <div class="border-t border-cyan-500/15 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
+            <div class="border-t border-slate-800/80 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
                 <p>&copy; {{ date('Y') }} CrisPay. Seluruh hak cipta dilindungi.</p>
                 <p class="font-mono text-[#00F0FF]/70">ESCROW COMMAND ARCHITECTURE</p>
             </div>

@@ -16,7 +16,7 @@
                 Anda memiliki <strong class="text-[#00F0FF] tabular-nums" data-hud-counter>{{ $stats['processing'] }}</strong> pesanan siap diproses/kirim dan <strong class="text-[#10B981] tabular-nums" data-hud-counter>{{ $stats['completed'] }}</strong> transaksi selesai.
             </p>
         </div>
-        <a href="{{ route('seller.transactions.create') }}" class="hud-btn inline-flex items-center justify-center px-5 py-3 rounded-xl bg-gradient-to-r from-[#10B981] to-[#00F0FF] text-slate-950 text-sm font-extrabold active:scale-95 shadow-[0_0_24px_-4px_rgba(16,185,129,0.6)] transition shrink-0">
+        <a href="{{ route('seller.transactions.create') }}" class="hud-btn inline-flex items-center justify-center px-5 py-3 rounded-xl bg-gradient-to-r from-[#10B981] to-[#00F0FF] text-slate-950 text-sm font-extrabold active:scale-95 transition shrink-0">
             + Buat Transaksi Baru
         </a>
     </div>
@@ -44,7 +44,7 @@
     </div>
 
     <div class="hud-card animate-hud-boot overflow-hidden">
-        <div class="px-6 py-4 border-b border-cyan-500/20 flex items-center justify-between">
+        <div class="px-6 py-4 border-b border-slate-800/80 flex items-center justify-between">
             <h3 class="font-extrabold text-[#F8FAFC]">Transaksi Terbaru</h3>
             <a href="{{ route('seller.transactions.index') }}" class="text-sm font-semibold text-[#00F0FF] hover:underline">Lihat Semua</a>
         </div>
@@ -90,7 +90,7 @@
 
     <!-- Kartu Skor Reputasi & Ulasan Terbaru -->
     <div class="hud-card hud-card-emerald animate-hud-boot p-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-cyan-500/20 pb-4">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
             <div>
                 <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#10B981]">[ Kepercayaan Pembeli ]</span>
                 <h3 class="text-lg font-extrabold text-[#F8FAFC] mt-0.5">Reputasi & Ulasan Pembeli</h3>
