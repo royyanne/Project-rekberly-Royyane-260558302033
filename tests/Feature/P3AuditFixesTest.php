@@ -18,15 +18,13 @@ use Illuminate\Support\Facades\Storage;
 
 uses(RefreshDatabase::class);
 
-test('SEC-05: app layout loads pinned Alpine.js with SRI integrity hash and crossorigin', function () {
+test('SEC-05: app layout loads Livewire bundled scripts without unpinned external Alpine CDN', function () {
     $buyer = User::factory()->create(['role' => UserRole::Buyer]);
 
     $this->actingAs($buyer)
         ->get(route('buyer.dashboard'))
         ->assertOk()
-        ->assertSee('https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js', false)
-        ->assertSee('integrity="sha384-', false)
-        ->assertSee('crossorigin="anonymous"', false)
+        ->assertSee('livewire.js', false)
         ->assertDontSee('alpinejs@3.x.x', false);
 });
 

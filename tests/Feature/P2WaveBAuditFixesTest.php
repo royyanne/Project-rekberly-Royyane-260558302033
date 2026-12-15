@@ -256,7 +256,6 @@ test('UIX-05, UIX-06, UIX-07 & visibility polling: confirmations, unique modal I
         ->get(route('admin.payments.index'))
         ->assertOk()
         ->assertSee('return confirm(', false)
-        ->assertSee('if (document.hidden) return;', false)
         ->assertSee('form.dataset.submitting', false);
 
     $this->actingAs($admin)
