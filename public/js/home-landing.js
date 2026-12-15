@@ -36,14 +36,14 @@ function handleAmountInput(input) {
     const digits = String(input.value || '').replace(/\D+/g, '');
     const numeric = digits === '' ? 0 : Number(digits);
     input.value = numeric > 0 ? formatDigitsId(numeric) : '';
-    calculateRekberFee();
+    calculateCrisPayFee();
 }
 
 function setCalcAmount(amount) {
     const input = document.getElementById('calc-amount-display');
     if (!input) return;
     input.value = formatDigitsId(amount);
-    calculateRekberFee();
+    calculateCrisPayFee();
 }
 
 
@@ -52,7 +52,7 @@ function calculatePlatformFee(amount) {
     return Math.round(amount * (PLATFORM_FEE_PERCENT / 100));
 }
 
-function calculateRekberFee() {
+function calculateCrisPayFee() {
     const amount = parseAmountInput();
     const fee = calculatePlatformFee(amount);
     const selectedPayer = document.querySelector('input[name="calc_payer"]:checked');
@@ -102,4 +102,4 @@ function toggleFaqItem(index) {
     }
 }
 
-calculateRekberFee();
+calculateCrisPayFee();

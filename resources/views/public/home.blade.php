@@ -220,7 +220,7 @@
                             <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800/80">
                                 <div>
                                     <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Escrow Live Monitor</p>
-                                    <p class="font-jakarta font-extrabold text-base text-white font-mono mt-0.5">#RB-20489</p>
+                                    <p class="font-jakarta font-extrabold text-base text-white font-mono mt-0.5">#CP-20489</p>
                                 </div>
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/30 text-[#10B981] text-xs font-semibold">
                                     <span class="relative flex h-2 w-2">

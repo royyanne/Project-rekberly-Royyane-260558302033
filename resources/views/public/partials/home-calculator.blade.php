@@ -81,7 +81,7 @@
                         ] as [$payerValue, $payerLabel])
                             <label class="cursor-pointer">
                                 <input type="radio" name="calc_payer" value="{{ $payerValue }}" {{ $payerValue === 'buyer' ? 'checked' : '' }}
-                                       onchange="calculateRekberFee()" class="peer sr-only">
+                                       onchange="calculateCrisPayFee()" class="peer sr-only">
                                 <span class="min-h-[40px] flex items-center justify-center text-center px-3 py-2.5 rounded-xl border border-slate-700/80 bg-[#111827] text-xs font-semibold text-slate-300 peer-checked:border-[#06B6D4] peer-checked:bg-cyan-500/15 peer-checked:text-cyan-300 hover:border-slate-600 transition-all">
                                     {{ $payerLabel }}
                                 </span>

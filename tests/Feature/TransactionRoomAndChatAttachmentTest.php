@@ -17,7 +17,7 @@ test('public transaction room interactive preview renders cyber gaming layout an
 
     $this->get(route('transaction-room.preview'))
         ->assertOk()
-        ->assertSee('#RB-20489')
+        ->assertSee('#CP-20489')
         ->assertSee('Kesepakatan Dibuat')
         ->assertSee('Pembayaran QRIS')
         ->assertSee('Penyerahan Produk/Akun')

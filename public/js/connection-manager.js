@@ -36,7 +36,7 @@
         if (window.crypto && typeof window.crypto.randomUUID === 'function') {
             return window.crypto.randomUUID();
         }
-        return 'rkb-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+        return 'csp-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
     }
 
     function registerServiceWorker() {

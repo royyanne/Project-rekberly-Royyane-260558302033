@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ruang Transaksi #RB-20489 — CrisPay</title>
+    <title>Ruang Transaksi #CP-20489 — CrisPay</title>
     <meta name="description" content="Pratinjau interaktif Ruang Transaksi Escrow CrisPay dengan pelacakan status, verifikasi pembayaran QRIS, dan obrolan bukti transaksi.">
     <meta name="theme-color" content="#060B14">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
@@ -11,13 +11,13 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CrisPay">
     <meta property="og:locale" content="id_ID">
-    <meta property="og:title" content="Ruang Transaksi #RB-20489 — CrisPay">
+    <meta property="og:title" content="Ruang Transaksi #CP-20489 — CrisPay">
     <meta property="og:description" content="Pratinjau interaktif Ruang Transaksi Escrow CrisPay dengan pelacakan status, verifikasi pembayaran QRIS, dan obrolan bukti transaksi.">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:image" content="{{ asset('images/crispay-logo.png') }}?v=4">
     <meta property="og:image:alt" content="Ruang Transaksi Escrow CrisPay">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Ruang Transaksi #RB-20489 — CrisPay">
+    <meta name="twitter:title" content="Ruang Transaksi #CP-20489 — CrisPay">
     <meta name="twitter:description" content="Pratinjau interaktif Ruang Transaksi Escrow CrisPay dengan pelacakan status, verifikasi pembayaran QRIS, dan obrolan bukti transaksi.">
     <meta name="twitter:image" content="{{ asset('images/crispay-logo.png') }}?v=4">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
@@ -64,7 +64,7 @@
         <section class="hud-card animate-hud-boot p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-800/80">
                 <div class="flex flex-wrap items-center gap-3">
-                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-[#090D16]/80 border border-slate-800 font-mono text-sm font-extrabold text-cyan-300">#RB-20489</span>
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-[#090D16]/80 border border-slate-800 font-mono text-sm font-extrabold text-cyan-300">#CP-20489</span>
                     <span class="text-xs text-slate-400 hidden sm:inline">Akun Valorant Immortal 2 &mdash; Full Skin Bundle</span>
                 </div>
                 <span id="status-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 border border-cyan-500/30 text-cyan-300">
@@ -127,7 +127,7 @@
 
                 <div id="chat-log" class="flex-1 p-5 space-y-4 h-[30rem] overflow-y-auto bg-[#090D16]/40">
                     <div class="mx-auto max-w-xl rounded-xl bg-slate-800/50 border border-slate-700/60 px-4 py-2 text-center">
-                        <p class="text-[11px] text-slate-400"><span class="font-bold text-slate-300">Sistem:</span> Ruang transaksi #RB-20489 dibuat. Kesepakatan disetujui kedua pihak.</p>
+                        <p class="text-[11px] text-slate-400"><span class="font-bold text-slate-300">Sistem:</span> Ruang transaksi #CP-20489 dibuat. Kesepakatan disetujui kedua pihak.</p>
                     </div>
 
                     <div class="flex flex-col items-end">
