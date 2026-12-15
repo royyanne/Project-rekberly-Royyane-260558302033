@@ -23,8 +23,8 @@ class BuyerTransactionNotificationMail extends Mailable
     public function envelope(): Envelope
     {
         $subjectPrefix = $this->transaction
-            ? "[REKBERLY - {$this->transaction->code}] "
-            : '[REKBERLY] ';
+            ? "[CrisPay - {$this->transaction->code}] "
+            : '[CrisPay] ';
 
         return new Envelope(
             subject: $subjectPrefix.$this->notificationTitle,

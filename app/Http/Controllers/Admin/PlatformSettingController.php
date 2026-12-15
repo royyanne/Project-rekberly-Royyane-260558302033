@@ -128,7 +128,7 @@ class PlatformSettingController extends Controller
             'support_email' => [
                 'value' => (string) config('rekberly.support.email', ''),
                 'type' => 'string',
-                'description' => 'Alamat email resmi dukungan pelanggan REKBERLY yang ditampilkan di halaman Kontak.',
+                'description' => 'Alamat email resmi dukungan pelanggan CrisPay yang ditampilkan di halaman Kontak.',
             ],
             'support_whatsapp' => [
                 'value' => (string) config('rekberly.support.whatsapp', ''),
@@ -143,7 +143,7 @@ class PlatformSettingController extends Controller
             'support_hours' => [
                 'value' => (string) config('rekberly.support.hours', 'Setiap Hari, 08.00 - 22.00 WIB'),
                 'type' => 'string',
-                'description' => 'Jam operasional layanan bantuan pelanggan REKBERLY.',
+                'description' => 'Jam operasional layanan bantuan pelanggan CrisPay.',
             ],
         ];
     }

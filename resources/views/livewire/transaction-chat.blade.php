@@ -56,7 +56,7 @@
         @if($isPaidOrBeyond)
             <div class="mx-auto max-w-xl rounded-xl bg-[#10B981]/10 border border-[#10B981]/30 px-4 py-3 text-center">
                 <p class="text-xs font-medium text-emerald-200 leading-relaxed">
-                    <span class="font-bold text-[#10B981]">Sistem:</span> Pembayaran sebesar <strong class="text-white">{{ $transaction->formattedTotalAmount() }}</strong> telah diverifikasi. Dana aman ditahan oleh REKBERLY. Penjual dipersilakan menyerahkan data akun/produk.
+                    <span class="font-bold text-[#10B981]">Sistem:</span> Pembayaran sebesar <strong class="text-white">{{ $transaction->formattedTotalAmount() }}</strong> telah diverifikasi. Dana aman ditahan oleh CrisPay. Penjual dipersilakan menyerahkan data akun/produk.
                 </p>
             </div>
         @endif

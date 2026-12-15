@@ -95,7 +95,7 @@ class SupportChatController extends Controller
             $user,
             'support_reply',
             'Balasan Baru dari Admin CS',
-            "Admin REKBERLY membalas pesan bantuan Anda: \"{$validated['message']}\"",
+            "Admin CrisPay membalas pesan bantuan Anda: \"{$validated['message']}\"",
             route('support.chat'),
             ['admin_id' => $admin->id],
         );

@@ -15,7 +15,7 @@
                 CS
             </div>
             <div>
-                <h2 class="text-sm font-extrabold text-slate-100">Tim Bantuan Admin REKBERLY</h2>
+                <h2 class="text-sm font-extrabold text-slate-100">Tim Bantuan Admin CrisPay</h2>
                 <p class="text-xs text-emerald-400 flex items-center gap-1.5 mt-0.5">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     Live Support — Siap Membantu Transaksi &amp; Kendala Anda
@@ -52,7 +52,7 @@
                 <div class="max-w-[85%] rounded-2xl rounded-bl-xs px-4 py-3 text-sm bg-indigo-500/15 border border-indigo-500/30 text-slate-100">
                     <div class="flex items-center gap-2 mb-1">
                         <span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-extrabold uppercase">ADMIN</span>
-                        <span class="text-[11px] font-semibold text-indigo-300">REKBERLY Support</span>
+                        <span class="text-[11px] font-semibold text-indigo-300">CrisPay Support</span>
                     </div>
                     <p>Halo {{ $user->name }}! Ada yang bisa kami bantu terkait transaksi rekber, pembayaran QRIS, atau pencairan dana Anda? Silakan tuliskan pesan di bawah ini.</p>
                 </div>
@@ -66,7 +66,7 @@
             <p class="text-xs text-rose-400">{{ $message }}</p>
         @enderror
         <div class="flex gap-2.5">
-            <input wire:model="message" type="text" required placeholder="Tulis pesan atau pertanyaan ke Admin REKBERLY..." class="flex-1 rounded-xl border border-slate-700 bg-slate-900 text-slate-100 px-3.5 py-2.5 text-sm {{ $inputFocus }} focus:ring-4 outline-none transition">
+            <input wire:model="message" type="text" required placeholder="Tulis pesan atau pertanyaan ke Admin CrisPay..." class="flex-1 rounded-xl border border-slate-700 bg-slate-900 text-slate-100 px-3.5 py-2.5 text-sm {{ $inputFocus }} focus:ring-4 outline-none transition">
             <button type="submit" wire:loading.attr="disabled" wire:target="sendMessage" class="px-5 py-2.5 rounded-xl {{ $btnClass }} text-white text-sm font-semibold active:scale-95 disabled:opacity-60 transition shrink-0">
                 <span wire:loading.remove wire:target="sendMessage">Kirim</span>
                 <span wire:loading wire:target="sendMessage">Mengirim...</span>

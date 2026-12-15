@@ -53,6 +53,6 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('home')
-            ->with('success', 'Anda telah keluar dari REKBERLY.');
+            ->with('success', 'Anda telah keluar dari CrisPay.');
     }
 }

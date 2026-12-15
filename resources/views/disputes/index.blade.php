@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Daftar Pengajuan Refund — REKBERLY')
+@section('title', 'Daftar Pengajuan Refund — CrisPay')
 @section('header', 'Daftar Pengajuan Refund')
 
 @section('content')

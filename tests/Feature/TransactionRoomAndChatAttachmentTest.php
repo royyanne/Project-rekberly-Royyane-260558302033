@@ -24,8 +24,8 @@ test('public transaction room interactive preview renders cyber gaming layout an
         ->assertSee('Konfirmasi & Dana Cair')
         ->assertSee('@digital_store')
         ->assertSee('Diawasi Sistem Rekber')
-        ->assertSeeText('Pembayaran sebesar Rp 352.500 via QRIS telah diverifikasi. Dana aman ditahan oleh REKBERLY. Penjual dipersilakan menyerahkan data akun.')
-        ->assertSee('DANA DITAHAN AMAN OLEH REKBERLY')
+        ->assertSeeText('Pembayaran sebesar Rp 352.500 via QRIS telah diverifikasi. Dana aman ditahan oleh CrisPay. Penjual dipersilakan menyerahkan data akun.')
+        ->assertSee('DANA DITAHAN AMAN OLEH CrisPay')
         ->assertSee('Konfirmasi Pesanan Sesuai & Cairkan Dana')
         ->assertSee('Ajukan Komplain / Sengketa')
         ->assertSee('Tandai Pesanan Sudah Dikirim');
@@ -119,7 +119,7 @@ test('authenticated buyer and seller transaction rooms display escrow status car
         ->assertSee('Penyerahan Produk/Akun')
         ->assertSee('Konfirmasi & Dana Cair')
         ->assertSee('Diawasi Sistem Rekber')
-        ->assertSee('DANA DITAHAN AMAN OLEH REKBERLY')
+        ->assertSee('DANA DITAHAN AMAN OLEH CrisPay')
         ->assertSee('Tandai Pesanan Sudah Dikirim');
 
     $paidTransaction->update([
@@ -131,7 +131,7 @@ test('authenticated buyer and seller transaction rooms display escrow status car
         ->get(route('buyer.transactions.show', $paidTransaction))
         ->assertOk()
         ->assertSee('Diawasi Sistem Rekber')
-        ->assertSee('DANA DITAHAN AMAN OLEH REKBERLY')
+        ->assertSee('DANA DITAHAN AMAN OLEH CrisPay')
         ->assertSee('Konfirmasi Pesanan Sesuai & Cairkan Dana')
         ->assertSee('Ajukan Komplain / Sengketa');
 });

@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Reset Password — REKBERLY')
+@section('title', 'Reset Password — CrisPay')
 
 @section('content')
 <div class="max-w-md mx-auto px-4 py-12">

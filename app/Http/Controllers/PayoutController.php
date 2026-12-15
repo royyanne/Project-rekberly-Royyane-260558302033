@@ -170,7 +170,7 @@ class PayoutController extends Controller
             ['payout_id' => $reportedPayout->id, 'transaction_id' => $reportedPayout->transaction_id],
         );
 
-        return back()->with('warning', 'Laporan kendala pencairan telah dikirim ke Admin REKBERLY untuk segera diperiksa.');
+        return back()->with('warning', 'Laporan kendala pencairan telah dikirim ke Admin CrisPay untuk segera diperiksa.');
     }
 
     private function normalizeProofPath(?string $proofPath): ?string

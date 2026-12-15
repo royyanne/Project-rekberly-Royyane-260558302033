@@ -157,7 +157,7 @@ test('upload validation rejects unsafe executable or script files', function () 
 
     $this->actingAs($admin)
         ->put(route('admin.settings.qris.update'), [
-            'qris_merchant_name' => 'REKBERLY Merchant',
+            'qris_merchant_name' => 'CrisPay Merchant',
             'qris_instructions' => 'Instruksi pembayaran valid.',
             'qris_image' => $unsafeFile,
         ])

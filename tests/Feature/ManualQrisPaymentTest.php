@@ -25,7 +25,7 @@ test('admin can upload qris merchant settings and buyer sees it on payment page'
 
     $this->actingAs($admin)
         ->put(route('admin.settings.qris.update'), [
-            'qris_merchant_name' => 'REKBERLY Official QRIS',
+            'qris_merchant_name' => 'CrisPay Official QRIS',
             'qris_instructions' => 'Scan QRIS lalu unggah bukti transfer.',
             'qris_image' => $qrisImage,
         ])
@@ -48,7 +48,7 @@ test('admin can upload qris merchant settings and buyer sees it on payment page'
     $this->actingAs($buyer)
         ->get(route('buyer.transactions.pay', $tx))
         ->assertOk()
-        ->assertSee('REKBERLY Official QRIS')
+        ->assertSee('CrisPay Official QRIS')
         ->assertSee('450000')
         ->assertSee('Salin Nominal');
 });

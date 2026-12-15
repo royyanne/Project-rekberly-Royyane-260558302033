@@ -36,7 +36,7 @@ class WhatsAppNotificationService
                     ]);
 
                 if ($response->failed()) {
-                    Log::warning('[REKBERLY WhatsApp Fonnte Failed]', [
+                    Log::warning('[CrisPay WhatsApp Fonnte Failed]', [
                         'target' => $normalizedPhone,
                         'status' => $response->status(),
                         'body' => $response->body(),
@@ -47,7 +47,7 @@ class WhatsAppNotificationService
 
                 return true;
             } catch (Throwable $exception) {
-                Log::error('[REKBERLY WhatsApp Fonnte Exception]', [
+                Log::error('[CrisPay WhatsApp Fonnte Exception]', [
                     'target' => $normalizedPhone,
                     'error' => $exception->getMessage(),
                 ]);
@@ -56,7 +56,7 @@ class WhatsAppNotificationService
             }
         }
 
-        Log::info('[REKBERLY WhatsApp Simulation]', [
+        Log::info('[CrisPay WhatsApp Simulation]', [
             'driver' => $driver,
             'target' => $normalizedPhone,
             'message' => $message,

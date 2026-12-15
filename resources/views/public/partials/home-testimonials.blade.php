@@ -24,7 +24,7 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         @foreach([
             ['@kevinn_val', 'Akun Valorant', 'Beli akun Valorant Immortal skin lengkap jadi tenang banget. Pembayaran QRIS langsung kebaca, data akun dicek aman baru dana dilepas ke penjual.'],
-            ['@nadia.uiux', 'Jasa Desain UI', 'Klien dari luar kota langsung percaya pakai REKBERLY buat proyek desain aplikasi. Progress rapi, begitu file Figma diterima dana cepat cair ke rekening.'],
+            ['@nadia.uiux', 'Jasa Desain UI', 'Klien dari luar kota langsung percaya pakai CrisPay buat proyek desain aplikasi. Progress rapi, begitu file Figma diterima dana cepat cair ke rekening.'],
             ['@dimas_gadget', 'iPhone Second', 'Transaksi iPhone 15 Pro bekas mulus lancar tanpa drama. Resi pengiriman tercatat jelas dan ada garansi penahanan dana sebelum barang saya cek fisik.'],
         ] as [$handle, $category, $quote])
             <div class="hud-card animate-hud-boot p-6 flex flex-col justify-between gap-4 hover:-translate-y-1">

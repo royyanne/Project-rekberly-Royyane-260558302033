@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', "Admin Pengajuan Refund #{$dispute->id} — REKBERLY")
+@section('title', "Admin Pengajuan Refund #{$dispute->id} — CrisPay")
 @section('header', "Detail Refund #{$dispute->id}")
 
 @section('content')

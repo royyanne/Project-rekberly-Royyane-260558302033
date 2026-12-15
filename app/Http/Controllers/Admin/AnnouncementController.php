@@ -19,7 +19,7 @@ class AnnouncementController extends Controller
     {
         $active = (string) PlatformSetting::getValue('announcement_active', '0') === '1';
         $type = (string) PlatformSetting::getValue('announcement_type', 'info');
-        $title = (string) PlatformSetting::getValue('announcement_title', 'Info Operasional REKBERLY');
+        $title = (string) PlatformSetting::getValue('announcement_title', 'Info Operasional CrisPay');
         $message = (string) PlatformSetting::getValue('announcement_message', '');
 
         return view('admin.announcement.edit', compact('active', 'type', 'title', 'message'));

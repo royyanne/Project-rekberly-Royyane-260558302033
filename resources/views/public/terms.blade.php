@@ -1,11 +1,11 @@
 @extends('layouts.public')
 
-@section('title', 'Syarat & Ketentuan — REKBERLY')
+@section('title', 'Syarat & Ketentuan — CrisPay')
 
 @section('content')
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="hud-card p-6 sm:p-10 space-y-4 text-sm text-slate-300 leading-relaxed">
-        <h1 class="text-2xl font-bold text-slate-100">Syarat &amp; Ketentuan REKBERLY</h1>
+        <h1 class="text-2xl font-bold text-slate-100">Syarat &amp; Ketentuan CrisPay</h1>
         <p>1. Pengguna wajib memberikan informasi yang benar saat mendaftar sebagai Penjual atau Pembeli.</p>
         <p>2. Dana transaksi ditahan sementara dalam status escrow hingga barang/jasa dikonfirmasi diterima oleh Pembeli atau berdasarkan keputusan resmi Admin pada penyelesaian sengketa.</p>
         <p>3. Setiap sengketa wajib disertai bukti pendukung yang valid dan tunduk pada peninjauan administrator.</p>

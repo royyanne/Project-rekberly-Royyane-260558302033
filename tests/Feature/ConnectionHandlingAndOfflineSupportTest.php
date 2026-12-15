@@ -31,7 +31,7 @@ test('offline and server error pages render cleanly without leaking transaction 
 
     $this->get(route('server.error'))
         ->assertOk()
-        ->assertSee('Server REKBERLY Sedang Tidak Dapat Diakses')
+        ->assertSee('Server CrisPay Sedang Tidak Dapat Diakses')
         ->assertSee('Status Transaksi Tidak Ditampilkan Tanpa Verifikasi');
 });
 
@@ -44,7 +44,7 @@ test('pwa manifest and service worker exist with strict sensitive path exclusion
 
     $manifest = json_decode((string) file_get_contents($manifestPath), true);
     expect($manifest)->toBeArray();
-    expect($manifest['short_name'] ?? null)->toBe('REKBERLY');
+    expect($manifest['short_name'] ?? null)->toBe('CrisPay');
     expect($manifest['start_url'] ?? null)->toBe('/');
     expect($manifest['display'] ?? null)->toBe('standalone');
 

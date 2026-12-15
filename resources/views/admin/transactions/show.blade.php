@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', "Admin Transaksi {$transaction->code} — REKBERLY")
+@section('title', "Admin Transaksi {$transaction->code} — CrisPay")
 @section('header', "Detail Transaksi {$transaction->code}")
 
 @section('content')

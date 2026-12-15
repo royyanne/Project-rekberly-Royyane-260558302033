@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Pengumuman Sistem — REKBERLY')
+@section('title', 'Pengumuman Sistem — CrisPay')
 @section('header', 'Papan Pengumuman Sistem Global')
 
 @section('content')
@@ -42,7 +42,7 @@
                 </svg>
             </div>
             <div class="min-w-0 flex-1">
-                <p class="text-sm font-extrabold" :class="titleClass" x-text="title || 'Info Operasional REKBERLY'"></p>
+                <p class="text-sm font-extrabold" :class="titleClass" x-text="title || 'Info Operasional CrisPay'"></p>
                 <p class="text-xs mt-0.5 leading-relaxed whitespace-pre-line" x-text="message || 'Isi pesan pengumuman akan tampil di sini...'"></p>
             </div>
         </div>
@@ -88,7 +88,7 @@
 
             <div>
                 <label for="announcement_title" class="block text-sm font-medium text-slate-300 mb-1">Judul Pengumuman (Opsional)</label>
-                <input id="announcement_title" name="announcement_title" type="text" x-model="title" placeholder="Contoh: Info Operasional REKBERLY" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none">
+                <input id="announcement_title" name="announcement_title" type="text" x-model="title" placeholder="Contoh: Info Operasional CrisPay" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-slate-100 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none">
             </div>
 
             <div>

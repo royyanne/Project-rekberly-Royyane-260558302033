@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Buat Transaksi — REKBERLY')
+@section('title', 'Buat Transaksi — CrisPay')
 @section('header', 'Buat Transaksi Baru')
 
 @section('content')
@@ -69,7 +69,7 @@
     }"
 >
     <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-6 sm:p-8 shadow-lg shadow-black/20">
-        <h2 class="text-lg font-bold text-slate-100">Informasi Transaksi REKBERLY</h2>
+        <h2 class="text-lg font-bold text-slate-100">Informasi Transaksi CrisPay</h2>
         <p class="text-sm text-slate-400 mt-1">Setelah disimpan, sistem akan membuat ID unik dan link undangan aman untuk dikirim ke pembeli.</p>
 
         <form method="POST" action="{{ route('seller.transactions.store') }}" class="mt-6 space-y-5">

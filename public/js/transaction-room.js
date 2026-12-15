@@ -1,4 +1,4 @@
-// REKBERLY interactive transaction-room preview (demo state, chat simulation, fund status).
+// CrisPay interactive transaction-room preview (demo state, chat simulation, fund status).
 
 const STEP_LABELS = ['Kesepakatan Dibuat', 'Pembayaran QRIS', 'Penyerahan Produk/Akun', 'Konfirmasi & Dana Cair'];
 const state = { completed: 2, active: 3, role: 'buyer', disputed: false, finished: false, timer: null, seconds: 900, pendingFile: null };
@@ -99,10 +99,10 @@ function setFundCard(mode) {
     const icon = document.getElementById('fund-icon');
     const desc = document.getElementById('fund-desc');
     const styles = {
-        held: ['hud-card-emerald', 'bg-[#10B981]/15 border-[#10B981]/40 text-[#10B981]', 'text-[#10B981]', 'DANA DITAHAN AMAN OLEH REKBERLY', 'Total dibayar Rp 352.500 (termasuk admin Rp 2.500). Dana hanya dilepas setelah pembeli konfirmasi.'],
+        held: ['hud-card-emerald', 'bg-[#10B981]/15 border-[#10B981]/40 text-[#10B981]', 'text-[#10B981]', 'DANA DITAHAN AMAN OLEH CrisPay', 'Total dibayar Rp 352.500 (termasuk admin Rp 2.500). Dana hanya dilepas setelah pembeli konfirmasi.'],
         unpaid: ['hud-card-amber', 'bg-[#F59E0B]/15 border-[#F59E0B]/40 text-[#F59E0B]', 'text-[#F59E0B]', 'MENUNGGU PEMBAYARAN QRIS', 'Silakan scan QRIS dan bayar Rp 352.500 sebelum batas waktu berakhir.'],
         released: ['', 'bg-[#00F0FF]/15 border-[#00F0FF]/40 text-[#00F0FF]', 'text-[#00F0FF]', 'DANA DICAIRKAN KE PENJUAL', 'Pembeli telah mengonfirmasi. Dana sedang diproses ke rekening @digital_store.'],
-        disputed: ['hud-card-rose', 'bg-[#F43F5E]/15 border-[#F43F5E]/40 text-[#F43F5E]', 'text-[#F43F5E]', 'DANA DIBEKUKAN — SENGKETA', 'Dana tetap ditahan aman hingga mediator REKBERLY memutuskan sengketa.'],
+        disputed: ['hud-card-rose', 'bg-[#F43F5E]/15 border-[#F43F5E]/40 text-[#F43F5E]', 'text-[#F43F5E]', 'DANA DIBEKUKAN — SENGKETA', 'Dana tetap ditahan aman hingga mediator CrisPay memutuskan sengketa.'],
     }[mode];
     card.className = `hud-card hud-scanline-card p-6 space-y-3 transition-all duration-300 ${styles[0]}`;
     label.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-extrabold tracking-wider uppercase ${styles[1]}`;
@@ -274,7 +274,7 @@ function copyNominal(btn) {
 
 function simulatePaid() {
     stopCountdown();
-    appendSystemMessage('Pembayaran sebesar Rp 352.500 via QRIS telah diverifikasi. Dana aman ditahan oleh REKBERLY. Penjual dipersilakan menyerahkan data akun.');
+    appendSystemMessage('Pembayaran sebesar Rp 352.500 via QRIS telah diverifikasi. Dana aman ditahan oleh CrisPay. Penjual dipersilakan menyerahkan data akun.');
     setRole('buyer');
 }
 
@@ -321,7 +321,7 @@ function confirmRelease() {
     state.active = 0;
     setFundCard('released');
     renderStepper();
-    appendSystemMessage('Pembeli mengonfirmasi pesanan sesuai. Dana Rp 350.000 dicairkan ke penjual. Transaksi selesai — terima kasih telah menggunakan REKBERLY!');
+    appendSystemMessage('Pembeli mengonfirmasi pesanan sesuai. Dana Rp 350.000 dicairkan ke penjual. Transaksi selesai — terima kasih telah menggunakan CrisPay!');
     document.getElementById('btn-confirm').disabled = true;
     document.getElementById('btn-confirm').classList.add('opacity-60', 'cursor-not-allowed');
     document.getElementById('btn-dispute').disabled = true;
@@ -335,7 +335,7 @@ function submitDispute() {
     const reason = document.getElementById('dispute-reason').value;
     setFundCard('disputed');
     renderStepper();
-    appendSystemMessage(`Pembeli mengajukan komplain: "${reason}". Dana dibekukan dan mediator REKBERLY akan meninjau bukti kedua pihak.`, 'rose');
+    appendSystemMessage(`Pembeli mengajukan komplain: "${reason}". Dana dibekukan dan mediator CrisPay akan meninjau bukti kedua pihak.`, 'rose');
 }
 
 setRole('buyer');

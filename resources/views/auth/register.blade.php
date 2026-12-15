@@ -1,13 +1,13 @@
 @extends('layouts.public')
 
-@section('title', 'Daftar Akun — REKBERLY')
+@section('title', 'Daftar Akun — CrisPay')
 
 @section('content')
 <div class="max-w-5xl mx-auto px-4 py-10 sm:py-14">
     <div class="hud-card animate-hud-boot overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         <div class="lg:col-span-7 p-6 sm:p-10">
             <p class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#00F0FF] mb-1.5">[ Unit Registration // New Account ]</p>
-            <h1 class="text-2xl font-extrabold text-[#00F0FF]">Daftar Akun REKBERLY</h1>
+            <h1 class="text-2xl font-extrabold text-[#00F0FF]">Daftar Akun CrisPay</h1>
             <p class="text-sm text-[#94A3B8] mt-1">Pilih peran Anda sebagai Penjual atau Pembeli.</p>
 
             <form method="POST" action="{{ route('register.store') }}" class="mt-6 space-y-4">

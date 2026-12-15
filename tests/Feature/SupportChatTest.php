@@ -13,7 +13,7 @@ test('buyer and seller can send support messages to admin and only see their own
     $this->actingAs($buyer)
         ->get(route('support.chat'))
         ->assertOk()
-        ->assertSee('Tim Bantuan Admin REKBERLY');
+        ->assertSee('Tim Bantuan Admin CrisPay');
 
     $this->actingAs($buyer)
         ->post(route('support.chat.store'), [

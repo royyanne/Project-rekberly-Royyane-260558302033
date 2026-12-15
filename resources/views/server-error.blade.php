@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Gangguan Server — REKBERLY</title>
+    <title>Gangguan Server — CrisPay</title>
     <meta name="theme-color" content="#060B14">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
@@ -19,9 +19,9 @@
         <div class="hud-card p-6 sm:p-8 space-y-6 border border-amber-500/40 shadow-[0_0_40px_-15px_rgba(245,158,11,0.45)]">
             <div class="flex items-center justify-between gap-3">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                    <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo REKBERLY" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40">
+                    <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40">
                     <div>
-                        <span class="text-base font-extrabold tracking-wider text-[#F8FAFC]">REKBERLY</span>
+                        <span class="text-base font-extrabold tracking-wider text-[#F8FAFC]">CrisPay</span>
                         <span class="block text-[10px] font-mono uppercase tracking-[0.16em] text-[#00F0FF]">System Status</span>
                     </div>
                 </a>
@@ -37,7 +37,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
                     </svg>
                 </div>
-                <h1 class="text-xl sm:text-2xl font-extrabold text-white">{{ $errorTitle ?? 'Server REKBERLY Sedang Tidak Dapat Diakses' }}</h1>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-white">{{ $errorTitle ?? 'Server CrisPay Sedang Tidak Dapat Diakses' }}</h1>
                 <p class="text-sm text-slate-300 leading-relaxed">
                     {{ $errorDescription ?? 'Koneksi internet Anda terdeteksi aktif, namun server kami sedang mengalami gangguan sementara atau pemeliharaan. Jangan khawatir, seluruh dana dan transaksi Anda tetap tercatat aman di sistem.' }}
                 </p>
@@ -46,7 +46,7 @@
             <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/30 p-4 text-xs text-cyan-200 space-y-1.5">
                 <p class="font-bold text-cyan-300">Status Transaksi Tidak Ditampilkan Tanpa Verifikasi</p>
                 <p class="leading-relaxed">
-                    Untuk mencegah informasi yang tidak akurat, REKBERLY tidak menampilkan status transaksi sebelum server kembali dapat diverifikasi. Hindari mengirim ulang pembayaran hingga server kembali normal.
+                    Untuk mencegah informasi yang tidak akurat, CrisPay tidak menampilkan status transaksi sebelum server kembali dapat diverifikasi. Hindari mengirim ulang pembayaran hingga server kembali normal.
                 </p>
             </div>
 
@@ -83,7 +83,7 @@
                 return;
             }
 
-            if (msg) msg.textContent = 'Menghubungi server REKBERLY...';
+            if (msg) msg.textContent = 'Menghubungi server CrisPay...';
             if (btn) btn.disabled = true;
 
             try {

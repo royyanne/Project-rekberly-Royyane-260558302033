@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ruang Transaksi #RB-20489 — REKBERLY</title>
-    <meta name="description" content="Pratinjau interaktif Ruang Transaksi Escrow REKBERLY dengan pelacakan status, verifikasi pembayaran QRIS, dan obrolan bukti transaksi.">
+    <title>Ruang Transaksi #RB-20489 — CrisPay</title>
+    <meta name="description" content="Pratinjau interaktif Ruang Transaksi Escrow CrisPay dengan pelacakan status, verifikasi pembayaran QRIS, dan obrolan bukti transaksi.">
     <meta name="theme-color" content="#060B14">
     <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
@@ -28,8 +28,8 @@
     <header class="sticky top-0 z-40 bg-[#060B14]/88 backdrop-blur-xl border-b border-cyan-500/20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <a href="{{ route('home') }}" class="flex items-center gap-3 shrink-0">
-                <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo REKBERLY" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-4px_rgba(6,182,212,0.65)]">
-                <span class="font-jakarta text-lg font-extrabold tracking-tight text-white">REKBERLY</span>
+                <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-4px_rgba(6,182,212,0.65)]">
+                <span class="font-jakarta text-lg font-extrabold tracking-tight text-white">CrisPay</span>
             </a>
             <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold">
                 Ruang Transaksi Escrow &bull; Mode Demo
@@ -135,7 +135,7 @@
 
                     <div class="mx-auto max-w-xl rounded-xl bg-[#10B981]/10 border border-[#10B981]/30 px-4 py-3 text-center">
                         <p class="text-xs font-medium text-emerald-200 leading-relaxed">
-                            <span class="font-bold text-[#10B981]">Sistem:</span> Pembayaran sebesar <strong class="text-white">Rp 352.500</strong> via QRIS telah diverifikasi. Dana aman ditahan oleh REKBERLY. Penjual dipersilakan menyerahkan data akun.
+                            <span class="font-bold text-[#10B981]">Sistem:</span> Pembayaran sebesar <strong class="text-white">Rp 352.500</strong> via QRIS telah diverifikasi. Dana aman ditahan oleh CrisPay. Penjual dipersilakan menyerahkan data akun.
                         </p>
                     </div>
 
@@ -186,7 +186,7 @@
                                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-75"></span>
                                 <span class="relative inline-flex rounded-full h-2 w-2 bg-current"></span>
                             </span>
-                            <span id="fund-label-text">DANA DITAHAN AMAN OLEH REKBERLY</span>
+                            <span id="fund-label-text">DANA DITAHAN AMAN OLEH CrisPay</span>
                         </span>
                         <svg id="fund-icon" class="w-5 h-5 text-[#10B981]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
@@ -308,7 +308,7 @@
                 <option>Akun ditarik kembali (hackback)</option>
                 <option>Penjual tidak merespons</option>
             </select>
-            <p class="text-xs text-[#94A3B8]">Dana tetap ditahan aman sampai mediator REKBERLY memberikan keputusan.</p>
+            <p class="text-xs text-[#94A3B8]">Dana tetap ditahan aman sampai mediator CrisPay memberikan keputusan.</p>
             <div class="flex justify-end gap-2">
                 <button type="button" onclick="closeModal('dispute-modal')" class="px-4 py-2 rounded-xl border border-cyan-500/30 text-xs font-semibold text-[#94A3B8] hover:text-[#F8FAFC]">Batal</button>
                 <button type="button" onclick="submitDispute()" class="hud-btn px-4 py-2 rounded-xl bg-[#F43F5E] text-white text-xs font-bold hover:brightness-110">Kirim Komplain</button>

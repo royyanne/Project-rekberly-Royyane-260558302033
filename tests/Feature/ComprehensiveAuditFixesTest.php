@@ -763,7 +763,7 @@ test('pay page hides midtrans snap while manual qris is verifying and receipt st
         ->get(route('transactions.receipt', $txCancelled))
         ->assertOk()
         ->assertSee('TIDAK AKTIF / DIBATALKAN')
-        ->assertDontSee('TERVERIFIKASI REKBERLY');
+        ->assertDontSee('TERVERIFIKASI CrisPay');
 
     $txUnpaid = Transaction::factory()->create([
         'seller_id' => $seller->id,
@@ -775,5 +775,5 @@ test('pay page hides midtrans snap while manual qris is verifying and receipt st
         ->get(route('transactions.receipt', $txUnpaid))
         ->assertOk()
         ->assertSee('MENUNGGU PEMBAYARAN')
-        ->assertDontSee('TERVERIFIKASI REKBERLY');
+        ->assertDontSee('TERVERIFIKASI CrisPay');
 });

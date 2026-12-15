@@ -79,7 +79,7 @@ class AutoCompleteShippedTransactionsCommand extends Command
                     return $completed->loadMissing(['seller', 'buyer']);
                 });
             } catch (Throwable $exception) {
-                Log::warning('[REKBERLY AutoComplete Skipped]', [
+                Log::warning('[CrisPay AutoComplete Skipped]', [
                     'transaction_id' => $transaction->id,
                     'error' => $exception->getMessage(),
                 ]);
@@ -110,7 +110,7 @@ class AutoCompleteShippedTransactionsCommand extends Command
                     );
                 }
             } catch (Throwable $exception) {
-                Log::error('[REKBERLY AutoComplete Notification Failed]', [
+                Log::error('[CrisPay AutoComplete Notification Failed]', [
                     'transaction_id' => $completed->id,
                     'error' => $exception->getMessage(),
                 ]);

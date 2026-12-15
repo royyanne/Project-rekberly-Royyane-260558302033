@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
         $admin = User::query()->where('email', 'admin@rekberly.local')->first();
         if (! $admin) {
             $admin = (new User)->forceFill([
-                'name' => 'Admin REKBERLY',
+                'name' => 'Admin CrisPay',
                 'email' => 'admin@rekberly.local',
                 'phone' => '6281100000001',
                 'role' => UserRole::Admin,
@@ -69,7 +69,7 @@ class DatabaseSeeder extends Seeder
         }
 
         $settings = [
-            ['key' => 'platform_name', 'value' => 'REKBERLY', 'type' => 'string', 'description' => 'Nama resmi platform'],
+            ['key' => 'platform_name', 'value' => 'CrisPay', 'type' => 'string', 'description' => 'Nama resmi platform'],
             ['key' => 'platform_tagline', 'value' => 'Transaksi Nyaman, Semua Jadi Aman.', 'type' => 'string', 'description' => 'Tagline resmi platform'],
             ['key' => 'support_email', 'value' => 'support@rekberly.local', 'type' => 'string', 'description' => 'Email layanan bantuan'],
             ['key' => 'payment_mode', 'value' => 'sandbox_simulation', 'type' => 'string', 'description' => 'Mode pembayaran aktif saat ini'],

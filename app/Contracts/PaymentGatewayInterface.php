@@ -25,7 +25,7 @@ interface PaymentGatewayInterface
     public function verifyWebhookSignature(string $rawPayload, array $headers): bool;
 
     /**
-     * Normalize a verified webhook payload into standard REKBERLY payment fields.
+     * Normalize a verified webhook payload into standard CrisPay payment fields.
      *
      * @param  array<string, mixed>  $payload
      * @return array{

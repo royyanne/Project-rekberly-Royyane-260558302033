@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Audit Log Admin — REKBERLY')
+@section('title', 'Audit Log Admin — CrisPay')
 @section('header', 'Audit Log Administratif')
 
 @section('content')

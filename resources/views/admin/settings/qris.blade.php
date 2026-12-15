@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Pengaturan QRIS Merchant — REKBERLY')
+@section('title', 'Pengaturan QRIS Merchant — CrisPay')
 @section('header', 'Pengaturan QRIS Merchant')
 
 @section('content')
@@ -13,7 +13,7 @@
 
         @if($imageUrl)
             <div class="p-4 rounded-xl bg-slate-950/75 border border-slate-800 flex flex-col sm:flex-row items-center gap-4">
-                <img src="{{ $imageUrl }}" alt="QRIS Merchant REKBERLY" class="qris-qr-frame w-44 h-44 object-contain rounded-xl border border-cyan-500/40 bg-white p-2">
+                <img src="{{ $imageUrl }}" alt="QRIS Merchant CrisPay" class="qris-qr-frame w-44 h-44 object-contain rounded-xl border border-cyan-500/40 bg-white p-2">
                 <div class="text-sm space-y-1">
                     <p class="font-bold text-slate-100">{{ $merchantName }}</p>
                     <p class="text-xs text-slate-400">Gambar QRIS aktif saat ini. Unggah file baru di bawah jika ingin menggantinya.</p>

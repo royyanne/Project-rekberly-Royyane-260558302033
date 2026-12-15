@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', "Undangan Transaksi {$transaction->code} — REKBERLY")
+@section('title', "Undangan Transaksi {$transaction->code} — CrisPay")
 @section('header', 'Undangan Transaksi')
 
 @section('content')
@@ -72,7 +72,7 @@
         </div>
         <div>
             <p class="text-xs text-slate-400">Platform</p>
-            <p class="font-medium text-slate-100">REKBERLY Escrow</p>
+            <p class="font-medium text-slate-100">CrisPay Escrow</p>
         </div>
     </div>
 

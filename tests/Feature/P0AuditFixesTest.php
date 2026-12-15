@@ -30,7 +30,7 @@ test('qris merchant image is served via authenticated route and blocks missing o
 
     $this->actingAs($admin)
         ->put(route('admin.settings.qris.update'), [
-            'qris_merchant_name' => 'REKBERLY Official QRIS',
+            'qris_merchant_name' => 'CrisPay Official QRIS',
             'qris_instructions' => 'Scan QRIS lalu unggah bukti transfer.',
             'qris_image' => $qrisImage,
         ])

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Struk Transaksi {{ $transaction->code }} — REKBERLY</title>
+    <title>Struk Transaksi {{ $transaction->code }} — CrisPay</title>
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=3">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=3">
@@ -32,7 +32,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-extrabold flex items-center justify-center text-sm">R</span>
-                        <span class="text-xl font-extrabold tracking-tight text-slate-900">REKBERLY</span>
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900">CrisPay</span>
                     </div>
                     <p class="text-xs text-slate-500 mt-1">Struk Bukti Transaksi Escrow Resmi</p>
                 </div>
@@ -52,7 +52,7 @@
                     \App\Enums\TransactionStatus::Processing,
                     \App\Enums\TransactionStatus::Shipped,
                     \App\Enums\TransactionStatus::Completed => [
-                        'label' => 'TERVERIFIKASI REKBERLY',
+                        'label' => 'TERVERIFIKASI CrisPay',
                         'classes' => 'border-emerald-600 text-emerald-700',
                     ],
                     \App\Enums\TransactionStatus::WaitingBuyer => [
@@ -182,7 +182,7 @@
             </div>
 
             <p class="text-[11px] text-slate-400 text-center pt-4 border-t border-slate-100">
-                Dokumen ini diterbitkan secara elektronik oleh sistem REKBERLY dan sah sebagai bukti transaksi resmi.
+                Dokumen ini diterbitkan secara elektronik oleh sistem CrisPay dan sah sebagai bukti transaksi resmi.
             </p>
         </div>
     </div>

@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'REKBERLY — Transaksi Nyaman, Semua Jadi Aman.')</title>
-    <meta name="description" content="@yield('meta_description', 'REKBERLY — Platform rekening bersama (escrow) terpercaya untuk transaksi game, produk, dan jasa digital dengan proteksi dana aman dan transparan.')">
+    <title>@yield('title', 'CrisPay — Transaksi Nyaman, Semua Jadi Aman.')</title>
+    <meta name="description" content="@yield('meta_description', 'CrisPay — Platform rekening bersama (escrow) terpercaya untuk transaksi game, produk, dan jasa digital dengan proteksi dana aman dan transparan.')">
     <meta name="theme-color" content="#060B14">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="@yield('title', 'REKBERLY — Transaksi Nyaman, Semua Jadi Aman.')">
-    <meta property="og:description" content="@yield('meta_description', 'REKBERLY — Platform rekening bersama (escrow) terpercaya untuk transaksi game, produk, dan jasa digital.')">
+    <meta property="og:title" content="@yield('title', 'CrisPay — Transaksi Nyaman, Semua Jadi Aman.')">
+    <meta property="og:description" content="@yield('meta_description', 'CrisPay — Platform rekening bersama (escrow) terpercaya untuk transaksi game, produk, dan jasa digital.')">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:image" content="{{ asset('images/rekberly-logo.png') }}?v=3">
     <meta name="twitter:card" content="summary">
@@ -37,9 +37,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 group">
-                    <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo REKBERLY" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-2px_rgba(0,240,255,0.65)] group-hover:scale-105 transition">
+                    <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-2px_rgba(0,240,255,0.65)] group-hover:scale-105 transition">
                     <div>
-                        <span class="text-lg font-extrabold tracking-wider text-[#F8FAFC]">REKBERLY</span>
+                        <span class="text-lg font-extrabold tracking-wider text-[#F8FAFC]">CrisPay</span>
                         <span class="hidden sm:block text-[11px] text-[#00F0FF]/80 leading-none font-mono">Transaksi Nyaman, Semua Jadi Aman.</span>
                     </div>
                 </a>
@@ -59,7 +59,7 @@
                         data-connection-indicator
                         data-indicator-variant="pill"
                         class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 transition-colors"
-                        title="Terhubung ke server REKBERLY"
+                        title="Terhubung ke server CrisPay"
                     >
                         <span class="relative flex h-2 w-2 shrink-0">
                             <span data-connection-ping class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
@@ -122,8 +122,8 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div class="md:col-span-2">
                     <div class="flex items-center gap-2.5 mb-3">
-                        <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo REKBERLY" class="w-8 h-8 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_16px_-2px_rgba(0,240,255,0.55)]">
-                        <span class="text-lg font-extrabold text-[#F8FAFC] tracking-wider">REKBERLY</span>
+                        <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo CrisPay" class="w-8 h-8 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_16px_-2px_rgba(0,240,255,0.55)]">
+                        <span class="text-lg font-extrabold text-[#F8FAFC] tracking-wider">CrisPay</span>
                     </div>
                     <p class="text-sm text-[#94A3B8] max-w-md leading-relaxed">
                         "Transaksi Nyaman, Semua Jadi Aman." — Platform rekening bersama terstruktur, transparan, dan terdokumentasi untuk melindungi penjual dan pembeli.
@@ -132,7 +132,7 @@
                 <div>
                     <h4 class="text-xs font-bold uppercase tracking-widest text-[#00F0FF] mb-3">Navigasi</h4>
                     <ul class="space-y-0.5 text-sm">
-                        <li><a href="{{ route('about') }}" class="inline-flex items-center min-h-[36px] hover:text-[#00F0FF] transition">Tentang REKBERLY</a></li>
+                        <li><a href="{{ route('about') }}" class="inline-flex items-center min-h-[36px] hover:text-[#00F0FF] transition">Tentang CrisPay</a></li>
                         <li><a href="{{ route('how-it-works') }}" class="inline-flex items-center min-h-[36px] hover:text-[#00F0FF] transition">Cara Kerja</a></li>
                         <li><a href="{{ route('faq') }}" class="inline-flex items-center min-h-[36px] hover:text-[#00F0FF] transition">FAQ</a></li>
                         <li><a href="{{ route('contact') }}" class="inline-flex items-center min-h-[36px] hover:text-[#00F0FF] transition">Kontak</a></li>
@@ -147,7 +147,7 @@
                 </div>
             </div>
             <div class="border-t border-cyan-500/15 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
-                <p>&copy; {{ date('Y') }} REKBERLY. Seluruh hak cipta dilindungi.</p>
+                <p>&copy; {{ date('Y') }} CrisPay. Seluruh hak cipta dilindungi.</p>
                 <p class="font-mono text-[#00F0FF]/70">ESCROW COMMAND ARCHITECTURE</p>
             </div>
         </div>

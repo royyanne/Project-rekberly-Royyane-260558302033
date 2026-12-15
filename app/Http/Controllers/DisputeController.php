@@ -137,7 +137,7 @@ class DisputeController extends Controller
         }
 
         return redirect()->route('disputes.show', $dispute)
-            ->with('success', 'Pengajuan refund berhasil dikirim. Tim admin REKBERLY akan meninjau bukti yang Anda lampirkan.');
+            ->with('success', 'Pengajuan refund berhasil dikirim. Tim admin CrisPay akan meninjau bukti yang Anda lampirkan.');
     }
 
     public function show(Dispute $dispute): View

@@ -1,6 +1,6 @@
 {
-    "name": "REKBERLY — Platform Rekening Bersama Aman",
-    "short_name": "REKBERLY",
+    "name": "CrisPay — Platform Rekening Bersama Aman",
+    "short_name": "CrisPay",
     "description": "Transaksi Nyaman, Semua Jadi Aman. Platform rekening bersama (escrow) terstruktur, transparan, dan terdokumentasi.",
     "start_url": "/",
     "scope": "/",

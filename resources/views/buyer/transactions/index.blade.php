@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Daftar Transaksi Pembeli — REKBERLY')
+@section('title', 'Daftar Transaksi Pembeli — CrisPay')
 @section('header', 'Transaksi Pembeli')
 
 @section('content')
@@ -82,7 +82,7 @@
                                 @php
                                     $rawPhone = preg_replace('/\D+/', '', (string) ($tx->seller->phone ?? ''));
                                     $waPhone = str_starts_with($rawPhone, '0') ? '62'.substr($rawPhone, 1) : $rawPhone;
-                                    $waMessage = urlencode("Halo {$tx->seller->name}, saya ingin order lagi seperti transaksi {$tx->code} ({$tx->title}) melalui REKBERLY.");
+                                    $waMessage = urlencode("Halo {$tx->seller->name}, saya ingin order lagi seperti transaksi {$tx->code} ({$tx->title}) melalui CrisPay.");
                                     $waUrl = $waPhone !== '' ? "https://wa.me/{$waPhone}?text={$waMessage}" : "https://wa.me/?text={$waMessage}";
                                 @endphp
                                 <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold hover:bg-emerald-500/25 transition">

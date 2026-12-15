@@ -42,6 +42,6 @@ class RegisteredUserController extends Controller
         $request->session()->regenerate();
 
         return redirect()->route($user->role->dashboardRoute())
-            ->with('success', 'Akun REKBERLY Anda berhasil dibuat.');
+            ->with('success', 'Akun CrisPay Anda berhasil dibuat.');
     }
 }

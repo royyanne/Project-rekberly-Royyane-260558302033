@@ -6,10 +6,10 @@
 
     <div class="space-y-3">
         @foreach([
-            ['Bagaimana cara kerja sistem penahanan dana di REKBERLY?', 'Saat pembeli membayar via QRIS atau metode pembayaran resmi, dana tidak langsung diteruskan ke penjual melainkan ditahan aman oleh sistem escrow REKBERLY. Dana baru dilepas setelah pembeli mengonfirmasi barang, akun, atau jasa diterima sesuai kesepakatan.'],
-            ['Berapa lama proses pencairan dana ke rekening atau e-wallet penjual?', 'Begitu pembeli menekan tombol Konfirmasi Penerimaan (atau batas konfirmasi otomatis berakhir tanpa sengketa), antrean pencairan langsung dibuat dan diproses cepat oleh tim REKBERLY ke rekening bank atau e-wallet tujuan penjual.'],
+            ['Bagaimana cara kerja sistem penahanan dana di CrisPay?', 'Saat pembeli membayar via QRIS atau metode pembayaran resmi, dana tidak langsung diteruskan ke penjual melainkan ditahan aman oleh sistem escrow CrisPay. Dana baru dilepas setelah pembeli mengonfirmasi barang, akun, atau jasa diterima sesuai kesepakatan.'],
+            ['Berapa lama proses pencairan dana ke rekening atau e-wallet penjual?', 'Begitu pembeli menekan tombol Konfirmasi Penerimaan (atau batas konfirmasi otomatis berakhir tanpa sengketa), antrean pencairan langsung dibuat dan diproses cepat oleh tim CrisPay ke rekening bank atau e-wallet tujuan penjual.'],
             ['Bagaimana jika akun game atau barang yang dikirim tidak sesuai deskripsi?', 'Pembeli dapat langsung membuka pengajuan sengketa/refund dari halaman detail transaksi dengan melampirkan bukti screenshot, video unboxing, atau dokumen PDF. Dana tetap ditahan sampai mediator admin meninjau bukti dan memberi keputusan adil.'],
-            ['Metode pembayaran apa saja yang didukung?', 'REKBERLY mendukung pembayaran instan melalui QRIS Merchant resmi yang kompatibel dengan seluruh aplikasi mobile banking (BCA, Mandiri, BRI, BNI, dll.) serta e-wallet populer (GoPay, OVO, DANA, ShopeePay).'],
+            ['Metode pembayaran apa saja yang didukung?', 'CrisPay mendukung pembayaran instan melalui QRIS Merchant resmi yang kompatibel dengan seluruh aplikasi mobile banking (BCA, Mandiri, BRI, BNI, dll.) serta e-wallet populer (GoPay, OVO, DANA, ShopeePay).'],
             ['Apakah ada batas minimal dan maksimal transaksi?', 'Transaksi dapat dimulai dari nominal minimal Rp 1.000 hingga batas maksimal Rp 1.000.000.000 per ruang transaksi dengan struktur biaya admin yang transparan.'],
         ] as $index => [$q, $a])
             <div class="hud-card animate-hud-boot overflow-hidden hover:-translate-y-1">

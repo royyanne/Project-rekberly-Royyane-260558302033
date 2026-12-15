@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Verifikasi Pembayaran — REKBERLY')
+@section('title', 'Verifikasi Pembayaran — CrisPay')
 @section('header', 'Verifikasi Pembayaran & Log Webhook')
 
 @section('content')

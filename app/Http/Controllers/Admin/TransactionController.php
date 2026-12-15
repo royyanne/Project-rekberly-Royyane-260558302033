@@ -69,7 +69,7 @@ class TransactionController extends Controller
             ->with(['seller', 'buyer'])
             ->latest('id');
 
-        $filename = 'rekberly-transaksi-'.now()->format('Ymd-His').'.csv';
+        $filename = 'crispay-transaksi-'.now()->format('Ymd-His').'.csv';
 
         return response()->streamDownload(function () use ($query): void {
             $handle = fopen('php://output', 'w');

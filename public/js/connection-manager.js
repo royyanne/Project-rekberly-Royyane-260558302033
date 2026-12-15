@@ -1,6 +1,6 @@
 /**
- * REKBERLY Connection Manager, Offline Protection & Authoritative Sync Engine
- * - Distinguishes user internet offline vs REKBERLY server disruption
+ * CrisPay Connection Manager, Offline Protection & Authoritative Sync Engine
+ * - Distinguishes user internet offline vs CrisPay server disruption
  * - Auto-reconnects with adaptive backoff
  * - Blocks transaction mutations when offline or server is unreachable
  * - Injects idempotency keys on mutating forms to prevent duplicate transactions
@@ -121,7 +121,7 @@
                 const textEl = el.querySelector('[data-unverified-warning-text]');
                 if (textEl) {
                     textEl.textContent = state.status === 'server_error'
-                        ? 'Server REKBERLY sedang tidak dapat diakses. Status transaksi di layar belum terverifikasi ulang dan semua tindakan transaksi dikunci sementara.'
+                        ? 'Server CrisPay sedang tidak dapat diakses. Status transaksi di layar belum terverifikasi ulang dan semua tindakan transaksi dikunci sementara.'
                         : 'Koneksi internet terputus. Status transaksi di layar adalah tampilan terakhir sebelum offline dan tindakan transaksi dikunci demi keamanan dana Anda.';
                 }
             } else {
@@ -134,7 +134,7 @@
         const config = {
             online: {
                 label: 'Online',
-                title: 'Terhubung ke server REKBERLY',
+                title: 'Terhubung ke server CrisPay',
                 dotClass: 'bg-[#10B981] shadow-[0_0_8px_#10B981]',
                 pingClass: 'bg-[#10B981]',
                 pillClass: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
@@ -150,7 +150,7 @@
             },
             server_error: {
                 label: 'Gangguan Server',
-                title: 'Internet aktif, namun server REKBERLY tidak dapat diakses',
+                title: 'Internet aktif, namun server CrisPay tidak dapat diakses',
                 dotClass: 'bg-[#F59E0B] shadow-[0_0_8px_#F59E0B]',
                 pingClass: 'bg-[#F59E0B]',
                 pillClass: 'border-amber-500/40 bg-amber-500/15 text-amber-300',
@@ -158,7 +158,7 @@
             },
             reconnecting: {
                 label: 'Menyambungkan...',
-                title: 'Mencoba menghubungkan kembali ke server REKBERLY',
+                title: 'Mencoba menghubungkan kembali ke server CrisPay',
                 dotClass: 'bg-[#00F0FF] shadow-[0_0_8px_#00F0FF]',
                 pingClass: 'bg-[#00F0FF]',
                 pillClass: 'border-cyan-500/40 bg-cyan-500/15 text-cyan-300',
@@ -486,7 +486,7 @@
             setFormsLocked(true, 'Tindakan transaksi diblokir sementara karena server tidak dapat diakses.');
             showBanner(
                 'server_error',
-                'Server REKBERLY Tidak Dapat Diakses',
+                'Server CrisPay Tidak Dapat Diakses',
                 'Koneksi internet Anda aktif, namun server sedang mengalami gangguan sementara. Status transaksi tidak diubah secara offline dan akan disinkronkan otomatis saat server pulih.',
                 { showRetry: true, showServerPage: true, showEmergencyContact: true, dismissible: false }
             );
@@ -495,7 +495,7 @@
             showBanner(
                 'reconnecting',
                 'Menyambungkan Kembali...',
-                'Memeriksa koneksi dengan server REKBERLY dan mengambil status transaksi terbaru...',
+                'Memeriksa koneksi dengan server CrisPay dan mengambil status transaksi terbaru...',
                 { dismissible: false }
             );
         } else if (nextStatus === 'online') {
@@ -520,7 +520,7 @@
                         showBanner(
                             'online',
                             'Koneksi Kembali Terhubung',
-                            'Terhubung kembali ke server REKBERLY. Status transaksi terverifikasi.',
+                            'Terhubung kembali ke server CrisPay. Status transaksi terverifikasi.',
                             { autoHideMs: 4500 }
                         );
                     }
@@ -534,7 +534,7 @@
                     showBanner(
                         'online',
                         'Koneksi Stabil',
-                        'Server REKBERLY aktif dan data transaksi sudah sesuai database.',
+                        'Server CrisPay aktif dan data transaksi sudah sesuai database.',
                         { autoHideMs: 3500 }
                     );
                 });
@@ -628,7 +628,7 @@
                     isOffline ? 'Tindakan Diblokir (Offline)' : 'Tindakan Diblokir (Gangguan Server)',
                     isOffline
                         ? 'Transaksi tidak dapat diproses saat koneksi internet terputus. Tunggu hingga koneksi kembali online.'
-                        : 'Server REKBERLY sedang tidak dapat diakses. Transaksi ditahan agar tidak terjadi status ganda atau tidak terverifikasi.',
+                        : 'Server CrisPay sedang tidak dapat diakses. Transaksi ditahan agar tidak terjadi status ganda atau tidak terverifikasi.',
                     { showRetry: true, showServerPage: !isOffline }
                 );
                 return;

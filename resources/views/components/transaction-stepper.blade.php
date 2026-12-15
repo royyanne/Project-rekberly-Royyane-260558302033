@@ -34,7 +34,7 @@
     };
 
     $exceptionNotice = match ($statusValue) {
-        'DISPUTED' => 'Transaksi sedang dalam peninjauan sengketa oleh mediator REKBERLY.',
+        'DISPUTED' => 'Transaksi sedang dalam peninjauan sengketa oleh mediator CrisPay.',
         'REFUND_PENDING' => 'Pengajuan refund disetujui — menunggu proses pengembalian dana.',
         'REFUNDED' => 'Dana telah dikembalikan sepenuhnya kepada Pembeli.',
         'CANCELLED' => 'Transaksi ini telah dibatalkan.',

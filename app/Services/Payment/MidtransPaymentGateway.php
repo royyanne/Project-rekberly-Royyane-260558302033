@@ -61,7 +61,7 @@ class MidtransPaymentGateway implements PaymentGatewayInterface
                 'id' => 'FEE-'.$transaction->code,
                 'price' => $feeAmount,
                 'quantity' => 1,
-                'name' => 'Biaya Platform REKBERLY',
+                'name' => 'Biaya Platform CrisPay',
             ];
         }
 

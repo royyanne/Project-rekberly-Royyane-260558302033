@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'rekberly-v2';
+const CACHE_VERSION = 'crispay-v3';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PUBLIC_PAGE_CACHE = `${CACHE_VERSION}-public-pages`;
 
@@ -208,7 +208,7 @@ self.addEventListener('fetch', (event) => {
                 }
 
                 return new Response(
-                    '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline — REKBERLY</title></head><body style="background:#060B14;color:#F8FAFC;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;text-align:center;"><div><h1>Koneksi Terputus</h1><p>Silakan periksa koneksi internet Anda lalu muat ulang halaman.</p></div></body></html>',
+                    '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline — CrisPay</title></head><body style="background:#060B14;color:#F8FAFC;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;text-align:center;"><div><h1>Koneksi Terputus</h1><p>Silakan periksa koneksi internet Anda lalu muat ulang halaman.</p></div></body></html>',
                     { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
                 );
             }

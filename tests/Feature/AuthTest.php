@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Password;
 uses(RefreshDatabase::class);
 
 test('public pages can be rendered', function (): void {
-    $this->get('/')->assertOk()->assertSee('REKBERLY');
+    $this->get('/')->assertOk()->assertSee('CrisPay');
     $this->get('/tentang')->assertOk();
     $this->get('/cara-kerja')->assertOk();
     $this->get('/faq')->assertOk();

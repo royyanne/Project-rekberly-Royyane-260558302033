@@ -66,7 +66,7 @@ class SupportChatController extends Controller
             'is_read_by_user' => true,
         ]);
 
-        return back()->with('success', 'Pesan Anda telah dikirim ke Admin REKBERLY.');
+        return back()->with('success', 'Pesan Anda telah dikirim ke Admin CrisPay.');
     }
 
     /**

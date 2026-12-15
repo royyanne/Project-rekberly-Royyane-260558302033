@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard — REKBERLY')</title>
+    <title>@yield('title', 'Dashboard — CrisPay')</title>
     <meta name="theme-color" content="#060B14">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
@@ -95,13 +95,13 @@
         <aside class="hidden lg:flex lg:flex-col lg:w-72 bg-[#070D19]/92 backdrop-blur-xl text-[#F8FAFC] border-r border-cyan-500/20 shrink-0 shadow-[4px_0_30px_-10px_rgba(0,240,255,0.18)]">
             <div class="h-16 flex items-center justify-between px-6 border-b border-cyan-500/20">
                 <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                    <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo REKBERLY" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-2px_rgba(0,240,255,0.65)] group-hover:scale-105 transition-transform duration-200">
+                    <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-2px_rgba(0,240,255,0.65)] group-hover:scale-105 transition-transform duration-200">
                     <div>
-                        <span class="text-lg font-extrabold tracking-wider text-[#F8FAFC]">REKBERLY</span>
+                        <span class="text-lg font-extrabold tracking-wider text-[#F8FAFC]">CrisPay</span>
                         <span class="block text-[10px] font-mono uppercase tracking-[0.16em] text-[#00F0FF] leading-none">{{ $roleSubLabel }}</span>
                     </div>
                 </a>
-                <span class="relative flex h-2.5 w-2.5" title="Terhubung ke server REKBERLY" data-connection-indicator data-indicator-variant="dot">
+                <span class="relative flex h-2.5 w-2.5" title="Terhubung ke server CrisPay" data-connection-indicator data-indicator-variant="dot">
                     <span data-connection-ping class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
                     <span data-connection-dot class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#10B981] shadow-[0_0_8px_#10B981]"></span>
                 </span>
@@ -165,7 +165,7 @@
                         data-connection-indicator
                         data-indicator-variant="pill"
                         class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 transition-colors"
-                        title="Terhubung ke server REKBERLY"
+                        title="Terhubung ke server CrisPay"
                     >
                         <span class="relative flex h-2 w-2 shrink-0">
                             <span data-connection-ping class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
@@ -207,7 +207,7 @@
             <div id="mobile-sidebar-backdrop" onclick="toggleMobileDrawer()" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-xs lg:hidden transition-opacity duration-200"></div>
             <div id="mobile-sidebar" class="hidden fixed inset-y-0 left-0 z-50 w-72 bg-[#070D19]/95 backdrop-blur-xl text-[#F8FAFC] border-r border-cyan-500/25 shadow-2xl lg:hidden flex flex-col -translate-x-full transition-transform duration-200 ease-out">
                 <div class="h-16 flex items-center justify-between px-5 border-b border-cyan-500/20">
-                    <span class="text-lg font-extrabold tracking-wider text-[#F8FAFC]">REKBERLY <span class="text-[#00F0FF] text-xs font-mono">HUD</span></span>
+                    <span class="text-lg font-extrabold tracking-wider text-[#F8FAFC]">CrisPay <span class="text-[#00F0FF] text-xs font-mono">HUD</span></span>
                     <button type="button" onclick="toggleMobileDrawer()" class="p-2 rounded-xl text-[#94A3B8] hover:text-[#00F0FF]" aria-label="Tutup Menu">&times;</button>
                 </div>
                 <nav class="flex-1 overflow-y-auto p-4 space-y-1.5 text-sm font-medium">

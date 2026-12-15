@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard Penjual — REKBERLY')
+@section('title', 'Dashboard Penjual — CrisPay')
 @section('header', 'Dashboard Penjual')
 
 @section('content')
@@ -10,7 +10,7 @@
     <!-- Hero Welcome Card Penjual -->
     <div class="hud-card animate-hud-boot p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#10B981]">[ Portal Penjual REKBERLY ]</p>
+            <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#10B981]">[ Portal Penjual CrisPay ]</p>
             <h2 class="text-xl sm:text-2xl font-extrabold text-[#F8FAFC] mt-1">Halo, {{ auth()->user()->name }}</h2>
             <p class="text-sm text-[#94A3B8] mt-1">
                 Anda memiliki <strong class="text-[#00F0FF] tabular-nums" data-hud-counter>{{ $stats['processing'] }}</strong> pesanan siap diproses/kirim dan <strong class="text-[#10B981] tabular-nums" data-hud-counter>{{ $stats['completed'] }}</strong> transaksi selesai.

@@ -1,4 +1,4 @@
-// REKBERLY landing page interactions (mobile nav, fee calculator, FAQ accordion).
+// CrisPay landing page interactions (mobile nav, fee calculator, FAQ accordion).
 // Requires global PLATFORM_FEE_PERCENT defined inline by the Blade view.
 
 function toggleMobileLandingNav(forceClose = false) {

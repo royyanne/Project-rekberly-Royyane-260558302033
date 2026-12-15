@@ -49,7 +49,7 @@ class SendTransactionReminders extends Command
                 $transaction->update(['payment_reminder_sent_at' => $now]);
                 $sentCount++;
             } catch (Throwable $exception) {
-                Log::error('[REKBERLY Payment Reminder Failed]', [
+                Log::error('[CrisPay Payment Reminder Failed]', [
                     'transaction_id' => $transaction->id,
                     'error' => $exception->getMessage(),
                 ]);
@@ -83,7 +83,7 @@ class SendTransactionReminders extends Command
                 $transaction->update(['auto_complete_reminder_sent_at' => $now]);
                 $sentCount++;
             } catch (Throwable $exception) {
-                Log::error('[REKBERLY AutoComplete Reminder Failed]', [
+                Log::error('[CrisPay AutoComplete Reminder Failed]', [
                     'transaction_id' => $transaction->id,
                     'error' => $exception->getMessage(),
                 ]);

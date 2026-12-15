@@ -1,13 +1,13 @@
 @extends('layouts.public')
 
-@section('title', 'Masuk — REKBERLY')
+@section('title', 'Masuk — CrisPay')
 
 @section('content')
 <div class="max-w-5xl mx-auto px-4 py-10 sm:py-16">
     <div class="hud-card animate-hud-boot overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         <div class="lg:col-span-6 p-6 sm:p-10">
             <p class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#00F0FF] mb-1.5">[ Auth Protocol // Sign In ]</p>
-            <h1 class="text-2xl font-extrabold text-[#00F0FF]">Masuk ke REKBERLY</h1>
+            <h1 class="text-2xl font-extrabold text-[#00F0FF]">Masuk ke CrisPay</h1>
             <p class="text-sm text-[#94A3B8] mt-1">Gunakan akun Penjual, Pembeli, atau Admin Anda.</p>
 
             <form method="POST" action="{{ route('login.store') }}" class="mt-6 space-y-4">
@@ -72,7 +72,7 @@
             <ul class="relative z-10 space-y-3 text-sm text-[#CBD5E1]">
                 <li class="flex items-center gap-2.5">
                     <span class="w-5 h-5 rounded-full bg-[#10B981]/20 border border-[#10B981]/40 text-[#10B981] flex items-center justify-center text-xs font-bold">&#10003;</span>
-                    <span>Verifikasi pembayaran resmi oleh Admin REKBERLY</span>
+                    <span>Verifikasi pembayaran resmi oleh Admin CrisPay</span>
                 </li>
                 <li class="flex items-center gap-2.5">
                     <span class="w-5 h-5 rounded-full bg-[#10B981]/20 border border-[#10B981]/40 text-[#10B981] flex items-center justify-center text-xs font-bold">&#10003;</span>

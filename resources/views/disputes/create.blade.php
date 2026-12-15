@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', "Ajukan Refund {$transaction->code} — REKBERLY")
+@section('title', "Ajukan Refund {$transaction->code} — CrisPay")
 @section('header', "Ajukan Refund — {$transaction->code}")
 
 @section('content')

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $notificationTitle }} — REKBERLY</title>
+    <title>{{ $notificationTitle }} — CrisPay</title>
 </head>
 <body style="margin:0;padding:0;background-color:#f1f5f9;font-family:Arial,Helvetica,sans-serif;color:#1e293b;">
     <table width="100%" cellpadding="0" cellspacing="0" style="padding:24px 12px;">
@@ -12,7 +12,7 @@
                 <table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background-color:#ffffff;border-radius:16px;border:1px solid #e2e8f0;overflow:hidden;">
                     <tr>
                         <td style="background-color:#1d4ed8;padding:20px 28px;color:#ffffff;">
-                            <div style="font-size:20px;font-weight:700;letter-spacing:-0.5px;">REKBERLY</div>
+                            <div style="font-size:20px;font-weight:700;letter-spacing:-0.5px;">CrisPay</div>
                             <div style="font-size:12px;color:#dbeafe;margin-top:2px;">Transaksi Nyaman, Semua Jadi Aman.</div>
                         </td>
                     </tr>
@@ -49,7 +49,7 @@
                     </tr>
                     <tr>
                         <td style="background-color:#f8fafc;padding:16px 28px;border-top:1px solid #e2e8f0;font-size:11px;color:#64748b;text-align:center;">
-                            Email ini dikirim otomatis oleh sistem notifikasi REKBERLY. Jangan bagikan tautan transaksi Anda kepada pihak yang tidak berkepentingan.
+                            Email ini dikirim otomatis oleh sistem notifikasi CrisPay. Jangan bagikan tautan transaksi Anda kepada pihak yang tidak berkepentingan.
                         </td>
                     </tr>
                 </table>

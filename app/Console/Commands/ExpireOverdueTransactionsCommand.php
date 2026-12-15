@@ -52,7 +52,7 @@ class ExpireOverdueTransactionsCommand extends Command
                     )->loadMissing(['seller', 'buyer']);
                 });
             } catch (Throwable $exception) {
-                Log::warning('[REKBERLY ExpireOverdue Approval Skipped]', [
+                Log::warning('[CrisPay ExpireOverdue Approval Skipped]', [
                     'transaction_id' => $transaction->id,
                     'error' => $exception->getMessage(),
                 ]);
@@ -98,7 +98,7 @@ class ExpireOverdueTransactionsCommand extends Command
                     )->loadMissing(['seller', 'buyer']);
                 });
             } catch (Throwable $exception) {
-                Log::warning('[REKBERLY ExpireOverdue Payment Skipped]', [
+                Log::warning('[CrisPay ExpireOverdue Payment Skipped]', [
                     'transaction_id' => $transaction->id,
                     'error' => $exception->getMessage(),
                 ]);
@@ -131,7 +131,7 @@ class ExpireOverdueTransactionsCommand extends Command
                     ['transaction_id' => $transaction->id],
                 );
             } catch (Throwable $exception) {
-                Log::error('[REKBERLY ExpireOverdue Seller Notification Failed]', [
+                Log::error('[CrisPay ExpireOverdue Seller Notification Failed]', [
                     'transaction_id' => $transaction->id,
                     'error' => $exception->getMessage(),
                 ]);
@@ -149,7 +149,7 @@ class ExpireOverdueTransactionsCommand extends Command
                     ['transaction_id' => $transaction->id],
                 );
             } catch (Throwable $exception) {
-                Log::error('[REKBERLY ExpireOverdue Buyer Notification Failed]', [
+                Log::error('[CrisPay ExpireOverdue Buyer Notification Failed]', [
                     'transaction_id' => $transaction->id,
                     'error' => $exception->getMessage(),
                 ]);

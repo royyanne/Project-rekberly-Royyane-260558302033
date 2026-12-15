@@ -1,7 +1,7 @@
 @php
     $isActive = (string) \App\Models\PlatformSetting::getValue('announcement_active', '0') === '1';
     $type = (string) \App\Models\PlatformSetting::getValue('announcement_type', 'info');
-    $title = trim((string) \App\Models\PlatformSetting::getValue('announcement_title', 'Info Operasional REKBERLY'));
+    $title = trim((string) \App\Models\PlatformSetting::getValue('announcement_title', 'Info Operasional CrisPay'));
     $message = trim((string) \App\Models\PlatformSetting::getValue('announcement_message', ''));
 
     $styles = match ($type) {

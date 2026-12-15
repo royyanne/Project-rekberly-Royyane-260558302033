@@ -12,7 +12,7 @@
                     Kalkulator Biaya Admin Rekber
                 </h2>
                 <p class="text-sm text-slate-400 leading-relaxed">
-                    Hitung biaya admin REKBERLY, total pembayaran pembeli, serta dana bersih yang diterima penjual secara real-time.
+                    Hitung biaya admin CrisPay, total pembayaran pembeli, serta dana bersih yang diterima penjual secara real-time.
                 </p>
 
                 @php
@@ -34,7 +34,7 @@
                         <span class="font-semibold text-slate-200">Pembeli / Penjual / Bagi Dua (50:50)</span>
                     </div>
                     <p class="text-[11px] text-slate-400 pt-1 border-t border-slate-800/80">
-                        Tarif ini disinkronkan langsung dengan pengaturan platform REKBERLY yang berlaku saat pembuatan transaksi.
+                        Tarif ini disinkronkan langsung dengan pengaturan platform CrisPay yang berlaku saat pembuatan transaksi.
                     </p>
                 </div>
             </div>

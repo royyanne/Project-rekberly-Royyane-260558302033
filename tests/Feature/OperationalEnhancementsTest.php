@@ -89,7 +89,7 @@ test('buyer and seller can view printable receipt and admin can export filtered 
         ->get(route('transactions.receipt', $completedTx))
         ->assertOk()
         ->assertSee('RKB-CSV-COMP')
-        ->assertSee('TERVERIFIKASI REKBERLY');
+        ->assertSee('TERVERIFIKASI CrisPay');
 
     $this->actingAs($seller)
         ->get(route('transactions.receipt', $completedTx))

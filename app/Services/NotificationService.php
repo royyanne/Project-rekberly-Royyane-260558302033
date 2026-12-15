@@ -85,7 +85,7 @@ class NotificationService
                     new BuyerTransactionNotificationMail($title, $message, $actionUrl, $transaction),
                 );
             } catch (Throwable $exception) {
-                Log::error('[REKBERLY Email Notification Failed]', [
+                Log::error('[CrisPay Email Notification Failed]', [
                     'user_id' => $buyer->id,
                     'error' => $exception->getMessage(),
                 ]);
@@ -94,7 +94,7 @@ class NotificationService
 
         if ($buyer->phone) {
             $waLines = [
-                "*[REKBERLY] {$title}*",
+                "*[CrisPay] {$title}*",
             ];
 
             if ($transaction) {

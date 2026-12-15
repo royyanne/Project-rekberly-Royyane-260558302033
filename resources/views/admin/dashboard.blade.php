@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard Admin — REKBERLY')
+@section('title', 'Dashboard Admin — CrisPay')
 @section('header', 'Dashboard Admin')
 
 @section('content')
@@ -8,7 +8,7 @@
     <!-- Hero Welcome Card Admin Command Center -->
     <div class="hud-card animate-hud-boot p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#00F0FF]">[ REKBERLY Command Center ]</p>
+            <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#00F0FF]">[ CrisPay Command Center ]</p>
             <h2 class="text-xl sm:text-2xl font-extrabold text-[#F8FAFC] mt-1">Selamat Datang, {{ auth()->user()->name }}</h2>
             <p class="text-sm text-[#94A3B8] mt-1">
                 Total <strong class="text-[#00F0FF] tabular-nums" data-hud-counter>{{ $stats['total_transactions'] }}</strong> transaksi tercatat dan <strong class="text-[#F59E0B] tabular-nums" data-hud-counter>{{ $stats['disputed'] }}</strong> pengajuan refund aktif perlu pengawasan.

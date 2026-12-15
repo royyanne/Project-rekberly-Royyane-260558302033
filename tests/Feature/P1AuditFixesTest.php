@@ -121,7 +121,7 @@ test('fee_bearer is persisted, displayed with seller net estimate, and receipt s
     }
 
     $stampExpectations = [
-        [TransactionStatus::Completed, 'TERVERIFIKASI REKBERLY', true],
+        [TransactionStatus::Completed, 'TERVERIFIKASI CrisPay', true],
         [TransactionStatus::WaitingBuyer, 'MENUNGGU PERSETUJUAN', false],
         [TransactionStatus::WaitingPayment, 'MENUNGGU PEMBAYARAN', false],
         [TransactionStatus::Disputed, 'DALAM SENGKETA / REFUND', false],
@@ -144,7 +144,7 @@ test('fee_bearer is persisted, displayed with seller net estimate, and receipt s
         $response->assertSee($expectedStamp);
 
         if (! $shouldContainVerified) {
-            $response->assertDontSee('TERVERIFIKASI REKBERLY');
+            $response->assertDontSee('TERVERIFIKASI CrisPay');
         }
     }
 });

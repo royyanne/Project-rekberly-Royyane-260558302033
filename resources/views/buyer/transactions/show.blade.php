@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', "Ruang Transaksi {$transaction->code} — REKBERLY")
+@section('title', "Ruang Transaksi {$transaction->code} — CrisPay")
 @section('header', "Ruang Transaksi {$transaction->code}")
 
 @section('content')
@@ -171,7 +171,7 @@
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
                             <span class="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]"></span>
                         </span>
-                        DANA DITAHAN AMAN OLEH REKBERLY
+                        DANA DITAHAN AMAN OLEH CrisPay
                     </span>
                     <svg class="w-5 h-5 text-[#10B981] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
@@ -195,7 +195,7 @@
                     @elseif($statusValue === 'REFUNDED')
                         Dana telah dikembalikan ke Pembeli.
                     @elseif($statusValue === 'WAITING_PAYMENT')
-                        Menunggu pembayaran masuk ke rekening bersama REKBERLY.
+                        Menunggu pembayaran masuk ke rekening bersama CrisPay.
                     @else
                         Nominal kesepakatan transaksi ({{ $transaction->formattedAmount() }}).
                     @endif
@@ -239,7 +239,7 @@
             <div class="hud-card animate-hud-boot p-5 space-y-2 border border-cyan-500/30">
                 <h3 class="font-bold text-cyan-300 text-sm">Menunggu Penyerahan / Pengiriman Penjual</h3>
                 <p class="text-xs text-[#94A3B8] leading-relaxed">
-                    Dana Anda aman ditahan oleh REKBERLY. Tombol <strong class="text-[#10B981]">Konfirmasi Pesanan Sesuai &amp; Cairkan Dana</strong> akan otomatis muncul di sini setelah Penjual mengisi detail pengiriman dan menekan <em>Tandai Pesanan Sudah Dikirim</em>.
+                    Dana Anda aman ditahan oleh CrisPay. Tombol <strong class="text-[#10B981]">Konfirmasi Pesanan Sesuai &amp; Cairkan Dana</strong> akan otomatis muncul di sini setelah Penjual mengisi detail pengiriman dan menekan <em>Tandai Pesanan Sudah Dikirim</em>.
                 </p>
             </div>
         @endif

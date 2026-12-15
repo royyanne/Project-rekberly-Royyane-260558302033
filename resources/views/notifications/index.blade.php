@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Notifikasi — REKBERLY')
+@section('title', 'Notifikasi — CrisPay')
 @section('header', 'Pusat Notifikasi')
 
 @section('content')

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'name' => 'REKBERLY',
+    'name' => 'CrisPay',
     'tagline' => 'Transaksi Nyaman, Semua Jadi Aman.',
     'currency' => 'IDR',
     'default_fee_percentage' => (float) env('REKBERLY_FEE_PERCENTAGE', 0),

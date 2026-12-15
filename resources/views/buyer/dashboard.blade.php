@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard Pembeli — REKBERLY')
+@section('title', 'Dashboard Pembeli — CrisPay')
 @section('header', 'Dashboard Pembeli')
 
 @section('content')

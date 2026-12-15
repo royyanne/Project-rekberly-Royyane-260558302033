@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', "Ruang Transaksi {$transaction->code} — REKBERLY")
+@section('title', "Ruang Transaksi {$transaction->code} — CrisPay")
 @section('header', "Ruang Transaksi {$transaction->code}")
 
 @section('content')
@@ -42,7 +42,7 @@
                     @php
                         $rawBuyerPhone = preg_replace('/\D+/', '', (string) ($transaction->buyer_phone ?? ''));
                         $waBuyerPhone = str_starts_with($rawBuyerPhone, '0') ? '62'.substr($rawBuyerPhone, 1) : $rawBuyerPhone;
-                        $waInviteText = urlencode("Halo {$transaction->buyer_name}, berikut undangan transaksi rekber REKBERLY ({$transaction->code}) untuk {$transaction->title} senilai {$transaction->formattedTotalAmount()}. Silakan tinjau & setujui melalui link berikut: {$transaction->invitationUrl()}");
+                        $waInviteText = urlencode("Halo {$transaction->buyer_name}, berikut undangan transaksi rekber CrisPay ({$transaction->code}) untuk {$transaction->title} senilai {$transaction->formattedTotalAmount()}. Silakan tinjau & setujui melalui link berikut: {$transaction->invitationUrl()}");
                         $waInviteUrl = $waBuyerPhone !== '' ? "https://wa.me/{$waBuyerPhone}?text={$waInviteText}" : "https://wa.me/?text={$waInviteText}";
                     @endphp
                     <a href="{{ $waInviteUrl }}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#10B981] text-slate-950 text-xs font-bold hover:brightness-110 text-center transition">
@@ -176,7 +176,7 @@
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
                             <span class="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]"></span>
                         </span>
-                        DANA DITAHAN AMAN OLEH REKBERLY
+                        DANA DITAHAN AMAN OLEH CrisPay
                     </span>
                     <svg class="w-5 h-5 text-[#10B981] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
@@ -246,7 +246,7 @@
                         @endforeach
                     </div>
                     <div x-show="deliveryMode === 'digital'" x-cloak class="flex flex-wrap gap-1.5">
-                        @foreach(['Chat REKBERLY', 'Email Pembeli', 'Google Drive', 'Transfer Akun Langsung'] as $presetMedia)
+                        @foreach(['Chat CrisPay', 'Email Pembeli', 'Google Drive', 'Transfer Akun Langsung'] as $presetMedia)
                             <button type="button" @click="courier = '{{ $presetMedia }}'; if (!tracking) tracking = 'DIGITAL-{{ $transaction->code }}'" class="px-2.5 py-1 rounded-lg bg-[#090D16] border border-slate-700/80 text-[11px] text-slate-300 hover:border-cyan-500/50 hover:text-white transition">{{ $presetMedia }}</button>
                         @endforeach
                     </div>
@@ -257,7 +257,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-medium text-slate-300 mb-1" x-text="deliveryMode === 'digital' ? 'Media Serah Terima' : 'Jasa Pengiriman / Kurir'"></label>
-                            <input name="courier_name" x-model="courier" type="text" required :placeholder="deliveryMode === 'digital' ? 'Chat REKBERLY / Email' : 'JNE / J&T / SiCepat'" class="w-full rounded-xl border border-slate-700 bg-[#090D16] text-slate-100 px-3 py-2 text-xs">
+                            <input name="courier_name" x-model="courier" type="text" required :placeholder="deliveryMode === 'digital' ? 'Chat CrisPay / Email' : 'JNE / J&T / SiCepat'" class="w-full rounded-xl border border-slate-700 bg-[#090D16] text-slate-100 px-3 py-2 text-xs">
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-slate-300 mb-1" x-text="deliveryMode === 'digital' ? 'Kode / Referensi Serah Terima' : 'Nomor Resi Pengiriman'"></label>
@@ -356,7 +356,7 @@
         @if($transaction->status->canBeDisputed())
             <div class="bg-[#111827]/80 backdrop-blur-md rounded-2xl border border-rose-500/30 p-5 space-y-3">
                 <h3 class="font-bold text-rose-300 text-sm">Bantuan &amp; Pengajuan Sengketa</h3>
-                <p class="text-xs text-slate-400">Jika ada kendala pengiriman atau perselisihan dengan pembeli, ajukan peninjauan kepada Admin REKBERLY.</p>
+                <p class="text-xs text-slate-400">Jika ada kendala pengiriman atau perselisihan dengan pembeli, ajukan peninjauan kepada Admin CrisPay.</p>
                 <a href="{{ route('disputes.create', $transaction) }}" class="block w-full text-center px-4 py-2.5 rounded-xl border border-rose-500/60 text-rose-300 text-xs font-bold hover:bg-rose-500/15 transition">
                     Ajukan Komplain / Sengketa
                 </a>

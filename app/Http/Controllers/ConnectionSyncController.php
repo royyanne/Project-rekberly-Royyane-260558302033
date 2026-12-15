@@ -22,7 +22,7 @@ class ConnectionSyncController extends Controller
             return response()->json([
                 'status' => 'degraded',
                 'db' => 'error',
-                'message' => 'Server database REKBERLY sedang mengalami gangguan.',
+                'message' => 'Server database CrisPay sedang mengalami gangguan.',
                 'server_time' => now()->toIso8601String(),
             ], 503, [
                 'Cache-Control' => 'no-store, no-cache, must-revalidate, max-age=0, private',

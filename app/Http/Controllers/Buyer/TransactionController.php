@@ -342,7 +342,7 @@ class TransactionController extends Controller
             }
         }
 
-        $qrisMerchantName = (string) PlatformSetting::getValue('qris_merchant_name', 'REKBERLY Official Merchant');
+        $qrisMerchantName = (string) PlatformSetting::getValue('qris_merchant_name', 'CrisPay Official Merchant');
         $qrisInstructions = (string) PlatformSetting::getValue(
             'qris_instructions',
             'Scan kode QRIS di atas menggunakan aplikasi mobile banking atau e-wallet Anda. Pastikan nominal transfer sesuai persis dengan Total Pembayaran, lalu unggah bukti transfer.',

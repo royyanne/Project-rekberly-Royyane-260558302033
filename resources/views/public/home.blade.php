@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>REKBERLY — Transaksi Game & Jasa Digital, Dijamin 100% Aman</title>
-    <meta name="description" content="REKBERLY adalah platform rekening bersama (escrow) untuk transaksi game dan jasa digital. Transaksi nyaman, dana aman ditahan, verifikasi QRIS, dan mediasi sengketa transparan.">
+    <title>CrisPay — Transaksi Game & Jasa Digital, Dijamin 100% Aman</title>
+    <meta name="description" content="CrisPay adalah platform rekening bersama (escrow) untuk transaksi game dan jasa digital. Transaksi nyaman, dana aman ditahan, verifikasi QRIS, dan mediasi sengketa transparan.">
     <meta name="theme-color" content="#060B14">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="REKBERLY — Transaksi Game & Jasa Digital, Dijamin 100% Aman">
+    <meta property="og:title" content="CrisPay — Transaksi Game & Jasa Digital, Dijamin 100% Aman">
     <meta property="og:description" content="Platform rekening bersama (escrow) terpercaya untuk jual-beli akun game, item digital, dan jasa freelance.">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:image" content="{{ asset('images/rekberly-logo.png') }}?v=3">
@@ -31,7 +31,7 @@
         {
             "@@context": "https://schema.org",
             "@@type": "WebApplication",
-            "name": "REKBERLY",
+            "name": "CrisPay",
             "url": "{{ url('/') }}",
             "applicationCategory": "FinanceApplication",
             "operatingSystem": "Web",
@@ -52,9 +52,9 @@
             <div class="flex items-center justify-between h-18 py-3">
                 <!-- Left: Logo -->
                 <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0">
-                    <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo REKBERLY" class="w-10 h-10 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-4px_rgba(6,182,212,0.65)] group-hover:scale-105 transition-transform duration-300">
+                    <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo CrisPay" class="w-10 h-10 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-4px_rgba(6,182,212,0.65)] group-hover:scale-105 transition-transform duration-300">
                     <div>
-                        <span class="font-jakarta text-lg font-extrabold tracking-tight text-white block leading-none">REKBERLY</span>
+                        <span class="font-jakarta text-lg font-extrabold tracking-tight text-white block leading-none">CrisPay</span>
                         <span class="hidden sm:block text-[11px] text-slate-400 mt-1 leading-none">Transaksi Nyaman, Semua Jadi Aman.</span>
                     </div>
                 </a>
@@ -76,7 +76,7 @@
                         data-connection-indicator
                         data-indicator-variant="pill"
                         class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 transition-colors"
-                        title="Terhubung ke server REKBERLY"
+                        title="Terhubung ke server CrisPay"
                     >
                         <span class="relative flex h-2 w-2 shrink-0">
                             <span data-connection-ping class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
@@ -371,7 +371,7 @@
         <section id="cara-kerja" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-14">
                 <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#06B6D4]">Alur Escrow Transparan</span>
-                <h2 class="font-jakarta text-2xl sm:text-4xl font-extrabold text-white mt-2">Cara Kerja REKBERLY dalam 4 Langkah</h2>
+                <h2 class="font-jakarta text-2xl sm:text-4xl font-extrabold text-white mt-2">Cara Kerja CrisPay dalam 4 Langkah</h2>
                 <p class="mt-3 text-sm sm:text-base text-slate-400">
                     Proses terstruktur dari pembuatan ruang transaksi hingga dana cair agar penjual dan pembeli sama-sama terlindungi.
                 </p>
@@ -380,7 +380,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 @foreach([
                     ['01', 'Buat Ruang Transaksi', 'Penjual atau pembeli membuat room dan membagikan link undangan.', 'text-[#3B82F6]', 'bg-[#3B82F6]/15 border-[#3B82F6]/30', 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z'],
-                    ['02', 'Pembeli Bayar via QRIS', 'Dana ditransfer ke rekening bersama REKBERLY dan terverifikasi otomatis.', 'text-[#06B6D4]', 'bg-[#06B6D4]/15 border-[#06B6D4]/30', 'M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm13 0h2v2h-2v-2zm4 0h1v4h-4v-1m-1-3v-1m2 5h2'],
+                    ['02', 'Pembeli Bayar via QRIS', 'Dana ditransfer ke rekening bersama CrisPay dan terverifikasi otomatis.', 'text-[#06B6D4]', 'bg-[#06B6D4]/15 border-[#06B6D4]/30', 'M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm13 0h2v2h-2v-2zm4 0h1v4h-4v-1m-1-3v-1m2 5h2'],
                     ['03', 'Penjual Kirim Produk/Akun', 'Penjual menyerahkan akun game, file jasa, atau resi pengiriman dengan aman.', 'text-[#3B82F6]', 'bg-[#3B82F6]/15 border-[#3B82F6]/30', 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4'],
                     ['04', 'Konfirmasi & Dana Cair', 'Pembeli mengonfirmasi pesanan sesuai, dana langsung dicairkan ke penjual.', 'text-[#10B981]', 'bg-[#10B981]/15 border-[#10B981]/30', 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'],
                 ] as [$num, $title, $desc, $iconText, $iconBox, $svgPath])
@@ -420,8 +420,8 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
                 <div class="md:col-span-5 space-y-3">
                     <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
-                        <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo REKBERLY" class="w-8 h-8 rounded-xl object-cover border border-cyan-500/40">
-                        <span class="font-jakarta text-base font-extrabold text-white tracking-tight">REKBERLY</span>
+                        <img src="{{ asset('images/rekberly-mark.png') }}?v=3" alt="Logo CrisPay" class="w-8 h-8 rounded-xl object-cover border border-cyan-500/40">
+                        <span class="font-jakarta text-base font-extrabold text-white tracking-tight">CrisPay</span>
                     </a>
                     <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
                         Platform rekening bersama modern untuk melindungi transaksi akun game, jasa digital, voucher, dan barang elektronik dengan penahanan dana terverifikasi.
@@ -466,7 +466,7 @@
             </div>
 
             <div class="border-t border-slate-800/80 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
-                <p>&copy; {{ date('Y') }} REKBERLY. Seluruh hak cipta dilindungi.</p>
+                <p>&copy; {{ date('Y') }} CrisPay. Seluruh hak cipta dilindungi.</p>
                 <p>Transaksi Nyaman, Semua Jadi Aman.</p>
             </div>
         </div>

@@ -49,7 +49,7 @@ class QrisSettingController extends Controller
 
     public function edit(): View
     {
-        $merchantName = (string) PlatformSetting::getValue('qris_merchant_name', 'REKBERLY Official Merchant');
+        $merchantName = (string) PlatformSetting::getValue('qris_merchant_name', 'CrisPay Official Merchant');
         $instructions = (string) PlatformSetting::getValue(
             'qris_instructions',
             'Scan kode QRIS di atas menggunakan aplikasi mobile banking atau e-wallet Anda. Pastikan nominal transfer sesuai persis dengan Total Pembayaran, lalu unggah bukti transfer.',

@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', "Undangan Transaksi {$transaction->code} — REKBERLY")
+@section('title', "Undangan Transaksi {$transaction->code} — CrisPay")
 
 @section('content')
 <div class="max-w-2xl mx-auto px-4 py-12">

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Chat Pengguna (CS) — REKBERLY')
+@section('title', 'Chat Pengguna (CS) — CrisPay')
 @section('header', 'Kotak Masuk Chat Pengguna (CS)')
 
 @section('content')

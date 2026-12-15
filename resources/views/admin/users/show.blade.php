@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', "Detail Pengguna: {$user->name} — REKBERLY")
+@section('title', "Detail Pengguna: {$user->name} — CrisPay")
 @section('header', 'Detail Pengguna')
 
 @section('content')

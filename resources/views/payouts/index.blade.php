@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Riwayat Pencairan Dana — REKBERLY')
+@section('title', 'Riwayat Pencairan Dana — CrisPay')
 @section('header', 'Riwayat Pencairan Dana')
 
 @section('content')

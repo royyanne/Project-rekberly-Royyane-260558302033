@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'Pengaturan Platform — REKBERLY')
+@section('title', 'Pengaturan Platform — CrisPay')
 @section('header', 'Pengaturan Platform')
 
 @section('content')
 <div class="max-w-3xl hud-card p-6 sm:p-8 space-y-5">
     <div>
-        <h2 class="text-lg font-bold text-slate-100">Konfigurasi Platform REKBERLY</h2>
+        <h2 class="text-lg font-bold text-slate-100">Konfigurasi Platform CrisPay</h2>
         <p class="text-sm text-slate-400">Setiap perubahan pengaturan wajib menyertakan alasan dan tercatat di Audit Log.</p>
     </div>
 

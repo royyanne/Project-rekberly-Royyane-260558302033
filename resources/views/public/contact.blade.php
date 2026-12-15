@@ -1,12 +1,12 @@
 @extends('layouts.public')
 
-@section('title', 'Kontak — REKBERLY')
+@section('title', 'Kontak — CrisPay')
 
 @section('content')
 <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="hud-card p-6 sm:p-10 space-y-5">
         <div>
-            <h1 class="text-2xl font-bold text-slate-100">Hubungi REKBERLY</h1>
+            <h1 class="text-2xl font-bold text-slate-100">Hubungi CrisPay</h1>
             <p class="text-sm text-slate-300 mt-2">Jika Anda membutuhkan bantuan terkait transaksi, verifikasi pembayaran, atau sengketa, silakan hubungi tim dukungan resmi kami melalui kanal berikut:</p>
         </div>
 
