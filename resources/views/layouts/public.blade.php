@@ -15,16 +15,16 @@
     <meta property="og:title" content="@yield('title', 'CrisPay — Transaksi Game & Jasa Digital, Dijamin 100% Aman')">
     <meta property="og:description" content="@yield('meta_description', 'CrisPay — Platform rekening bersama (escrow) terpercaya untuk transaksi game, produk, dan jasa digital dengan proteksi dana aman dan transparan.')">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset('images/crispay-logo.png') }}?v=4">
+    <meta property="og:image" content="{{ asset('images/crispay-logo.png') }}?v=5">
     <meta property="og:image:alt" content="CrisPay — Platform Rekening Bersama & Escrow Aman">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('title', 'CrisPay — Transaksi Game & Jasa Digital, Dijamin 100% Aman')">
     <meta name="twitter:description" content="@yield('meta_description', 'CrisPay — Platform rekening bersama (escrow) terpercaya untuk transaksi game, produk, dan jasa digital dengan proteksi dana aman dan transparan.')">
-    <meta name="twitter:image" content="{{ asset('images/crispay-logo.png') }}?v=4">
+    <meta name="twitter:image" content="{{ asset('images/crispay-logo.png') }}?v=5">
     <meta name="robots" content="index, follow">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=3">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=5">
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=5">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=5">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Rajdhani:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -43,7 +43,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 group">
-                    <img src="{{ asset('images/crispay-mark.png') }}?v=3" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-2px_rgba(0,240,255,0.65)] group-hover:scale-105 transition">
+                    <img src="{{ asset('images/crispay-mark.png') }}?v=5" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_20px_-2px_rgba(0,240,255,0.65)] group-hover:scale-105 transition">
                     <div>
                         <span class="text-lg font-extrabold tracking-wider text-[#F8FAFC]">CrisPay</span>
                         <span class="hidden sm:block text-[11px] text-[#00F0FF]/80 leading-none font-mono">Transaksi Nyaman, Semua Jadi Aman.</span>
@@ -128,7 +128,7 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div class="md:col-span-2">
                     <div class="flex items-center gap-2.5 mb-3">
-                        <img src="{{ asset('images/crispay-mark.png') }}?v=3" alt="Logo CrisPay" class="w-8 h-8 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_16px_-2px_rgba(0,240,255,0.55)]">
+                        <img src="{{ asset('images/crispay-mark.png') }}?v=5" alt="Logo CrisPay" class="w-8 h-8 rounded-xl object-cover border border-cyan-500/40 shadow-[0_0_16px_-2px_rgba(0,240,255,0.55)]">
                         <span class="text-lg font-extrabold text-[#F8FAFC] tracking-wider">CrisPay</span>
                     </div>
                     <p class="text-sm text-[#94A3B8] max-w-md leading-relaxed">

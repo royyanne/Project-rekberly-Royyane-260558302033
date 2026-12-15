@@ -6,8 +6,8 @@
     <title>Gangguan Server — CrisPay</title>
     <meta name="theme-color" content="#060B14">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=5">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=5">
     @vite(['resources/css/app.css'])
     <link rel="stylesheet" href="{{ asset('css/mecha-hud.css') }}">
 </head>
@@ -19,7 +19,7 @@
         <div class="hud-card p-6 sm:p-8 space-y-6 border border-amber-500/40 shadow-[0_0_40px_-15px_rgba(245,158,11,0.45)]">
             <div class="flex items-center justify-between gap-3">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                    <img src="{{ asset('images/crispay-mark.png') }}?v=3" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40">
+                    <img src="{{ asset('images/crispay-mark.png') }}?v=5" alt="Logo CrisPay" class="w-9 h-9 rounded-xl object-cover border border-cyan-500/40">
                     <div>
                         <span class="text-base font-extrabold tracking-wider text-[#F8FAFC]">CrisPay</span>
                         <span class="block text-[10px] font-mono uppercase tracking-[0.16em] text-[#00F0FF]">System Status</span>
